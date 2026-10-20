@@ -1140,84 +1140,109 @@ document.addEventListener("DOMContentLoaded", function () {
 })();
 
 /* ============================================================
-   VOUCHER PROMO · DRAKO360 (10% OFF) hasta domingo 23/08 23:59
-   Se ancla a la sección .js-section-products-best-seller (estable,
-   no se descoloca al reordenar). 3 estados: normal / últimas 6h / desaparece.
-   Editar acá: FIN (fecha), CODE (código), OFF (texto descuento).
+   PROTEÍNAS OFF · VOUCHER DEL HOME (tipografia monumental)
+   "PROTEÍNAS" grande + "OFF" en contorno dorado que se va llenando
+   a medida que avanza la promo. Debajo, el cronometro compacto y una
+   barra del 20/10 al 5/11. Sin porcentaje a la vista.
+   Anclado a .js-section-products-best-seller. Desaparece solo.
+   Editar: FIN, INICIO, ANCLA.
    ============================================================ */
 (function(){
-  var FIN  = new Date('2026-10-05T23:59:59-03:00').getTime();  // fin real (ART)
-  var CODE = 'DRAKO360';
-  var OFF  = '10% OFF';
-  var URG_H = 6;   // horas antes del fin -> modo "¡Últimas horas!"
-  var ANCLA = '.js-section-products-best-seller, [data-store="home-products-best-seller"]';
+  var INICIO = new Date('2026-10-20T00:00:00-03:00').getTime();
+  var FIN    = new Date('2026-11-05T23:59:59-03:00').getTime();
+  var URG_H  = 6;   // horas finales -> modo rojo
+  var ANCLA  = '.js-section-products-best-seller, [data-store="home-products-best-seller"]';
 
-  var CSS=".drk-promo{position:relative;overflow:hidden;border-radius:14px;margin:0 0 16px;background:linear-gradient(135deg,#4a0014 0%,#20060c 55%,#0d0d0d 100%);border:1.5px solid #d4af37;box-shadow:0 8px 26px rgba(128,0,32,.3);}"+
-    ".drk-promo.urgente{border-color:#ff3b5c;box-shadow:0 8px 26px rgba(255,59,92,.32);background:linear-gradient(135deg,#4a0012 0%,#1e0407 55%,#0d0d0d 100%);}"+
-    ".drk-promo::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,rgba(212,175,55,.14),transparent 45%),radial-gradient(circle at 85% 80%,rgba(128,0,32,.35),transparent 55%);pointer-events:none;}"+
-    ".drk-promo__top{height:3px;background:linear-gradient(90deg,transparent,#d4af37,transparent);}"+
-    ".drk-promo.urgente .drk-promo__top{background:linear-gradient(90deg,transparent,#ff3b5c,transparent);}"+
-    ".drk-promo__in{position:relative;padding:18px 20px;text-align:center;}"+
-    ".drk-promo__tag{display:inline-flex;align-items:center;gap:7px;color:#f6dd86;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:11px;margin-bottom:10px;}"+
-    ".drk-promo.urgente .drk-promo__tag{color:#ff8fa1;}"+
-    ".drk-promo__dot{width:6px;height:6px;border-radius:50%;background:#f6dd86;animation:drkPromoPulse 1.2s infinite;}"+
+  var CSS=".drk-promo{position:relative;overflow:hidden;border-radius:16px;margin:0 0 16px;padding:40px 28px 26px;"+
+      "background:radial-gradient(130% 80% at 50% 120%, rgba(128,0,32,.55), transparent 62%),linear-gradient(180deg,#171013,#0b0b0b);"+
+      "border:1px solid rgba(212,175,55,.28);font-family:'Oswald','Arial Narrow',sans-serif;}"+
+    ".drk-promo.urgente{border-color:rgba(255,59,92,.55);"+
+      "background:radial-gradient(130% 80% at 50% 120%, rgba(150,0,25,.6), transparent 62%),linear-gradient(180deg,#1a0e11,#0b0b0b);}"+
+    ".drk-promo__kicker{display:flex;align-items:center;gap:10px;justify-content:center;font-size:11px;letter-spacing:.22em;"+
+      "color:#c9a86a;text-transform:uppercase;margin-bottom:16px;}"+
+    ".drk-promo.urgente .drk-promo__kicker{color:#ff9fb0;}"+
+    ".drk-promo__dot{width:7px;height:7px;border-radius:50%;background:#f6dd86;animation:drkPrLat 1.3s infinite;flex:0 0 auto;}"+
     ".drk-promo.urgente .drk-promo__dot{background:#ff3b5c;animation-duration:.6s;}"+
-    "@keyframes drkPromoPulse{0%,100%{opacity:1}50%{opacity:.25}}"+
-    ".drk-promo__h{font-family:'Oswald','Arial Narrow',sans-serif;text-transform:uppercase;font-weight:700;line-height:1;font-size:30px;margin:0 0 14px;background:linear-gradient(180deg,#fff 40%,#f6dd86);-webkit-background-clip:text;background-clip:text;color:transparent;}"+
-    ".drk-promo__h b{background:linear-gradient(180deg,#f6dd86,#d4af37);-webkit-background-clip:text;background-clip:text;color:transparent;}"+
-    ".drk-promo.urgente .drk-promo__h b{background:linear-gradient(180deg,#ff8fa1,#ff3b5c);-webkit-background-clip:text;background-clip:text;color:transparent;}"+
-    ".drk-promo__tmr{display:inline-flex;gap:8px;align-items:flex-start;margin-bottom:14px;}"+
-    ".drk-promo__u{display:flex;flex-direction:column;align-items:center;gap:5px;}"+
-    ".drk-promo__n{font-family:'Oswald','Arial Narrow',sans-serif;font-weight:700;font-size:28px;color:#141414;background:linear-gradient(180deg,#f6dd86,#d4af37);border-radius:9px;padding:8px 11px;min-width:48px;line-height:1;box-shadow:0 3px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5);font-variant-numeric:tabular-nums;}"+
-    ".drk-promo.urgente .drk-promo__n{background:linear-gradient(180deg,#ff7a90,#ff3b5c);color:#fff;}"+
-    ".drk-promo__l{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#c9a86a;}"+
-    ".drk-promo.urgente .drk-promo__l{color:#ff9fb0;}"+
-    ".drk-promo__s{font-family:'Oswald','Arial Narrow',sans-serif;font-weight:700;font-size:26px;color:#d4af37;margin-top:7px;}"+
-    ".drk-promo.urgente .drk-promo__s{color:#ff3b5c;}"+
-    ".drk-promo__code{display:inline-flex;border-radius:10px;overflow:hidden;border:2px dashed #d4af37;box-shadow:0 0 0 4px rgba(212,175,55,.08);}"+
-    ".drk-promo.urgente .drk-promo__code{border-color:#ff3b5c;box-shadow:0 0 0 4px rgba(255,59,92,.1);}"+
-    ".drk-promo__lbl{background:rgba(212,175,55,.12);color:#e8dcae;font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:10px 12px;font-family:'Oswald','Arial Narrow',sans-serif;display:flex;align-items:center;}"+
-    ".drk-promo__val{background:linear-gradient(180deg,#f6dd86,#d4af37);color:#141414;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:700;font-size:19px;letter-spacing:.14em;padding:10px 18px;}"+
-    ".drk-promo.urgente .drk-promo__val{background:linear-gradient(180deg,#ff7a90,#ff3b5c);color:#fff;}"+
-    /* union: voucher pegado al titulo Week off */
-    ".drk-promo-activa .drk-promo{border-radius:14px 14px 0 0 !important;border-bottom:none !important;margin-bottom:0 !important;}"+
-    /* titulo nativo Week off: centrado, mismo marco, integrado */
-    ".drk-promo-activa .js-products-best-seller-title{position:relative;font-family:'Oswald','Arial Narrow',sans-serif !important;color:#fff !important;font-size:24px !important;text-transform:uppercase !important;font-weight:700 !important;letter-spacing:.04em !important;text-align:center !important;background:linear-gradient(180deg,#20060c,#0d0d0d) !important;border:1.5px solid #d4af37 !important;border-top:none !important;border-radius:0 0 14px 14px !important;padding:13px 18px !important;margin:0 0 14px !important;}"+
-    ".drk-promo-activa .js-products-best-seller-title::before,.drk-promo-activa .js-products-best-seller-title::after{content:'';display:inline-block;width:26px;height:2px;background:linear-gradient(90deg,transparent,#d4af37);vertical-align:middle;margin:0 12px 4px;}"+
+    "@keyframes drkPrLat{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.7)}}"+
+    ".drk-promo__tit{text-align:center;line-height:.82;text-transform:uppercase;font-weight:700;font-size:clamp(44px,11vw,118px);letter-spacing:-.01em;margin:0;}"+
+    ".drk-promo__tit .l1{display:block;background:linear-gradient(180deg,#fff 36%,#b9b9b9);-webkit-background-clip:text;background-clip:text;color:transparent;}"+
+    ".drk-promo__tit .l2{display:block;position:relative;color:transparent;-webkit-text-stroke:2.5px #d4af37;letter-spacing:.06em;}"+
+    ".drk-promo.urgente .drk-promo__tit .l2{-webkit-text-stroke-color:#ff3b5c;}"+
+    ".drk-promo__tit .l2::after{content:'OFF';position:absolute;left:0;right:0;top:0;bottom:0;"+
+      "background:linear-gradient(180deg,#f6dd86,#b8901f);-webkit-background-clip:text;background-clip:text;color:transparent;"+
+      "clip-path:inset(var(--corte,58%) 0 0 0);}"+
+    ".drk-promo.urgente .drk-promo__tit .l2::after{background:linear-gradient(180deg,#ff8fa1,#ff3b5c);-webkit-background-clip:text;background-clip:text;}"+
+    ".drk-promo__rule{height:1px;background:linear-gradient(90deg,transparent,#d4af37,transparent);margin:24px 0 18px;}"+
+    ".drk-promo__row{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;}"+
+    ".drk-promo__lbl{font-size:11px;letter-spacing:.14em;color:#9a9a9a;text-transform:uppercase;}"+
+    ".drk-promo__clk{display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums;}"+
+    ".drk-promo__n{font-size:38px;font-weight:700;color:#f6dd86;line-height:1;}"+
+    ".drk-promo.urgente .drk-promo__n{color:#ff8fa1;}"+
+    ".drk-promo__u{font-size:12px;color:#8d7a4f;margin-right:9px;letter-spacing:.06em;}"+
+    ".drk-promo__bar{margin-top:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.07);overflow:hidden;}"+
+    ".drk-promo__fill{height:100%;background:linear-gradient(90deg,#800020,#d4af37);width:0;transition:width .6s ease;}"+
+    ".drk-promo.urgente .drk-promo__fill{background:linear-gradient(90deg,#800020,#ff3b5c);}"+
+    ".drk-promo__foot{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.1em;color:#6b6b6b;margin-top:7px;text-transform:uppercase;}"+
+    "@media(max-width:560px){.drk-promo{padding:30px 18px 20px;}.drk-promo__n{font-size:30px;}.drk-promo__kicker{font-size:9.5px;letter-spacing:.16em;}}"+
+    /* titulo nativo de la seccion, unido al voucher */
+    ".drk-promo-activa .drk-promo{border-radius:16px 16px 0 0 !important;border-bottom:none !important;margin-bottom:0 !important;}"+
+    ".drk-promo-activa .js-products-best-seller-title{position:relative;font-family:'Oswald','Arial Narrow',sans-serif !important;color:#fff !important;"+
+      "font-size:22px !important;text-transform:uppercase !important;font-weight:600 !important;letter-spacing:.06em !important;text-align:center !important;"+
+      "background:linear-gradient(180deg,#120d0f,#0b0b0b) !important;border:1px solid rgba(212,175,55,.28) !important;border-top:none !important;"+
+      "border-radius:0 0 16px 16px !important;padding:13px 18px !important;margin:0 0 14px !important;}"+
+    ".drk-promo-activa .js-products-best-seller-title::before,.drk-promo-activa .js-products-best-seller-title::after{content:'';display:inline-block;"+
+      "width:26px;height:1px;background:linear-gradient(90deg,transparent,#d4af37);vertical-align:middle;margin:0 12px 5px;}"+
     ".drk-promo-activa .js-products-best-seller-title::after{background:linear-gradient(90deg,#d4af37,transparent);}";
   try{var st=document.createElement('style');st.appendChild(document.createTextNode(CSS));(document.head||document.documentElement).appendChild(st);}catch(e){}
 
   function z(n){return(n<10?'0':'')+n;}
+
   function build(){
     if(document.getElementById('drk-promo')) return true;
     var sec=document.querySelector(ANCLA); if(!sec) return false;
     var d=document.createElement('div'); d.id='drk-promo'; d.className='drk-promo';
-    d.innerHTML='<div class="drk-promo__top"></div><div class="drk-promo__in">'+
-      '<span class="drk-promo__tag"><span class="drk-promo__dot"></span> <span class="drk-promo__tagtxt">Oferta por tiempo limitado</span></span>'+
-      '<div class="drk-promo__h">Hasta <b>'+OFF+'</b></div>'+
-      '<div class="drk-promo__tmr">'+
-        '<span class="drk-promo__u"><span class="drk-promo__n" data-u="d">00</span><span class="drk-promo__l">D\u00edas</span></span><span class="drk-promo__s">:</span>'+
-        '<span class="drk-promo__u"><span class="drk-promo__n" data-u="h">00</span><span class="drk-promo__l">Horas</span></span><span class="drk-promo__s">:</span>'+
-        '<span class="drk-promo__u"><span class="drk-promo__n" data-u="m">00</span><span class="drk-promo__l">Min</span></span><span class="drk-promo__s">:</span>'+
-        '<span class="drk-promo__u"><span class="drk-promo__n" data-u="sc">00</span><span class="drk-promo__l">Seg</span></span>'+
+    d.innerHTML='<div class="drk-promo__kicker"><span class="drk-promo__dot"></span> <span class="drk-promo__tagtxt">Oferta por tiempo limitado</span></div>'+
+      '<div class="drk-promo__tit"><span class="l1">Proteínas</span><span class="l2">OFF</span></div>'+
+      '<div class="drk-promo__rule"></div>'+
+      '<div class="drk-promo__row"><span class="drk-promo__lbl">Termina en</span>'+
+        '<span class="drk-promo__clk">'+
+          '<b class="drk-promo__n" data-u="d">00</b><span class="drk-promo__u">d</span>'+
+          '<b class="drk-promo__n" data-u="h">00</b><span class="drk-promo__u">h</span>'+
+          '<b class="drk-promo__n" data-u="m">00</b><span class="drk-promo__u">m</span>'+
+          '<b class="drk-promo__n" data-u="sc">00</b><span class="drk-promo__u">s</span>'+
+        '</span>'+
       '</div>'+
-      '</div>';
+      '<div class="drk-promo__bar"><div class="drk-promo__fill"></div></div>'+
+      '<div class="drk-promo__foot"><span>20 oct</span><span class="drk-promo__restan"></span><span>5 nov</span></div>';
     sec.insertBefore(d, sec.firstChild);
     sec.classList.add('drk-promo-activa');
     return true;
   }
+
   function tick(){
-    var r=FIN-Date.now(), d=document.getElementById('drk-promo');
-    if(r<=0){ if(d&&d.parentNode) d.parentNode.removeChild(d); var sx=document.querySelector(ANCLA); if(sx) sx.classList.remove('drk-promo-activa'); return; }   // terminó -> desaparece + título vuelve a normal
+    var ahora=Date.now(), r=FIN-ahora, d=document.getElementById('drk-promo');
+    if(r<=0){
+      if(d&&d.parentNode) d.parentNode.removeChild(d);
+      var sx=document.querySelector(ANCLA); if(sx) sx.classList.remove('drk-promo-activa');
+      return;
+    }
     if(!d){ if(!build()) return; d=document.getElementById('drk-promo'); }
     var s=Math.floor(r/1000);
     d.querySelector('[data-u="d"]').textContent=z(Math.floor(s/86400));
     d.querySelector('[data-u="h"]').textContent=z(Math.floor(s%86400/3600));
     d.querySelector('[data-u="m"]').textContent=z(Math.floor(s%3600/60));
     d.querySelector('[data-u="sc"]').textContent=z(s%60);
+
+    var pct=Math.min(100,Math.max(0,(ahora-INICIO)/(FIN-INICIO)*100));
+    d.querySelector('.drk-promo__fill').style.width=pct+'%';
+    d.querySelector('.drk-promo__restan').textContent=Math.floor(s/86400)+' días restantes';
+    // el OFF se va llenando de oro con el avance
+    var l2=d.querySelector('.drk-promo__tit .l2');
+    if(l2) l2.style.setProperty('--corte',(100-pct).toFixed(1)+'%');
+
     var urg = r <= URG_H*3600*1000;
     d.classList.toggle('urgente', urg);
-    d.querySelector('.drk-promo__tagtxt').textContent = urg ? '\u00a1\u00daltimas horas!' : 'Oferta limitada';
+    d.querySelector('.drk-promo__tagtxt').textContent = urg ? '¡Últimas horas!' : 'Oferta por tiempo limitado';
   }
   document.addEventListener('DOMContentLoaded', tick);
   setInterval(tick, 1000);
@@ -1230,17 +1255,23 @@ document.addEventListener("DOMContentLoaded", function () {
    Desaparece solo al terminar. NO toca otros productos.
    ============================================================ */
 (function(){
-  var FIN = new Date('2026-10-05T23:59:59-03:00').getTime();
-  var OFF = '-10%';
+  var FIN = new Date('2026-11-05T23:59:59-03:00').getTime();
+  var OFF = 'OFF';
   var PROMO = {
-    "ena-whey-protein-truemade-2lb":1,
-    "ena-100-whey-2lbs-1dm3m":1,
-    "body-advance-whey-protein-2lb":1,
-    "star-nutrition-colageno-hidrolizado-limon-210g-1vcqh":1,
+    "gold-100-whey-protein-5lbs-1fcf6":1,
+    "star-nutrition-just-plant-2lb-f5qjc":1,
+    "gold-vegetal-protein-isolate-2lbs-c4jxy":1,
+    "ena-starter-protein-400grs-1aizt":1,
+    "gold-100-whey-protein-2lbs-1or33":1,
     "body-advance-whey-protein-2lb-doypack-1wi5n":1,
-    "ena-ultra-mass-1-5kg":1,
-    "star-nutrition-mutant-mass-1-5kg":1,
-    "2-pancakes-proteicos-granger-mixto-11s0s":1
+    "one-fit-classic-whey-protein-907g-10qme":1,
+    "body-advance-whey-protein-2lb":1,
+    "ena-100-whey-2lbs-1dm3m":1,
+    "ena-diet-protein-13nk7":1,
+    "star-nutrition-just-whey-2lb-1ke13":1,
+    "ena-whey-protein-truemade-2lb":1,
+    "star-nutrition-whey-protein-platinum-1kg-pote":1,
+    "star-nutrition-platinum-whey-protein-1kg-doypack":1
   };
   var CSS=".drk-of{display:inline-flex;align-items:center;gap:7px;position:relative;background:linear-gradient(180deg,#a3122f,#7a0020);color:#fff;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:700;padding:7px 14px 7px 12px;box-shadow:0 4px 12px rgba(0,0,0,.45);border-top:1px solid rgba(246,221,134,.6);border-bottom:1px solid rgba(0,0,0,.3);z-index:6;}"+
     ".drk-of::after{content:'';position:absolute;right:-11px;top:0;bottom:0;width:11px;background:linear-gradient(180deg,#a3122f,#7a0020);clip-path:polygon(0 0,100% 50%,0 100%);}"+
@@ -1285,58 +1316,54 @@ document.addEventListener("DOMContentLoaded", function () {
 })();
 
 /* ============================================================
-   PROMO EN FICHA · cartel con código DRAKO360 + cronómetro
-   SOLO en los 10 productos de la promo · debajo del precio.
-   Sincronizado al mismo FIN (domingo 23). Desaparece solo.
+   PROTEÍNAS OFF · FICHA · linea minima con cronometro
+   Solo en los productos de PROMO, debajo del precio. Una sola fila
+   entre dos hairlines doradas: punto pulsante + "Proteínas OFF ·
+   termina en" + el tiempo. Sin porcentaje a la vista.
+   Sincronizado al FIN (5/11). Desaparece solo al llegar a 0.
    ============================================================ */
 (function(){
-  var FIN = new Date('2026-10-05T23:59:59-03:00').getTime();
-  var CODE = 'DRAKO360';
-  var OFF  = '10% OFF';
+  var FIN = new Date('2026-11-05T23:59:59-03:00').getTime();
   var PROMO = {
-    "ena-whey-protein-truemade-2lb":1,
-    "ena-100-whey-2lbs-1dm3m":1,
-    "body-advance-whey-protein-2lb":1,
-    "star-nutrition-colageno-hidrolizado-limon-210g-1vcqh":1,
+    "gold-100-whey-protein-5lbs-1fcf6":1,
+    "star-nutrition-just-plant-2lb-f5qjc":1,
+    "gold-vegetal-protein-isolate-2lbs-c4jxy":1,
+    "ena-starter-protein-400grs-1aizt":1,
+    "gold-100-whey-protein-2lbs-1or33":1,
     "body-advance-whey-protein-2lb-doypack-1wi5n":1,
-    "ena-ultra-mass-1-5kg":1,
-    "star-nutrition-mutant-mass-1-5kg":1,
-    "2-pancakes-proteicos-granger-mixto-11s0s":1
+    "one-fit-classic-whey-protein-907g-10qme":1,
+    "body-advance-whey-protein-2lb":1,
+    "ena-100-whey-2lbs-1dm3m":1,
+    "ena-diet-protein-13nk7":1,
+    "star-nutrition-just-whey-2lb-1ke13":1,
+    "ena-whey-protein-truemade-2lb":1,
+    "star-nutrition-whey-protein-platinum-1kg-pote":1,
+    "star-nutrition-platinum-whey-protein-1kg-doypack":1
   };
-  var CSS=".drk-fp{position:relative;overflow:hidden;border-radius:12px;border:1.5px solid #d4af37;background:linear-gradient(135deg,#4a0014,#20060c 60%,#0d0d0d);box-shadow:0 6px 20px rgba(128,0,32,.3);padding:14px 16px;margin:14px 0;}"+
-    ".drk-fp::before{content:'';position:absolute;top:-40%;right:-10%;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.15),transparent 70%);pointer-events:none;}"+
-    ".drk-fp__top{position:relative;display:flex;align-items:center;gap:8px;margin-bottom:12px;}"+
-    ".drk-fp__tag{display:inline-flex;align-items:center;gap:6px;color:#f6dd86;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:11px;}"+
-    ".drk-fp__dot{width:6px;height:6px;border-radius:50%;background:#f6dd86;animation:drkFpPulse 1.2s infinite;}"+
-    "@keyframes drkFpPulse{0%,100%{opacity:1}50%{opacity:.3}}"+
-    ".drk-fp__off{margin-left:auto;background:linear-gradient(180deg,#f6dd86,#d4af37);color:#141414;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:700;font-size:15px;padding:3px 10px;border-radius:6px;text-transform:uppercase;}"+
-    ".drk-fp__clock{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:12px;}"+
-    ".drk-fp__cu{display:flex;flex-direction:column;align-items:center;gap:3px;}"+
-    ".drk-fp__n{font-family:'Oswald','Arial Narrow',sans-serif;font-weight:700;font-size:22px;color:#141414;background:linear-gradient(180deg,#f6dd86,#d4af37);border-radius:7px;padding:6px 9px;min-width:40px;text-align:center;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.5);font-variant-numeric:tabular-nums;}"+
-    ".drk-fp__l{font-size:8px;text-transform:uppercase;letter-spacing:.08em;color:#c9a86a;}"+
-    ".drk-fp__s{color:#d4af37;font-weight:700;font-family:'Oswald','Arial Narrow',sans-serif;font-size:18px;margin-top:5px;}"+
-    ".drk-fp__mid{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;}"+
-    ".drk-fp__code{display:inline-flex;border-radius:9px;overflow:hidden;border:2px dashed #d4af37;flex:0 0 auto;box-shadow:0 0 0 4px rgba(212,175,55,.08);}"+
-    ".drk-fp__code .l{background:rgba(212,175,55,.12);color:#e8dcae;font-size:9px;text-transform:uppercase;letter-spacing:.05em;padding:9px 10px;font-family:'Oswald','Arial Narrow',sans-serif;display:flex;align-items:center;}"+
-    ".drk-fp__code .v{background:linear-gradient(180deg,#f6dd86,#d4af37);color:#141414;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:700;font-size:17px;letter-spacing:.12em;padding:9px 15px;}"+
-    ".drk-fp__foot{position:relative;text-align:center;color:#cbb98a;font-size:11px;margin-top:11px;line-height:1.3;}"+
-    ".drk-fp__foot b{color:#f6dd86;}";
+
+  var CSS=".drk-fp{display:flex;align-items:center;gap:9px;margin:14px 0 2px;padding:11px 2px 10px;"+
+      "border-top:1px solid rgba(212,175,55,.26);border-bottom:1px solid rgba(212,175,55,.26);"+
+      "font-family:'Oswald','Arial Narrow',sans-serif;}"+
+    ".drk-fp__dot{width:6px;height:6px;border-radius:50%;background:#f6dd86;flex:0 0 auto;animation:drkFpLat 1.4s infinite;}"+
+    "@keyframes drkFpLat{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.22;transform:scale(.68)}}"+
+    ".drk-fp__et{font-size:10px;letter-spacing:.16em;color:#9b9b9b;text-transform:uppercase;}"+
+    ".drk-fp__et b{color:#f6dd86;font-weight:600;}"+
+    ".drk-fp__t{margin-left:auto;font-size:19px;font-weight:500;color:#f6dd86;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;}"+
+    ".drk-fp__t small{font-size:11px;color:#8d7a4f;font-weight:400;}"+
+    "@media(max-width:420px){.drk-fp{gap:7px;}.drk-fp__et{font-size:9px;letter-spacing:.1em;}.drk-fp__t{font-size:16px;}}";
   try{var st=document.createElement('style');st.appendChild(document.createTextNode(CSS));(document.head||document.documentElement).appendChild(st);}catch(e){}
 
   function z(n){return(n<10?'0':'')+n;}
   function slugFrom(u){ var m=(u||'').match(/\/productos\/([^\/?#]+)/); return m?m[1]:null; }
-  function build(box){
+
+  function build(){
     var d=document.createElement('div'); d.id='drk-fp'; d.className='drk-fp';
-    d.innerHTML='<div class="drk-fp__top"><span class="drk-fp__tag"><span class="drk-fp__dot"></span> Oferta por tiempo limitado</span><span class="drk-fp__off">'+OFF+'</span></div>'+
-      '<div class="drk-fp__clock">'+
-        '<div class="drk-fp__cu"><span class="drk-fp__n" data-u="d">00</span><span class="drk-fp__l">D\u00edas</span></div><span class="drk-fp__s">:</span>'+
-        '<div class="drk-fp__cu"><span class="drk-fp__n" data-u="h">00</span><span class="drk-fp__l">Horas</span></div><span class="drk-fp__s">:</span>'+
-        '<div class="drk-fp__cu"><span class="drk-fp__n" data-u="m">00</span><span class="drk-fp__l">Min</span></div><span class="drk-fp__s">:</span>'+
-        '<div class="drk-fp__cu"><span class="drk-fp__n" data-u="sc">00</span><span class="drk-fp__l">Seg</span></div>'+
-      '</div>'+
-      '<div class="drk-fp__foot">Descuento aplicado autom\u00e1ticamente \u00b7 <b>'+OFF+'</b> \ud83d\udd25</div>';
+    d.innerHTML='<span class="drk-fp__dot"></span>'+
+      '<span class="drk-fp__et"><b>Prote\u00ednas OFF</b> \u00b7 termina en</span>'+
+      '<span class="drk-fp__t"><span data-u="d">00</span><small>d</small> <span data-u="hms">00:00:00</span></span>';
     return d;
   }
+
   function tick(){
     if(!document.querySelector('h1.js-product-name')) return;      // solo en ficha
     var slug=slugFrom(location.pathname);
@@ -1344,19 +1371,17 @@ document.addEventListener("DOMContentLoaded", function () {
     var r=FIN-Date.now();
     if(!slug || !PROMO[slug] || r<=0){ if(d&&d.parentNode) d.parentNode.removeChild(d); return; }
     if(!d){
-      /* ancla: debajo del precio / caja de transferencia */
       var box=document.querySelector('.js-price-container') ||
               document.querySelector('.js-product-price-container') ||
               document.querySelector('h1.js-product-name');
       if(!box||!box.parentNode) return;
-      d=build(box);
+      d=build();
       box.parentNode.insertBefore(d, box.nextSibling);
     }
     var s=Math.floor(r/1000);
-    d.querySelector('[data-u="d"]').textContent=z(Math.floor(s/86400));
-    d.querySelector('[data-u="h"]').textContent=z(Math.floor(s%86400/3600));
-    d.querySelector('[data-u="m"]').textContent=z(Math.floor(s%3600/60));
-    d.querySelector('[data-u="sc"]').textContent=z(s%60);
+    var dd=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), sc=s%60;
+    d.querySelector('[data-u="d"]').textContent=z(dd);
+    d.querySelector('[data-u="hms"]').textContent=z(h)+':'+z(m)+':'+z(sc);
   }
   document.addEventListener('DOMContentLoaded', tick);
   setInterval(tick, 1000);
@@ -1396,7 +1421,7 @@ document.addEventListener("DOMContentLoaded", function () {
    Desaparece solo al llegar a 0. Ancla estable (no por posición).
    ============================================================ */
 (function(){
-  var FIN = new Date('2026-10-05T23:59:59-03:00').getTime();
+  var FIN = new Date('2026-11-05T23:59:59-03:00').getTime();
   var ANCLA = 'section.js-section-products-featured, .section-featured-home, [data-store="home-products-featured"]';
 
   var CSS=".drk-vu{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;"+
@@ -1425,7 +1450,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var sec=document.querySelector(ANCLA); if(!sec) return false;
     var d=document.createElement('div'); d.id='drk-vu-semana'; d.className='drk-vu';
     d.innerHTML='<div class="drk-vu__l"><span class="drk-vu__dot"></span>'+
-      '<span class="drk-vu__txt">Las ofertas terminan en</span></div>'+
+      '<span class="drk-vu__txt">Prote\u00ednas OFF termina en</span></div>'+
       '<div class="drk-vu__tmr">'+
         '<span class="drk-vu__u"><span class="drk-vu__n" data-vu="d">00</span><span class="drk-vu__cap">d\u00edas</span></span><span class="drk-vu__s">:</span>'+
         '<span class="drk-vu__u"><span class="drk-vu__n" data-vu="h">00</span><span class="drk-vu__cap">hs</span></span><span class="drk-vu__s">:</span>'+
