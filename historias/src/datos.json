@@ -1,306 +1,261 @@
 [
  {
-  "tema": "Creatina",
   "stat": "1 kg",
   "statLabel": "de carne por día",
   "titulo": "La creatina de la comida *no alcanza*",
-  "texto": "Para llegar a los 3 a 5 g diarios que se usan en los estudios tendrías que comer cerca de 1 kg de carne roja por día. Y la cocción destruye parte. Por eso se suplementa.",
+  "texto": "Para llegar a 3-5 g diarios tendrías que comer cerca de 1 kg de carne roja por día.",
   "fuente": "ISSN, Kreider et al. 2017"
  },
  {
-  "tema": "Whey",
   "stat": "9 L",
   "statLabel": "de suero por kilo de queso",
   "titulo": "La whey era un *desecho*",
-  "texto": "Para hacer 1 kg de queso quedan unos 9 litros de suero. Durante décadas se tiraba. Hoy, filtrado y secado, es la proteína más estudiada del mundo.",
+  "texto": "Por cada kilo de queso quedan unos 9 litros de suero. Antes se tiraba; hoy es la proteína más estudiada.",
   "fuente": "Industria láctea, FAO"
  },
  {
-  "tema": "Proteína",
   "titulo": "La ventana de 30 minutos es un *mito*",
-  "texto": "No hace falta salir corriendo del gym a tomar el batido. Un meta-análisis mostró que lo que más pesa es la proteína total del día, no el minuto exacto en que la tomás.",
+  "texto": "Lo que más pesa es la proteína total del día, no el minuto exacto en que tomás el batido.",
   "fuente": "Schoenfeld, Aragon y Krieger, 2013"
  },
  {
-  "tema": "Omega 3",
   "titulo": "Los peces *no fabrican* omega 3",
-  "texto": "El EPA y el DHA los producen las microalgas. Los peces los acumulan al comerlas, directa o indirectamente. Por eso también existe omega 3 de algas, apto vegano.",
+  "texto": "El EPA y el DHA los producen las microalgas. Los peces solo los acumulan al comerlas.",
   "fuente": "Revisiones de bioquímica marina"
  },
  {
-  "tema": "Cafeína",
   "stat": "~5 h",
   "statLabel": "vida media",
   "titulo": "El café de la tarde te *roba sueño*",
-  "texto": "La cafeína tarda unas 5 horas en bajar a la mitad. En un estudio, tomarla incluso 6 horas antes de dormir redujo el sueño en más de 1 hora.",
+  "texto": "Tarda unas 5 horas en bajar a la mitad. Tomarla 6 h antes de dormir te puede quitar 1 hora de sueño.",
   "fuente": "Drake et al., 2013"
  },
  {
-  "tema": "Creatina",
   "titulo": "Se descubrió *en 1832*",
-  "texto": "El químico francés Michel Eugène Chevreul la aisló de la carne. Por eso se llama así: viene del griego «kreas», que significa carne.",
+  "texto": "La aisló el químico Michel Chevreul de la carne. Su nombre viene del griego «kreas»: carne.",
   "fuente": "Historia de la bioquímica"
  },
  {
-  "tema": "Beta-alanina",
   "titulo": "El *hormigueo* no es peligroso",
-  "texto": "Esa picazón en la cara y las manos se llama parestesia. Es inofensiva: la beta-alanina activa unos receptores de las neuronas de la piel. Dividir la dosis la reduce.",
+  "texto": "Esa picazón se llama parestesia y es inofensiva. Dividir la dosis la reduce.",
   "fuente": "Liu et al., 2012 · ISSN 2015"
  },
  {
-  "tema": "Proteína",
   "stat": "100 g",
   "statLabel": "en una sola comida",
   "titulo": "El cuerpo *no tira* la proteína extra",
-  "texto": "Se decía que más de 25 g por comida se desperdiciaban. Un estudio de 2023 dio 100 g de una vez y la respuesta muscular fue mayor y duró más de 12 horas.",
+  "texto": "En un estudio de 2023, 100 g de una vez dieron una respuesta muscular mayor y más larga que 25 g.",
   "fuente": "Trommelen et al., Cell Reports Medicine 2023"
  },
  {
-  "tema": "Suplementos",
   "stat": "14,8 %",
   "statLabel": "con sustancias no declaradas",
   "titulo": "Lo *trucho* existe",
-  "texto": "Un análisis de 634 suplementos de 13 países encontró que casi 1 de cada 7 tenía esteroides que no figuraban en la etiqueta. Comprar originales no es un detalle.",
+  "texto": "Casi 1 de cada 7 suplementos analizados en 13 países tenía esteroides no declarados.",
   "fuente": "Geyer et al., 2004"
  },
  {
-  "tema": "Magnesio",
   "stat": "+300",
   "statLabel": "reacciones en tu cuerpo",
   "titulo": "El mineral que *hace de todo*",
-  "texto": "El magnesio participa en más de 300 reacciones enzimáticas: producción de energía, contracción muscular, sueño y síntesis de proteínas.",
+  "texto": "Participa en más de 300 reacciones: energía, contracción muscular, sueño y síntesis de proteínas.",
   "fuente": "NIH, Office of Dietary Supplements"
  },
  {
-  "tema": "Colágeno",
   "stat": "30 %",
   "statLabel": "de tus proteínas",
   "titulo": "La proteína *más abundante* del cuerpo",
-  "texto": "El colágeno forma cerca de un tercio de todas las proteínas del cuerpo. Está en tendones, piel, huesos y cartílagos.",
+  "texto": "Forma cerca de un tercio de todas las proteínas del cuerpo: tendones, piel, huesos y cartílagos.",
   "fuente": "Revisiones de bioquímica"
  },
  {
-  "tema": "Placebo",
   "titulo": "El poder de *creer*",
-  "texto": "En 1972, unos atletas creyeron recibir esteroides, pero era placebo. Igual subieron sus marcas de fuerza. La mente rinde, pero los resultados reales los da la evidencia.",
+  "texto": "Atletas que creían tomar esteroides, pero recibían placebo, igual aumentaron su fuerza.",
   "fuente": "Ariel y Saville, 1972"
  },
  {
-  "tema": "Creatina",
   "titulo": "La fase de carga es *opcional*",
-  "texto": "Con 20 g por día saturás el músculo en 5 a 7 días. Con 3 a 5 g diarios llegás al mismo lugar en 3 a 4 semanas, sin cargar. El resultado final es igual.",
+  "texto": "Con 3-5 g diarios saturás el músculo en 3-4 semanas. Cargar solo acelera el proceso.",
   "fuente": "Hultman et al., 1996"
  },
  {
-  "tema": "Nitratos",
   "titulo": "El enjuague bucal *frena* la remolacha",
-  "texto": "Las bacterias de tu boca convierten el nitrato de la remolacha en nitrito, el paso clave para su efecto. El enjuague antibacteriano corta ese proceso.",
+  "texto": "Las bacterias de tu boca activan el nitrato de la remolacha. El enjuague antibacteriano corta ese paso.",
   "fuente": "Govoni et al., 2008"
  },
  {
-  "tema": "Whey",
   "titulo": "El *isolado* casi no tiene lactosa",
-  "texto": "La whey isolada pasa por un filtrado extra que deja más del 90 % de proteína y muy poca lactosa. Muchas personas que no toleran la lactosa la digieren sin problema.",
+  "texto": "Su filtrado extra deja más del 90 % de proteína y muy poca lactosa.",
   "fuente": "Fichas técnicas de proteína aislada"
  },
  {
-  "tema": "Vitamina D",
   "titulo": "En realidad es una *hormona*",
-  "texto": "Tu piel la fabrica con la luz UVB del sol, y el cuerpo la usa como una hormona. Regula el calcio, los huesos y hasta la función muscular.",
+  "texto": "Tu piel la fabrica con el sol y el cuerpo la usa como hormona para huesos y músculos.",
   "fuente": "NIH, Office of Dietary Supplements"
  },
  {
-  "tema": "Leucina",
   "stat": "2-3 g",
   "statLabel": "de leucina por comida",
   "titulo": "El *interruptor* del músculo",
-  "texto": "La leucina es el aminoácido que «enciende» la síntesis de proteína muscular. 25 g de whey ya traen unos 2,5 g de leucina.",
+  "texto": "Es el aminoácido que activa la síntesis muscular. 25 g de whey ya traen unos 2,5 g.",
   "fuente": "Norton y Layman, 2006"
  },
  {
-  "tema": "Cafeína",
   "titulo": "Tu ADN decide cómo te *pega*",
-  "texto": "Una variante del gen CYP1A2 define si metabolizás la cafeína rápido o lento. Por eso a algunos un café los deja sin dormir y a otros no les hace nada.",
+  "texto": "Una variante del gen CYP1A2 define si la metabolizás rápido o lento.",
   "fuente": "Cornelis et al., JAMA 2006"
  },
  {
-  "tema": "Caseína",
   "stat": "~7 h",
   "statLabel": "liberando aminoácidos",
   "titulo": "La proteína *de liberación lenta*",
-  "texto": "En el estómago, la caseína forma una especie de gel que se digiere despacio. Por eso se usa antes de dormir: alimenta el músculo durante horas.",
+  "texto": "Forma un gel en el estómago y libera aminoácidos durante horas. Ideal antes de dormir.",
   "fuente": "Boirie et al., 1997"
  },
  {
-  "tema": "Colágeno",
   "titulo": "Sin vitamina C *no se arma*",
-  "texto": "Tu cuerpo necesita vitamina C para fabricar colágeno. Un estudio con gelatina y vitamina C antes de entrenar duplicó un marcador de producción de colágeno.",
+  "texto": "Tu cuerpo necesita vitamina C para producir colágeno.",
   "fuente": "Shaw et al., 2017"
  },
  {
-  "tema": "Creatina",
   "titulo": "También es *para el cerebro*",
-  "texto": "El cerebro usa creatina como fuente rápida de energía. Hay estudios con mejoras de memoria, sobre todo en personas vegetarianas o con falta de sueño.",
+  "texto": "El cerebro también la usa como energía rápida, sobre todo con falta de sueño.",
   "fuente": "Avgerinos et al., 2018"
  },
  {
-  "tema": "Omega 3",
   "titulo": "«1000 mg» *no es* 1000 mg de omega 3",
-  "texto": "Una cápsula de 1000 mg de aceite de pescado suele traer unos 300 mg de EPA + DHA. Mirá la etiqueta: lo que importa es la suma de esos dos.",
+  "texto": "Una cápsula de 1000 mg de aceite de pescado suele traer unos 300 mg de EPA + DHA.",
   "fuente": "NIH, Office of Dietary Supplements"
  },
  {
-  "tema": "Hidratación",
   "stat": "2 %",
   "statLabel": "de tu peso en agua",
   "titulo": "Poca deshidratación, *mucho impacto*",
-  "texto": "Perder solo un 2 % del peso corporal en sudor ya puede bajar tu rendimiento. En alguien de 80 kg son apenas 1,6 litros.",
+  "texto": "Perder solo el 2 % de tu peso en sudor ya puede bajar tu rendimiento.",
   "fuente": "ACSM, posición sobre hidratación"
  },
  {
-  "tema": "BCAA",
   "titulo": "Si comés proteína, los BCAA *no suman*",
-  "texto": "Los BCAA son 3 de los 9 aminoácidos esenciales. Solos no alcanzan para construir músculo. Si ya llegás a tu proteína diaria, no hacen diferencia.",
+  "texto": "Solos no construyen músculo. Si ya llegás a tu proteína diaria, no hacen diferencia.",
   "fuente": "Wolfe, 2017"
  },
  {
-  "tema": "Citrulina",
   "titulo": "Su nombre viene de *la sandía*",
-  "texto": "La citrulina se descubrió en la sandía, cuyo nombre científico es Citrullus lanatus. Tu cuerpo la convierte en arginina y eso favorece el flujo sanguíneo.",
+  "texto": "Se descubrió en la sandía, Citrullus lanatus, y de ahí viene su nombre.",
   "fuente": "Wada, 1930 · revisiones posteriores"
  },
  {
-  "tema": "Creatina",
   "titulo": "No daña los riñones *en personas sanas*",
-  "texto": "Décadas de estudios no encontraron daño renal en personas sanas con las dosis recomendadas. Si tenés una enfermedad renal, consultá con tu médico.",
+  "texto": "Décadas de estudios no encontraron daño renal en personas sanas con las dosis recomendadas.",
   "fuente": "Antonio et al., JISSN 2021"
  },
  {
-  "tema": "Proteína",
   "stat": "20-30 %",
   "statLabel": "se gasta en digerirla",
   "titulo": "La proteína *quema* al digerirse",
-  "texto": "De cada 100 calorías de proteína, entre 20 y 30 se usan solo para digerirla. En carbohidratos y grasas es mucho menos. Además es lo que más sacia.",
+  "texto": "De cada 100 calorías de proteína, entre 20 y 30 se gastan solo en digerirla.",
   "fuente": "Westerterp, 2004"
  },
  {
-  "tema": "Hierro",
   "titulo": "El mate *compite* con el hierro",
-  "texto": "Los taninos del té, el café y el mate reducen la absorción del hierro de origen vegetal. Separalos de las comidas y sumá vitamina C para absorber más.",
+  "texto": "El té, el café y el mate reducen la absorción del hierro vegetal. Separalos de las comidas.",
   "fuente": "Hurrell et al., 1999"
  },
  {
-  "tema": "Glutamina",
   "titulo": "Tu cuerpo ya la *fabrica*",
-  "texto": "La glutamina es el aminoácido más abundante en sangre y músculo, y la producís sola. Para ganar masa muscular la evidencia es pobre.",
+  "texto": "Es el aminoácido más abundante del cuerpo y lo producís solo.",
   "fuente": "Gleeson, 2008"
  },
  {
-  "tema": "Proteína vegetal",
   "titulo": "Arveja + arroz = *proteína completa*",
-  "texto": "A la proteína de arveja le falta metionina y a la de arroz, lisina. Combinadas se completan. Por eso muchas proteínas veganas mezclan las dos.",
+  "texto": "A la arveja le falta metionina y al arroz, lisina. Juntas se completan.",
   "fuente": "Gorissen et al., 2018"
  },
  {
-  "tema": "Cafeína",
   "stat": "3-6 mg",
   "statLabel": "por kg de peso",
   "titulo": "La dosis que *rinde*",
-  "texto": "Los estudios usan entre 3 y 6 mg de cafeína por kilo, entre 30 y 60 minutos antes de entrenar. Para 70 kg son 210 a 420 mg. Más no siempre es mejor.",
+  "texto": "Los estudios usan 3 a 6 mg por kilo, entre 30 y 60 minutos antes de entrenar.",
   "fuente": "ISSN, Guest et al. 2021"
  },
  {
-  "tema": "Creatina",
   "titulo": "La *monohidrato* sigue ganando",
-  "texto": "Es la forma con cientos de estudios detrás. Las versiones «mejoradas», como la etil éster, no demostraron ser superiores, e incluso se degradan más rápido.",
+  "texto": "Es la forma con más estudios. Las versiones «mejoradas» no demostraron ser superiores.",
   "fuente": "Spillane et al., 2009"
  },
  {
-  "tema": "Electrolitos",
   "stat": "~1 g",
   "statLabel": "de sodio por litro de sudor",
   "titulo": "Al sudar perdés *sal*",
-  "texto": "El sudor tiene en promedio cerca de 1 g de sodio por litro, aunque varía mucho entre personas. En entrenamientos largos y con calor, el agua sola puede no alcanzar.",
+  "texto": "El sudor tiene cerca de 1 g de sodio por litro. En entrenamientos largos, el agua sola no alcanza.",
   "fuente": "Baker, 2017"
  },
  {
-  "tema": "Magnesio",
   "titulo": "No todos los magnesios *se absorben* igual",
-  "texto": "El óxido de magnesio tiene mucho magnesio, pero se absorbe poco. El citrato y el bisglicinato se aprovechan mejor. Fijate la forma en la etiqueta.",
+  "texto": "El óxido se absorbe poco. El citrato y el bisglicinato se aprovechan mejor.",
   "fuente": "Firoz y Graber, 2001"
  },
  {
-  "tema": "Proteína",
   "stat": "40 g",
   "statLabel": "antes de dormir",
   "titulo": "El músculo *trabaja de noche*",
-  "texto": "Tomar 40 g de caseína antes de dormir aumentó la síntesis de proteína muscular durante la noche, después de entrenar.",
+  "texto": "40 g de caseína antes de dormir aumentaron la síntesis muscular durante la noche.",
   "fuente": "Res et al., 2012"
  },
  {
-  "tema": "Beta-alanina",
   "stat": "+60 %",
   "statLabel": "de carnosina en 4 semanas",
   "titulo": "Funciona *por acumulación*",
-  "texto": "No sirve tomarla solo antes de entrenar. Con 4 a 6 g diarios la carnosina muscular sube entre 40 y 60 % en 4 semanas. Eso te ayuda a aguantar más.",
+  "texto": "Con 4-6 g diarios la carnosina muscular sube hasta un 60 % en 4 semanas.",
   "fuente": "ISSN, Trexler et al. 2015"
  },
  {
-  "tema": "Creatina",
   "titulo": "El agua va *dentro* del músculo",
-  "texto": "La creatina retiene agua dentro de la fibra muscular, no debajo de la piel. No te «hincha»: el músculo se ve más lleno.",
+  "texto": "Retiene agua dentro de la fibra muscular, no debajo de la piel. No hincha.",
   "fuente": "ISSN, Kreider et al. 2017"
  },
  {
-  "tema": "Colágeno",
   "titulo": "Es una proteína *incompleta*",
-  "texto": "Al colágeno le falta triptófano, un aminoácido esencial. Sirve para tendones y articulaciones, pero no reemplaza a la whey para ganar músculo.",
+  "texto": "Le falta triptófano. Ayuda a las articulaciones, pero no reemplaza a la whey.",
   "fuente": "Revisiones de nutrición deportiva"
  },
  {
-  "tema": "Ashwagandha",
   "stat": "-28 %",
   "statLabel": "de cortisol en 60 días",
   "titulo": "La planta *anti-estrés*",
-  "texto": "En un estudio, 60 días de extracto de ashwagandha bajaron el cortisol, la hormona del estrés, casi un 28 % frente a un placebo.",
+  "texto": "En 60 días bajó el cortisol, la hormona del estrés, casi un 28 %.",
   "fuente": "Chandrasekhar et al., 2012"
  },
  {
-  "tema": "Cafeína",
   "titulo": "Aunque tomes café todos los días, *te sigue sirviendo*",
-  "texto": "Se creía que el consumo habitual anulaba el efecto en el entrenamiento. Un estudio mostró que la mejora en el rendimiento se mantiene igual en quienes toman café a diario.",
+  "texto": "Aunque tomes café todos los días, la cafeína te sigue mejorando el rendimiento.",
   "fuente": "Gonçalves et al., 2017"
  },
  {
-  "tema": "Creatina",
   "titulo": "Ojo con las *gomitas*",
-  "texto": "Análisis independientes de 2024 encontraron gomitas de creatina con mucho menos de lo que decía la etiqueta, y algunas casi sin creatina. El polvo sigue siendo lo más confiable.",
+  "texto": "Análisis de 2024 encontraron gomitas con mucha menos creatina de la que decía la etiqueta.",
   "fuente": "Análisis de laboratorio independientes, 2024"
  },
  {
-  "tema": "Omega 3",
   "titulo": "Todo empezó *con los inuit*",
-  "texto": "En los años 70 se estudió a los inuit de Groenlandia: comían mucha grasa de pescado y tenían pocos infartos. Ahí nació el interés científico por el omega 3.",
+  "texto": "En los 70, los inuit comían mucha grasa de pescado y tenían pocos infartos. Así empezó todo.",
   "fuente": "Bang y Dyerberg, década de 1970"
  },
  {
-  "tema": "Creatina",
   "titulo": "También tu cuerpo la *produce*",
-  "texto": "Hígado, riñones y páncreas fabrican cerca de 1 g de creatina por día. El 95 % termina guardado en los músculos.",
+  "texto": "Hígado, riñones y páncreas fabrican cerca de 1 g por día. El 95 % termina en tus músculos.",
   "fuente": "Brosnan y Brosnan, 2007"
  },
  {
-  "tema": "Vitamina D",
   "titulo": "En invierno, *el sol no alcanza*",
-  "texto": "En latitudes como la de Buenos Aires, el sol de invierno llega con poca radiación UVB y la piel produce mucha menos vitamina D. Por eso los déficits son comunes.",
+  "texto": "En invierno, en Buenos Aires, la piel produce mucha menos vitamina D.",
   "fuente": "Estudios de vitamina D en Argentina"
  },
  {
-  "tema": "Proteína",
   "stat": "1,6 g",
   "statLabel": "por kg de peso al día",
   "titulo": "Cuánta proteína *realmente* necesitás",
-  "texto": "Para ganar músculo, el beneficio se estabiliza en torno a 1,6 g por kilo por día. Para alguien de 75 kg son unos 120 g, entre comida y suplementos.",
+  "texto": "Para ganar músculo, el beneficio se estabiliza en torno a 1,6 g por kilo por día.",
   "fuente": "Morton et al., 2018"
  }
 ]
