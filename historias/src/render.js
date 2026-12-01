@@ -73,8 +73,11 @@ h1,h2{font-family:Cinzel;font-weight:900;text-transform:uppercase;line-height:1.
 .amba-s{font-family:Oswald;font-weight:600;font-size:48px;letter-spacing:14px;text-transform:uppercase;color:#D4AF37;margin-top:80px;
   border:3px solid rgba(212,175,55,.6);padding:14px 40px 14px 54px;border-radius:999px}
 .disco{width:400px;height:400px;border-radius:50%;background:linear-gradient(160deg,#F6DD86,#D4AF37 60%,#B8912A);display:flex;align-items:center;justify-content:center;box-shadow:0 0 120px rgba(212,175,55,.3)}
-.stat{font-family:Cinzel;font-weight:900;font-size:220px;line-height:1;margin-top:70px;background:linear-gradient(180deg,#F6DD86,#D4AF37 60%,#9C7A22);-webkit-background-clip:text;color:transparent}
+.stat{font-family:Cinzel;font-weight:900;font-size:180px;line-height:1;margin-top:56px;background:linear-gradient(180deg,#F6DD86,#D4AF37 60%,#9C7A22);-webkit-background-clip:text;color:transparent}
 .stat-l{font-family:Oswald;font-weight:500;font-size:40px;letter-spacing:6px;text-transform:uppercase;color:#E9E3D8;margin-top:14px}
+.col-dato{top:210px;bottom:var(--pj,700px);justify-content:center}
+.pj{position:absolute;left:0;right:0;bottom:170px;height:calc(var(--pj,700px) - 220px);display:flex;justify-content:center;align-items:flex-end;z-index:2}
+.pj img{height:100%;opacity:.92;-webkit-mask-image:radial-gradient(farthest-side,#000 70%,transparent 100%)}
 .txt{font-size:50px;line-height:1.4;color:#E9E3D8}
 .fuente{font-family:Inter;font-size:30px;color:#8E897F;margin-top:56px;font-style:italic}
 `;
@@ -86,11 +89,21 @@ async function main() {
   const browser = await chromium.launch();
   const pg = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   const tmp = path.join(SALIDA, 'src', '_tmp.html');
-  const shot = async (html, out) => {
+  const shot = async (html, out, ajustar = false) => {
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(tmp, html);
     await pg.goto(pathToFileURL(tmp).href);
     await pg.evaluate(() => document.fonts.ready);
+    if (ajustar) {
+      // Achica el personaje hasta que el texto entre sin superponerse
+      await pg.evaluate(() => {
+        const s = document.querySelector('.s'), c = document.querySelector('.col-dato');
+        for (let pj = 700; pj >= 420; pj -= 20) {
+          s.style.setProperty('--pj', pj + 'px');
+          if (c.scrollHeight <= c.clientHeight + 1) break;
+        }
+      });
+    }
     await pg.screenshot({ path: out, type: 'jpeg', quality: 92 });
     console.log('ok', path.relative(RAIZ, out));
   };
@@ -104,7 +117,11 @@ async function main() {
     }
   }
   if (!solo || solo === 'datos') {
-    for (let i = 0; i < datos.length; i++) await shot(page(dato(datos[i])), path.join(SALIDA, 'datos', `dato-${String(i + 1).padStart(2, '0')}.jpg`));
+    for (let i = 0; i < datos.length; i++) {
+      const f = path.join(__dirname, 'img', 'recorte', `${datos[i].personaje}.jpg`);
+      const img = fs.existsSync(f) ? pathToFileURL(f).href : null;
+      await shot(page(dato(datos[i], img)), path.join(SALIDA, 'datos', `dato-${String(i + 1).padStart(2, '0')}.jpg`), true);
+    }
   }
   fs.rmSync(tmp, { force: true });
   await browser.close();

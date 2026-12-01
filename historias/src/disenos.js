@@ -172,16 +172,19 @@ const noche = [
 // HISTORIA 2 · DATO CURIOSO (plantilla fija)
 // ============================================================
 const destacar = (s) => s.replace(/\*(.+?)\*/g, '<span class="g">$1</span>');
-const dato = (d) => {
+const dato = (d, img) => {
   const largo = d.titulo.replace(/\*/g, '').length;
-  const fs = largo > 44 ? 80 : largo > 30 ? 92 : 104;
-  return col(`
+  const fs = largo > 44 ? 78 : largo > 30 ? 88 : 98;
+  return `
+  <div class="col col-dato" style="align-items:flex-start;text-align:left">
     <span class="tag">Dato curioso</span>
     ${d.stat ? `<div class="stat">${d.stat}</div><div class="stat-l">${d.statLabel}</div>` : ''}
-    <h2 style="font-size:${fs}px;margin-top:${d.stat ? 60 : 70}px">${destacar(d.titulo)}</h2>
+    <h2 style="font-size:${fs}px;margin-top:${d.stat ? 50 : 60}px">${destacar(d.titulo)}</h2>
     <div class="line"></div>
     <p class="txt">${d.texto}</p>
-    <div class="fuente">Fuente: ${d.fuente}</div>`, 'style="align-items:flex-start;text-align:left"');
+    <div class="fuente">Fuente: ${d.fuente}</div>
+  </div>
+  ${img ? `<div class="pj"><img src="${img}"></div>` : ''}`;
 };
 
 module.exports = { horarios, noche, dato };
