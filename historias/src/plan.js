@@ -11,7 +11,7 @@
 
 const REPO = 'drakofitsuplementos-cyber/drakofit';
 const REF = process.env.HISTORIAS_REF || 'main';
-const INICIO_DATOS = '2026-12-01'; // el dato N.º 01 sale este día
+const INICIO_DATOS = '2026-12-03'; // el dato N.º 01 sale este día
 const TOTAL_DATOS = require('./datos.json').length;
 const N = 7;
 

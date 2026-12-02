@@ -8,7 +8,7 @@
 
 - Horarios y noche: 7 diseños, en un orden distinto cada semana (ver `src/plan.js`).
 - Noche: viernes y sábado usa la variante «el lunes» porque no hay despachos el fin de semana.
-- Datos: arrancan con el N.º 01 el 01/12/2026 y, al llegar al 45, vuelven a empezar en el mismo orden.
+- Datos: arrancan con el N.º 01 el 03/12/2026 y, al llegar al 45, vuelven a empezar en el mismo orden.
 
 ## Comandos
 
