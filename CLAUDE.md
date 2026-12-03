@@ -74,12 +74,13 @@ Salir del modo prueba: `?drk=normal`.
 - Tipografías: Oswald (títulos, mayúsculas), Inter (texto), Cinzel (logo / piezas especiales).
 - Todo lo nuevo debe verse bien en celular primero.
 
-## Datos del negocio A CONFIRMAR con el dueño (hoy hay contradicciones)
+## Datos del negocio
 
-- **Envío gratis:** el script dice desde $120.000; el borrador Ipanema dice $140.000 (y CABA desde $80.000).
-- **Horario:** historias dicen L–V 9:00–17:30 y S–D 9:00–20:00; el borrador Ipanema dice Lun a Sáb 9 a 18.
-- Descuento por transferencia/efectivo: 15% (coinciden).
-Cuando el dueño confirme, actualizar esta sección y unificar en todos lados.
+- **Envío gratis:** CABA desde **$80.000** · resto del país desde **$140.000**
+  (confirmado por el dueño el 03/12/2026; el de $140.000 es una promoción nativa de Tienda Nube).
+- Descuento por transferencia/efectivo: **15%**.
+- **Horario: A CONFIRMAR** — historias dicen L–V 9:00–17:30 y S–D 9:00–20:00; el borrador Ipanema
+  dice Lun a Sáb 9 a 18. Cuando el dueño confirme, unificar en todos lados.
 
 ## Fuera de alcance
 
