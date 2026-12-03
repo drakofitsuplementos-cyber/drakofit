@@ -1,0 +1,539 @@
+<title>Panel visual Drakofit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=Oswald:wght@500;600&display=swap">
+<style>
+/* Layout: barra de controles arriba; a la izquierda la captura real de la tienda (se toca para marcar), a la derecha el pedido y la lista de cambios. En celular, todo apilado y el pedido sube como hoja inferior. */
+:root {
+  color-scheme: dark;
+  --bg: #0d0d0d;
+  --panel: #161514;
+  --panel-2: #1e1c1a;
+  --line: #2d2a26;
+  --fg: #f1ede6;
+  --muted: #a39d93;
+  --gold: #d4af37;
+  --gold-btn: #c9a227;
+  --on-gold: #141414;
+  --bordo: #800020;
+  --bordo-soft: #3a0f1a;
+  --ok: #36d36a;
+  --warn: #e8a23a;
+  --info: #6fa8ff;
+  --f-logo: "Cinzel", Georgia, serif;
+  --f-title: "Oswald", "Arial Narrow", Arial, sans-serif;
+  --f-text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 10px;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-text); font-size: 15px; line-height: 1.45; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+a { color: var(--gold); }
+
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 1320px; margin: 0 auto; }
+
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: baseline; gap: 10px; }
+.brand b { font-family: var(--f-logo); font-size: 22px; letter-spacing: .08em; color: var(--gold); }
+.brand span { font-family: var(--f-title); text-transform: uppercase; letter-spacing: .12em; font-size: 13px; color: var(--muted); }
+.link-prueba { font-size: 13px; text-decoration: none; border: 1px solid var(--line); padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+.link-prueba:hover { border-color: var(--gold); }
+
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-block: 14px 4px; }
+.step { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: var(--muted); min-width: 0; }
+.step i { font-style: normal; font-family: var(--f-title); color: var(--on-gold); background: var(--gold); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; flex: none; font-size: 13px; }
+.step strong { color: var(--fg); font-weight: 600; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding-block: 12px; }
+.seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.seg button { border: 0; background: transparent; padding: 7px 14px; border-radius: 999px; font-family: var(--f-title); text-transform: uppercase; letter-spacing: .06em; font-size: 13.5px; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--gold-btn); color: var(--on-gold); }
+.cap-date { font-size: 12.5px; color: var(--muted); margin-left: auto; }
+
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 18px; padding-block: 4px 32px; align-items: start; }
+
+.viewer { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.viewer-bar { display: flex; justify-content: space-between; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+.viewer-scroll { max-height: 78vh; overflow-y: auto; overflow-x: hidden; background: #000; }
+.stage { position: relative; margin: 0 auto; cursor: crosshair; }
+.stage.cel { max-width: 420px; }
+.stage img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+.pin { position: absolute; transform: translate(-50%, -50%); width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; display: grid; place-items: center; font-family: var(--f-title); font-size: 13px; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.6); padding: 0; }
+.pin.nuevo { background: var(--bordo); animation: latido 1.2s ease-in-out infinite; }
+.pin[data-estado="pendiente"] { background: var(--bordo); }
+.pin[data-estado="en_prueba"] { background: var(--info); color: #08142a; }
+.pin[data-estado="ajuste"] { background: var(--warn); color: #241400; }
+.pin[data-estado="aprobado"], .pin[data-estado="publicado"] { background: var(--ok); color: #05210f; }
+.pin.activo { outline: 3px solid var(--gold); outline-offset: 2px; }
+@keyframes latido { 50% { transform: translate(-50%, -50%) scale(1.18); } }
+@media (prefers-reduced-motion: reduce) { .pin.nuevo { animation: none; } }
+
+.side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; min-width: 0; }
+h2 { font-family: var(--f-title); text-transform: uppercase; letter-spacing: .08em; font-size: 15px; font-weight: 600; margin: 0 0 10px; color: var(--gold); }
+
+.sheet .hint { color: var(--muted); font-size: 13.5px; margin: 0; }
+.sheet form { display: flex; flex-direction: column; gap: 10px; }
+.sheet label { font-size: 13px; color: var(--muted); }
+textarea { width: 100%; min-height: 96px; resize: vertical; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+textarea:focus { border-color: var(--gold); outline: none; }
+.where { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); }
+.zoom { width: 72px; height: 72px; border-radius: 8px; border: 1px solid var(--line); background-color: #000; background-repeat: no-repeat; flex: none; position: relative; }
+.zoom::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; transform: translate(-50%, -50%); border: 2px solid var(--gold); border-radius: 50%; }
+.file-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.file-row input { font-size: 13px; max-width: 100%; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { border: 1px solid var(--line); background: var(--panel-2); padding: 9px 14px; border-radius: 8px; font-weight: 600; font-size: 14px; }
+.btn:hover { border-color: var(--muted); }
+.btn.gold { background: var(--gold-btn); border-color: var(--gold-btn); color: var(--on-gold); }
+.btn.gold:hover { background: var(--gold); }
+.btn.ok { background: var(--ok); border-color: var(--ok); color: #05210f; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.msg { font-size: 13px; color: var(--muted); min-height: 1em; margin: 0; }
+.msg.err { color: #ff8a8a; }
+
+.filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.chip { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 5px 10px; font-size: 12.5px; color: var(--muted); }
+.chip[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.chip b { font-weight: 600; color: var(--fg); margin-left: 4px; }
+
+.list { display: flex; flex-direction: column; gap: 10px; }
+.item { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; background: var(--panel-2); }
+.item.activo { border-color: var(--gold); }
+.item .zoom { width: 56px; height: 56px; cursor: pointer; }
+.item .zoom::after { width: 10px; height: 10px; }
+.item-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.num { font-family: var(--f-title); color: var(--fg); font-size: 14px; }
+.pill { border-radius: 999px; padding: 2px 8px; font-size: 11.5px; font-weight: 600; letter-spacing: .02em; }
+.pill[data-estado="pendiente"] { background: var(--bordo-soft); color: #ff9db3; }
+.pill[data-estado="en_prueba"] { background: #13223d; color: var(--info); }
+.pill[data-estado="ajuste"] { background: #3a2809; color: var(--warn); }
+.pill[data-estado="aprobado"] { background: #0f2e1a; color: var(--ok); }
+.pill[data-estado="publicado"] { background: #0f2e1a; color: var(--ok); }
+.pill[data-estado="descartado"] { background: #222; color: var(--muted); }
+.item p { margin: 6px 0 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.item .nota { font-size: 13px; color: var(--muted); border-left: 2px solid var(--gold); padding-left: 8px; }
+.item .nota strong { color: var(--gold); font-weight: 600; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.compare figure { margin: 0; min-width: 0; }
+.compare figcaption { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 3px; }
+.compare img { width: 100%; border-radius: 6px; border: 1px solid var(--line); display: block; }
+.adj img { max-width: 100%; max-height: 140px; border-radius: 6px; margin-top: 6px; display: block; }
+.item .actions { margin-top: 8px; }
+.item .btn { padding: 6px 10px; font-size: 13px; }
+.ajuste-box { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.ajuste-box textarea { min-height: 64px; }
+.empty { color: var(--muted); font-size: 14px; text-align: center; padding: 18px 8px; border: 1px dashed var(--line); border-radius: 8px; }
+.empty strong { display: block; color: var(--fg); font-family: var(--f-title); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; font-weight: 500; }
+.note-bottom { font-size: 12.5px; color: var(--muted); }
+
+@media (max-width: 940px) {
+  .main { grid-template-columns: minmax(0, 1fr); }
+  .viewer-scroll { max-height: 68vh; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .cap-date { margin-left: 0; width: 100%; }
+  .sheet.abierta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; border-radius: 14px 14px 0 0; border-bottom: 0; max-height: 75vh; overflow-y: auto; box-shadow: 0 -10px 30px rgba(0,0,0,.6); padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><b>DRAKOFIT</b><span>Panel visual</span></div>
+    <a class="link-prueba" href="https://drakofit.com.ar/?drk=prueba" target="_blank" rel="noopener">Ver la tienda en modo prueba ↗</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="steps">
+    <div class="step"><i>1</i><div><strong>Elegí la página</strong> y si querés verla en celular o en compu.</div></div>
+    <div class="step"><i>2</i><div><strong>Tocá la parte</strong> que querés cambiar y escribí qué querés.</div></div>
+    <div class="step"><i>3</i><div><strong>Avisame por el chat</strong> ("revisá el panel"). Te dejo el antes y después acá para que lo apruebes.</div></div>
+  </div>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Página">
+      <button type="button" data-pagina="home" aria-pressed="true">Home</button>
+      <button type="button" data-pagina="ficha" aria-pressed="false">Ficha</button>
+      <button type="button" data-pagina="listado" aria-pressed="false">Listado</button>
+    </div>
+    <div class="seg" role="group" aria-label="Vista">
+      <button type="button" data-vista="cel" aria-pressed="true">Celular</button>
+      <button type="button" data-vista="compu" aria-pressed="false">Compu</button>
+    </div>
+    <span class="cap-date" id="capDate">Capturas de la tienda real del 03/12/2026</span>
+  </div>
+
+  <div class="main">
+    <section class="viewer" aria-label="Captura de la página">
+      <div class="viewer-bar"><span id="viewerTitle">Home · Celular</span><span>Tocá para marcar</span></div>
+      <div class="viewer-scroll" id="viewerScroll">
+        <div class="stage cel" id="stage">
+          <img id="cap" alt="Captura de la página elegida de la tienda" src="capturas/home-cel.jpg" width="390" height="4597">
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="card sheet" id="sheet" aria-live="polite">
+        <h2>Nuevo pedido</h2>
+        <p class="hint" id="sheetHint">Tocá cualquier parte de la captura para marcar lo que querés cambiar.</p>
+        <form id="form" hidden>
+          <div class="where"><div class="zoom" id="formZoom" aria-hidden="true"></div><span id="formWhere">Home · Celular</span></div>
+          <label for="texto">¿Qué querés cambiar?</label>
+          <textarea id="texto" required maxlength="2000" placeholder="Ej.: este banner más chico y con el texto en dorado"></textarea>
+          <div class="file-row" id="fileRow" hidden>
+            <label for="adjunto">Foto o ejemplo (opcional):</label>
+            <input type="file" id="adjunto" accept="image/png,image/jpeg,image/webp,image/gif">
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn gold" id="enviar">Guardar pedido</button>
+            <button type="button" class="btn" id="cancelar">Cancelar</button>
+          </div>
+          <p class="msg" id="formMsg"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Cambios</h2>
+        <div class="filters" role="group" aria-label="Filtrar cambios" id="filters"></div>
+        <div class="list" id="list">
+          <div class="empty" id="loading"><strong>Cargando pedidos</strong>Un segundo…</div>
+        </div>
+      </section>
+      <p class="note-bottom">Precios, stock y funciones se piden por el chat. Este panel es solo para cómo se ve la tienda.</p>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function () {
+  var CAPS = {
+    "home-cel": [390, 4597], "home-compu": [1280, 4969],
+    "ficha-cel": [390, 4907], "ficha-compu": [1280, 3944],
+    "listado-cel": [390, 7658], "listado-compu": [1280, 4888]
+  };
+  var NOMBRE_PAGINA = { home: "Home", ficha: "Ficha de producto", listado: "Listado" };
+  var NOMBRE_VISTA = { cel: "Celular", compu: "Compu" };
+  var ESTADOS = {
+    pendiente: "Pendiente", en_prueba: "Para revisar", ajuste: "Pediste ajuste",
+    aprobado: "Aprobado", publicado: "Publicado", descartado: "Descartado"
+  };
+  var FILTROS = [
+    ["activos", "Abiertos"], ["en_prueba", "Para revisar"], ["publicado", "Publicados"], ["todos", "Todos"]
+  ];
+
+  var estado = { pagina: "home", vista: "cel", marca: null, filtro: "activos", activo: null };
+  var pedidos = [];
+  var db = null, assets = null, dbListo = false;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $("stage"), cap = $("cap");
+
+  function capKey(p, v) { return (p || estado.pagina) + "-" + (v || estado.vista); }
+  function capSrc(k) { return "capturas/" + k + ".jpg"; }
+
+  // Solo se muestran imágenes propias del panel: capturas/cambios publicadas o archivos subidos (id de 32).
+  function srcSeguro(v) {
+    if (typeof v !== "string") return null;
+    if (/^[0-9a-f]{32}$/.test(v)) return "/_blob/" + v;
+    if (/^(capturas|cambios)\/[A-Za-z0-9._-]+$/.test(v)) return v;
+    return null;
+  }
+
+  function zoomStyle(el, key, x, y, size) {
+    var d = CAPS[key]; if (!d) return;
+    var area = key.indexOf("compu") > -1 ? 360 : 160;
+    var s = size / area;
+    el.style.backgroundImage = "url('" + capSrc(key) + "')";
+    el.style.backgroundSize = Math.round(d[0] * s) + "px auto";
+    el.style.backgroundPosition = Math.round(size / 2 - x * d[0] * s) + "px " + Math.round(size / 2 - y * d[1] * s) + "px";
+  }
+
+  function fecha(iso) {
+    var d = new Date(iso); if (isNaN(d)) return "";
+    return d.toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit" }) + " " +
+      d.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function numerados() {
+    var orden = pedidos.slice().sort(function (a, b) { return String(a.d.creado).localeCompare(String(b.d.creado)); });
+    var n = {}; orden.forEach(function (p, i) { n[p.id] = i + 1; });
+    return n;
+  }
+
+  // ---------- Vista de la captura ----------
+  function mostrarCaptura() {
+    var k = capKey(), d = CAPS[k];
+    stage.className = "stage " + estado.vista;
+    cap.src = capSrc(k); cap.width = d[0]; cap.height = d[1];
+    $("viewerTitle").textContent = NOMBRE_PAGINA[estado.pagina] + " · " + NOMBRE_VISTA[estado.vista];
+    $("viewerScroll").scrollTop = 0;
+    document.querySelectorAll("[data-pagina]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.pagina === estado.pagina)); });
+    document.querySelectorAll("[data-vista]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.vista === estado.vista)); });
+    cancelarMarca();
+    pintarPins();
+  }
+
+  function pintarPins() {
+    stage.querySelectorAll(".pin").forEach(function (p) { p.remove(); });
+    var n = numerados();
+    pedidos.forEach(function (p) {
+      var d = p.d;
+      if (d.pagina !== estado.pagina || d.vista !== estado.vista || d.estado === "descartado") return;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "pin" + (estado.activo === p.id ? " activo" : "");
+      b.dataset.estado = ESTADOS[d.estado] ? d.estado : "pendiente";
+      b.style.left = (d.x * 100) + "%"; b.style.top = (d.y * 100) + "%";
+      b.textContent = n[p.id];
+      b.setAttribute("aria-label", "Pedido " + n[p.id]);
+      b.addEventListener("click", function (e) { e.stopPropagation(); activar(p.id, false); });
+      stage.appendChild(b);
+    });
+    if (estado.marca) {
+      var m = document.createElement("div");
+      m.className = "pin nuevo"; m.textContent = "+";
+      m.style.left = (estado.marca.x * 100) + "%"; m.style.top = (estado.marca.y * 100) + "%";
+      stage.appendChild(m);
+    }
+  }
+
+  stage.addEventListener("click", function (e) {
+    var r = cap.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    if (x < 0 || x > 1 || y < 0 || y > 1) return;
+    estado.marca = { x: Math.round(x * 10000) / 10000, y: Math.round(y * 10000) / 10000 };
+    abrirForm();
+    pintarPins();
+  });
+
+  // ---------- Formulario ----------
+  function abrirForm() {
+    $("sheetHint").hidden = true; $("form").hidden = false;
+    $("sheet").classList.add("abierta");
+    $("formWhere").textContent = NOMBRE_PAGINA[estado.pagina] + " · " + NOMBRE_VISTA[estado.vista];
+    zoomStyle($("formZoom"), capKey(), estado.marca.x, estado.marca.y, 72);
+    $("formMsg").textContent = ""; $("formMsg").className = "msg";
+    if (!db) { $("formMsg").textContent = "No se pueden guardar pedidos en esta vista. Abrí el panel con tu cuenta de Claude."; $("formMsg").className = "msg err"; $("enviar").disabled = true; }
+    setTimeout(function () { try { $("texto").focus({ preventScroll: true }); } catch (e) {} }, 50);
+  }
+  function cancelarMarca() {
+    estado.marca = null;
+    $("form").hidden = true; $("sheetHint").hidden = false;
+    $("sheet").classList.remove("abierta");
+    $("texto").value = ""; $("adjunto").value = "";
+    pintarPins();
+  }
+  $("cancelar").addEventListener("click", cancelarMarca);
+
+  $("form").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var texto = $("texto").value.trim();
+    if (!texto) { $("formMsg").textContent = "Escribí qué querés cambiar."; $("formMsg").className = "msg err"; return; }
+    if (!db || !estado.marca) return;
+    var btn = $("enviar"); btn.disabled = true;
+    $("formMsg").className = "msg"; $("formMsg").textContent = "Guardando…";
+    var doc = {
+      pagina: estado.pagina, vista: estado.vista, x: estado.marca.x, y: estado.marca.y,
+      texto: texto, estado: "pendiente", creado: new Date().toISOString()
+    };
+    try {
+      var file = $("adjunto").files && $("adjunto").files[0];
+      if (file && assets) {
+        $("formMsg").textContent = "Subiendo la foto…";
+        var up = await assets.upload(file);
+        doc.adjunto = up.id;
+      }
+      var ref = await db.collection("pedidos").add(doc);
+      estado.activo = ref.id;
+      cancelarMarca();
+      $("sheetHint").textContent = "Pedido guardado. Podés marcar otro, o avisame por el chat que lo revise.";
+    } catch (err) {
+      var c = err && err.code;
+      $("formMsg").className = "msg err";
+      $("formMsg").textContent =
+        c === "too_large" ? "La foto pesa demasiado (máximo 20 MB). Probá con otra." :
+        c === "unsupported_type" ? "Ese archivo no es una imagen que se pueda subir. Usá JPG o PNG." :
+        c === "invalid_argument" ? "No tenés permiso para guardar pedidos en este panel." :
+        "No se pudo guardar. Probá de nuevo en un momento.";
+    } finally { btn.disabled = false; }
+  });
+
+  // ---------- Lista ----------
+  function pasaFiltro(d) {
+    if (estado.filtro === "todos") return true;
+    if (estado.filtro === "activos") return ["pendiente", "en_prueba", "ajuste", "aprobado"].indexOf(d.estado) > -1;
+    return d.estado === estado.filtro;
+  }
+
+  function pintarFiltros() {
+    var f = $("filters"); f.textContent = "";
+    FILTROS.forEach(function (par) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", String(estado.filtro === par[0]));
+      var cuenta = pedidos.filter(function (p) {
+        var g = estado.filtro; estado.filtro = par[0]; var ok = pasaFiltro(p.d); estado.filtro = g; return ok;
+      }).length;
+      b.appendChild(document.createTextNode(par[1]));
+      var bb = document.createElement("b"); bb.textContent = cuenta; b.appendChild(bb);
+      b.addEventListener("click", function () { estado.filtro = par[0]; pintarLista(); });
+      f.appendChild(b);
+    });
+  }
+
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  function pintarLista() {
+    pintarFiltros();
+    var list = $("list"); list.textContent = "";
+    if (!db) {
+      var e0 = el("div", "empty"); e0.appendChild(el("strong", null, "Pedidos no disponibles"));
+      e0.appendChild(document.createTextNode("Abrí este panel desde tu cuenta de Claude para ver y guardar pedidos."));
+      list.appendChild(e0); return;
+    }
+    if (!dbListo) { var l = el("div", "empty"); l.appendChild(el("strong", null, "Cargando pedidos")); l.appendChild(document.createTextNode("Un segundo…")); list.appendChild(l); return; }
+    var n = numerados();
+    var vis = pedidos.filter(function (p) { return pasaFiltro(p.d); })
+      .sort(function (a, b) { return String(b.d.creado).localeCompare(String(a.d.creado)); });
+    if (!vis.length) {
+      var e = el("div", "empty");
+      if (!pedidos.length) { e.appendChild(el("strong", null, "Todavía no hay pedidos")); e.appendChild(document.createTextNode("Elegí una página, tocá la parte que querés cambiar y escribí qué querés.")); }
+      else { e.appendChild(el("strong", null, "Nada en este filtro")); e.appendChild(document.createTextNode("Probá con \"Todos\".")); }
+      list.appendChild(e); return;
+    }
+    vis.forEach(function (p) { list.appendChild(tarjeta(p, n[p.id])); });
+  }
+
+  function tarjeta(p, num) {
+    var d = p.d, key = capKey(d.pagina, d.vista);
+    var it = el("article", "item" + (estado.activo === p.id ? " activo" : ""));
+    it.id = "item-" + p.id;
+    var z = el("div", "zoom"); z.title = "Ver en la captura";
+    if (CAPS[key]) zoomStyle(z, key, d.x, d.y, 56);
+    z.addEventListener("click", function () { irA(p); });
+    it.appendChild(z);
+
+    var body = el("div"); body.style.minWidth = "0";
+    var head = el("div", "item-head");
+    head.appendChild(el("span", "num", "#" + num));
+    var est = ESTADOS[d.estado] ? d.estado : "pendiente";
+    var pill = el("span", "pill", ESTADOS[est]); pill.dataset.estado = est; head.appendChild(pill);
+    head.appendChild(el("span", null, (NOMBRE_PAGINA[d.pagina] || "") + " · " + (NOMBRE_VISTA[d.vista] || "") + " · " + fecha(d.creado)));
+    body.appendChild(head);
+    body.appendChild(el("p", null, String(d.texto || "")));
+
+    var adj = srcSeguro(d.adjunto);
+    if (adj) { var a = el("div", "adj"); var im = el("img"); im.src = adj; im.alt = "Foto que adjuntaste"; im.loading = "lazy"; a.appendChild(im); body.appendChild(a); }
+
+    if (d.ajuste) { var aj = el("p", "nota"); aj.appendChild(el("strong", null, "Tu ajuste: ")); aj.appendChild(document.createTextNode(String(d.ajuste))); body.appendChild(aj); }
+    if (d.nota) { var nt = el("p", "nota"); nt.appendChild(el("strong", null, "Claude: ")); nt.appendChild(document.createTextNode(String(d.nota))); body.appendChild(nt); }
+
+    var antes = srcSeguro(d.antes), despues = srcSeguro(d.despues);
+    if (antes || despues) {
+      var cmp = el("div", "compare");
+      [["Antes", antes], ["Después", despues]].forEach(function (par) {
+        if (!par[1]) return;
+        var f = el("figure"); f.appendChild(el("figcaption", null, par[0]));
+        var im2 = el("img"); im2.src = par[1]; im2.alt = par[0] + " del cambio"; im2.loading = "lazy";
+        f.appendChild(im2); cmp.appendChild(f);
+      });
+      body.appendChild(cmp);
+    }
+
+    var acts = el("div", "actions");
+    if (est === "en_prueba") {
+      var ok = el("button", "btn ok", "Aprobar"); ok.type = "button";
+      ok.addEventListener("click", function () { actualizar(p.id, { estado: "aprobado", aprobado: new Date().toISOString() }, ok); });
+      var aj2 = el("button", "btn", "Pedir ajuste"); aj2.type = "button";
+      aj2.addEventListener("click", function () { cajaAjuste(body, p.id); aj2.disabled = true; });
+      acts.appendChild(ok); acts.appendChild(aj2);
+    }
+    if (est === "pendiente") {
+      var desc = el("button", "btn", "Descartar"); desc.type = "button";
+      desc.addEventListener("click", function () {
+        if (desc.dataset.confirm) { actualizar(p.id, { estado: "descartado" }, desc); }
+        else { desc.dataset.confirm = "1"; desc.textContent = "¿Seguro? Tocá de nuevo"; }
+      });
+      acts.appendChild(desc);
+    }
+    if (acts.children.length) body.appendChild(acts);
+    it.appendChild(body);
+    return it;
+  }
+
+  function cajaAjuste(body, id) {
+    var box = el("div", "ajuste-box");
+    var ta = el("textarea"); ta.id = "ajuste-" + id; ta.maxLength = 2000; ta.placeholder = "¿Qué le cambiarías?";
+    var lb = el("label", null, "Contame qué ajustar"); lb.htmlFor = ta.id; lb.style.fontSize = "13px"; lb.style.color = "var(--muted)";
+    var send = el("button", "btn gold", "Enviar ajuste"); send.type = "button";
+    send.addEventListener("click", function () {
+      var t = ta.value.trim(); if (!t) { ta.focus(); return; }
+      actualizar(id, { estado: "ajuste", ajuste: t }, send);
+    });
+    box.appendChild(lb); box.appendChild(ta); box.appendChild(send);
+    body.appendChild(box); ta.focus();
+  }
+
+  async function actualizar(id, cambios, btn) {
+    if (!db) return;
+    if (btn) btn.disabled = true;
+    try { await db.doc("pedidos/" + id).update(cambios); }
+    catch (e) { if (btn) { btn.disabled = false; btn.textContent = "No se pudo, probá de nuevo"; } }
+  }
+
+  function activar(id, desdeLista) {
+    estado.activo = id;
+    pintarPins();
+    pintarLista();
+    var it = $("item-" + id);
+    if (it && !desdeLista) it.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function irA(p) {
+    var cambia = p.d.pagina !== estado.pagina || p.d.vista !== estado.vista;
+    estado.pagina = p.d.pagina; estado.vista = p.d.vista;
+    if (cambia) mostrarCaptura();
+    activar(p.id, true);
+    var sc = $("viewerScroll");
+    var top = p.d.y * cap.getBoundingClientRect().height - sc.clientHeight / 2;
+    sc.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    sc.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  document.querySelectorAll("[data-pagina]").forEach(function (b) {
+    b.addEventListener("click", function () { estado.pagina = b.dataset.pagina; mostrarCaptura(); });
+  });
+  document.querySelectorAll("[data-vista]").forEach(function (b) {
+    b.addEventListener("click", function () { estado.vista = b.dataset.vista; mostrarCaptura(); });
+  });
+
+  pintarFiltros();
+
+  // ---------- Datos ----------
+  async function iniciar() {
+    if (!window.claude || !window.claude.use) { pintarLista(); return; }
+    try { db = await window.claude.use("db"); } catch (e) { db = null; }
+    try { assets = await window.claude.use("assets"); } catch (e) { assets = null; }
+    $("fileRow").hidden = !assets;
+    if (!db) { pintarLista(); return; }
+    var aviso = setTimeout(function () {
+      if (!dbListo) { var list = $("list"); list.textContent = ""; var e = el("div", "empty"); e.appendChild(el("strong", null, "Todavía cargando")); e.appendChild(document.createTextNode("Los pedidos tardan en llegar. Si sigue así, revisá tu conexión.")); list.appendChild(e); }
+    }, 10000);
+    db.collection("pedidos").onSnapshot(function (snap) {
+      pedidos = snap.docs.filter(function (s) { return s.exists; }).map(function (s) { return { id: s.id, d: s.data() || {} }; });
+      if (!snap.metadata.fromCache) { dbListo = true; clearTimeout(aviso); }
+      else if (pedidos.length) { dbListo = true; }
+      pintarPins(); pintarLista();
+    }, function () {
+      clearTimeout(aviso); dbListo = true;
+      var list = $("list"); list.textContent = "";
+      var e = el("div", "empty"); e.appendChild(el("strong", null, "No se pudieron cargar los pedidos")); e.appendChild(document.createTextNode("Recargá la página en un rato."));
+      list.appendChild(e);
+    });
+  }
+  iniciar();
+})();
+</script>

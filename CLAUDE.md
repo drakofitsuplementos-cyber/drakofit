@@ -87,3 +87,16 @@ Salir del modo prueba: `?drk=normal`.
 - El repo `drakofit-bot` (bot de WhatsApp) **no** se integra ni se toca.
 - Reporte semanal automático: no por ahora.
 - Nunca nombrar proveedores de pago o envío en textos de la tienda.
+
+## Panel visual (pedidos de diseño)
+
+- Panel: https://claude.ai/artifact/WpnXcSMTASBavaD3qMQH7f — fuente en `panel/index.html`, capturas en `panel/capturas/`.
+- El dueño marca una zona de la captura (Home / Ficha / Listado, celular o compu) y escribe el pedido.
+  Se guarda en la base del panel, colección `pedidos`: `pagina`, `vista`, `x`, `y` (0–1 sobre la captura), `texto`,
+  `estado`, `creado`, `adjunto` (id de archivo, opcional).
+- Cuando dice "revisá el panel": leer `pedidos` con ArtifactData, hacer cada cambio en `prueba/drakofit.js` (flujo normal),
+  subir capturas antes/después a `panel/cambios/` (publicarlas con el panel) y actualizar el pedido con
+  `estado: "en_prueba"`, `antes`, `despues` (rutas `cambios/...`) y `nota` (qué se hizo, en simple).
+- Estados: `pendiente` → `en_prueba` → (`ajuste` si pide cambios, leer `ajuste`) → `aprobado` → `publicado`
+  (después de `herramientas/prueba.sh publicar`). `descartado` lo pone el dueño.
+- Recapturar `panel/capturas/` cuando cambie mucho la web (y actualizar las medidas en `CAPS` del panel).
