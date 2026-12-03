@@ -1,0 +1,19 @@
+{
+  "motivo": "Promo clientes hasta el 11/12/2026 (opción B: precio con transferencia = 22.000 / 35.000 / 32.000). Restaurar el promotional_price de estas variantes al terminar.",
+  "fecha": "2026-12-03T14:20:00-03:00",
+  "productos": [
+    {"id": 357209468, "nombre": "STAR NUTRITION - CREATINA MONOHIDRATADA 300G DOYPACK", "variantes": [
+      {"id": 1594770045, "sabor": "Neutro", "price": "31833.91", "promotional_price": "27058.82"},
+      {"id": 1594770046, "sabor": "Frutos rojos", "price": "31833.91", "promotional_price": "27058.82"}]},
+    {"id": 357209772, "nombre": "BODY ADVANCE - WHEY PROTEIN 2LB", "variantes": [
+      {"id": 1564160776, "sabor": "Chocolate", "price": "51072.66", "promotional_price": "43411.76"},
+      {"id": 1564160786, "sabor": "Vainilla", "price": "51072.66", "promotional_price": "43411.76"},
+      {"id": 1564160789, "sabor": "Frutos Rojos", "price": "51072.66", "promotional_price": "43411.76"},
+      {"id": 1564160794, "sabor": "Dulce de Leche", "price": "51072.66", "promotional_price": "43411.76"}]},
+    {"id": 369192024, "nombre": "BODY ADVANCE - WHEY PROTEIN 2LB DOYPACK", "variantes": [
+      {"id": 1603205883, "sabor": "Chocolate", "price": "44290.66", "promotional_price": "37647.06"},
+      {"id": 1603205884, "sabor": "Vainilla", "price": "44290.66", "promotional_price": "37647.06"},
+      {"id": 1652070240, "sabor": "Frutos rojos", "price": "44290.66", "promotional_price": "37647.06"}]}
+  ],
+  "promo_a_aplicar": {"357209468": "25882.35", "357209772": "41176.47", "369192024": "37647.06 (sin cambio)"}
+}
