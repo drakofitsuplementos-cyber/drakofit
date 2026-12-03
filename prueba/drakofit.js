@@ -1876,11 +1876,16 @@ document.addEventListener("DOMContentLoaded", function () {
   var CSS=
     ".drk-pc{max-width:1140px;margin:26px auto 6px;padding:0 15px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;}"+
     ".drk-pc__box{border-top:1px solid rgba(212,175,55,.4);border-bottom:1px solid rgba(212,175,55,.4);padding:14px 0 12px;}"+
-    ".drk-pc__top{display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin-bottom:12px;}"+
-    ".drk-pc__t{margin:0;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:17px;color:#fff;line-height:1.2;}"+
-    ".drk-pc__t b{color:#d4af37;font-weight:500;}"+
-    ".drk-pc__tm{font-size:12px;color:#a39d93;letter-spacing:.02em;white-space:nowrap;}"+
-    ".drk-pc__tm span{color:#e8dcae;font-variant-numeric:tabular-nums;margin-left:4px;}"+
+    ".drk-pc__top{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:16px;}"+
+    ".drk-pc__ey{display:block;font-family:Inter,system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#d4af37;margin-bottom:4px;}"+
+    ".drk-pc__t{margin:0;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.03em;font-size:30px;color:#fff;line-height:1.05;}"+
+    ".drk-pc__t b{color:#d4af37;font-weight:600;}"+
+    ".drk-pc__cd{display:flex;align-items:center;gap:8px;}"+
+    ".drk-pc__cl{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#a39d93;margin-right:4px;}"+
+    ".drk-pc__u{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:6px 4px 5px;border:1px solid rgba(212,175,55,.45);border-radius:8px;background:rgba(212,175,55,.07);}"+
+    ".drk-pc__u b{font-family:'Oswald','Arial Narrow',sans-serif;font-weight:600;font-size:24px;line-height:1;color:#d4af37;font-variant-numeric:tabular-nums;}"+
+    ".drk-pc__u i{font-style:normal;font-size:9px;font-weight:600;letter-spacing:.14em;color:#a39d93;margin-top:3px;}"+
+    ".drk-pc__sep{font-family:'Oswald',sans-serif;font-size:20px;color:#6d675e;margin-top:-12px;}"+
     ".drk-pc__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}"+
     ".drk-pc__it{display:flex;align-items:center;gap:12px;padding:6px 14px;text-decoration:none!important;color:#f1ede6;border-left:1px solid #2a2724;min-width:0;}"+
     ".drk-pc__it:first-child{border-left:0;padding-left:0;}"+
@@ -1898,7 +1903,10 @@ document.addEventListener("DOMContentLoaded", function () {
     ".drk-pc__it:hover .drk-pc__n{color:#f6dd86;}"+
     "@media(max-width:760px){"+
       ".drk-pc{margin-top:18px;}"+
-      ".drk-pc__t{font-size:15px;}"+
+      ".drk-pc__t{font-size:24px;}"+
+      ".drk-pc__cd{width:100%;justify-content:space-between;gap:6px;}"+
+      ".drk-pc__cl{display:none;}"+
+      ".drk-pc__u{flex:1;min-width:0;}"+
       ".drk-pc__grid{grid-template-columns:minmax(0,1fr);}"+
       ".drk-pc__it{border-left:0;border-top:1px solid #2a2724;padding:10px 0;}"+
       ".drk-pc__it:first-child{border-top:0;padding-top:2px;}"+
@@ -1933,8 +1941,9 @@ document.addEventListener("DOMContentLoaded", function () {
         '<span class="drk-pc__p"><span class="drk-pc__h">'+it.ahora+'</span>'+(it.antes?'<span class="drk-pc__a">'+it.antes+'</span>':'')+'<span class="drk-pc__c">con transferencia</span></span></span>'+
         '<span class="drk-pc__go">'+FLECHA+'</span></a>';
     }).join('');
-    d.innerHTML='<div class="drk-pc__box"><div class="drk-pc__top"><h2 class="drk-pc__t">Precios especiales <b>· hasta el viernes 11/12</b></h2>'+
-      '<div class="drk-pc__tm">Termina en<span data-pc="t"></span></div></div>'+
+    var U=function(k,l){return '<span class="drk-pc__u"><b data-pc="'+k+'">00</b><i>'+l+'</i></span>';}, SP='<span class="drk-pc__sep">:</span>';
+    d.innerHTML='<div class="drk-pc__box"><div class="drk-pc__top"><div><span class="drk-pc__ey">Promo clientes</span><h2 class="drk-pc__t">Precios especiales <b>hasta el viernes 11/12</b></h2></div>'+
+      '<div class="drk-pc__cd"><span class="drk-pc__cl">Termina en</span>'+U('d','DÍAS')+SP+U('h','HS')+SP+U('m','MIN')+SP+U('s','SEG')+'</div></div>'+
       '<div class="drk-pc__grid">'+items+'</div></div>';
     if(ref){ ref.parentNode.insertBefore(d, ref); } else { cont.insertBefore(d, cont.firstChild); }
   }
@@ -1971,6 +1980,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     bloqueHome(); etiquetas(); cintaFicha();
     document.querySelectorAll('[data-pc="t"]').forEach(function(e){ e.textContent=t; });
+    var r=Math.floor((FIN-Date.now())/1000), v={d:Math.floor(r/86400),h:Math.floor(r%86400/3600),m:Math.floor(r%3600/60),s:r%60};
+    ['d','h','m','s'].forEach(function(k){ document.querySelectorAll('[data-pc="'+k+'"]').forEach(function(e){ e.textContent=z(v[k]); }); });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', tick); else tick();
   setInterval(tick, 1000);
