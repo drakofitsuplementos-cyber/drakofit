@@ -1850,5 +1850,124 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 })();
 
+/* ============================================================
+   PROMO CLIENTES · hasta el viernes 11/12/2026
+   1) Bloque en la home (arriba de "Destacados") con los 3 productos.
+   2) Etiqueta dorada en la foto de esos productos en listados y home.
+   3) Cinta en la ficha de esos productos.
+   Todo desaparece solo al pasar FIN. Editar: FIN, ITEMS.
+   ============================================================ */
+(function(){
+  var FIN = new Date('2026-12-11T23:59:59-03:00').getTime();
+  if(Date.now() > FIN) return;
+  var ITEMS = [
+    { slug:'star-nutrition-creatina-monohidratada-300g-doypack', nombre:'Creatina Star Nutrition', det:'300 g · doypack', antes:'$27.058', ahora:'$22.000',
+      img:'https://acdn-us.mitiendanube.com/stores/007/984/010/products/37-50332f649d2bf7253c17849133206940-640-0.webp' },
+    { slug:'body-advance-whey-protein-2lb', nombre:'Proteína Body Advance', det:'2 lb · pote', antes:'$43.412', ahora:'$35.000',
+      img:'https://acdn-us.mitiendanube.com/stores/007/984/010/products/57-ccf9066138ebfdc3c317848354206682-640-0.webp' },
+    { slug:'body-advance-whey-protein-2lb-doypack-1wi5n', nombre:'Proteína Body Advance', det:'2 lb · doypack', antes:'$37.647', ahora:'$32.000',
+      img:'https://acdn-us.mitiendanube.com/stores/007/984/010/products/chocolate-11-ddce0ff13098693f0717901230949691-640-0.webp' }
+  ];
+  var BY = {}; ITEMS.forEach(function(it){ BY[it.slug]=it; });
+  var ETQ = 'PROMO HASTA EL 11/12';
+
+  var CSS=
+    ".drk-pc{max-width:1140px;margin:28px auto 8px;padding:0 15px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;}"+
+    ".drk-pc__box{border:1px solid rgba(212,175,55,.45);border-radius:14px;background:#0d0d0d;overflow:hidden;}"+
+    ".drk-pc__top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;background:linear-gradient(90deg,#800020,#3a0010);}"+
+    ".drk-pc__t{margin:0;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:22px;color:#fff;line-height:1.1;}"+
+    ".drk-pc__t b{color:#f6dd86;font-weight:600;}"+
+    ".drk-pc__tm{font-family:'Oswald','Arial Narrow',sans-serif;font-size:14px;letter-spacing:.04em;color:#f1e6c4;text-transform:uppercase;white-space:nowrap;}"+
+    ".drk-pc__tm span{color:#141414;background:#d4af37;border-radius:5px;padding:2px 7px;margin-left:6px;font-weight:600;font-variant-numeric:tabular-nums;}"+
+    ".drk-pc__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:16px;}"+
+    ".drk-pc__it{display:flex;flex-direction:column;gap:8px;text-decoration:none!important;color:#f1ede6;background:#161514;border:1px solid #2d2a26;border-radius:12px;padding:12px;transition:border-color .2s;}"+
+    ".drk-pc__it:hover{border-color:#d4af37;}"+
+    ".drk-pc__img{background:#fff;border-radius:9px;aspect-ratio:1/1;overflow:hidden;display:flex;align-items:center;justify-content:center;}"+
+    ".drk-pc__img img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);}"+
+    ".drk-pc__n{font-family:'Oswald','Arial Narrow',sans-serif;font-weight:500;text-transform:uppercase;font-size:16px;line-height:1.15;color:#fff;}"+
+    ".drk-pc__d{font-size:13px;color:#a39d93;}"+
+    ".drk-pc__p{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto;}"+
+    ".drk-pc__a{font-size:13px;color:#8f887d;text-decoration:line-through;}"+
+    ".drk-pc__h{font-family:'Oswald','Arial Narrow',sans-serif;font-weight:700;font-size:28px;color:#d4af37;line-height:1;}"+
+    ".drk-pc__b{display:block;text-align:center;background:#C9A227;color:#141414;border-radius:8px;padding:9px;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:14px;}"+
+    "@media(max-width:680px){"+
+      ".drk-pc{margin-top:20px;}.drk-pc__t{font-size:19px;}"+
+      ".drk-pc__grid{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px;}"+
+      ".drk-pc__it{display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:12px;row-gap:3px;padding:10px;}"+
+      ".drk-pc__img{grid-row:1/4;width:92px;}"+
+      ".drk-pc__h{font-size:24px;}.drk-pc__b{display:none;}"+
+    "}"+
+    ".drk-pc-tag{position:absolute;right:8px;top:8px;z-index:7;background:#d4af37;color:#141414;font-family:'Oswald','Arial Narrow',sans-serif;font-weight:600;font-size:11px;letter-spacing:.05em;padding:4px 8px;border-radius:5px;box-shadow:0 2px 6px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap;}"+
+    ".drk-pc-ficha{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,#800020,#3a0010);border:1px solid rgba(212,175,55,.45);font-family:'Oswald','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#fff;font-size:15px;}"+
+    ".drk-pc-ficha b{color:#f6dd86;font-weight:600;}"+
+    ".drk-pc-ficha span{font-size:13px;color:#f1e6c4;font-variant-numeric:tabular-nums;}";
+  try{var st=document.createElement('style');st.appendChild(document.createTextNode(CSS));(document.head||document.documentElement).appendChild(st);}catch(e){}
+
+  function z(n){return(n<10?'0':'')+n;}
+  function resta(){
+    var r=FIN-Date.now(); if(r<=0) return null;
+    var s=Math.floor(r/1000), d=Math.floor(s/86400);
+    return (d>0?d+(d===1?' día ':' días '):'')+z(Math.floor(s%86400/3600))+':'+z(Math.floor(s%3600/60))+':'+z(s%60);
+  }
+  function esHome(){ return location.pathname==='/' || location.pathname===''; }
+  function slugFrom(u){ var m=(u||'').match(/\/productos\/([^\/?#]+)/); return m?m[1]:null; }
+
+  function bloqueHome(){
+    if(!esHome() || document.getElementById('drk-promo-clientes')) return;
+    var ref=document.querySelector('section.js-section-products-featured, .section-featured-home, [data-store="home-products-featured"]');
+    var cont=document.querySelector('.js-home-sections-container');
+    if(!ref && !cont) return;
+    var d=document.createElement('div'); d.id='drk-promo-clientes'; d.className='drk-pc';
+    var cards=ITEMS.map(function(it){
+      return '<a class="drk-pc__it" href="/productos/'+it.slug+'/">'+
+        '<div class="drk-pc__img"><img loading="lazy" alt="" src="'+it.img+'"></div>'+
+        '<div class="drk-pc__n">'+it.nombre+'</div>'+
+        '<div class="drk-pc__d">'+it.det+'</div>'+
+        '<div class="drk-pc__p"><span class="drk-pc__h">'+it.ahora+'</span><span class="drk-pc__a">'+it.antes+'</span></div>'+
+        '<span class="drk-pc__b">Ver producto</span></a>';
+    }).join('');
+    d.innerHTML='<div class="drk-pc__box"><div class="drk-pc__top"><h2 class="drk-pc__t">Precios especiales <b>hasta el viernes 11/12</b></h2>'+
+      '<div class="drk-pc__tm">Termina en<span data-pc="t"></span></div></div>'+
+      '<div class="drk-pc__grid">'+cards+'</div></div>';
+    if(ref){ ref.parentNode.insertBefore(d, ref); } else { cont.insertBefore(d, cont.firstChild); }
+  }
+
+  function etiquetas(){
+    var cards=document.querySelectorAll('.js-item-product');
+    for(var i=0;i<cards.length;i++){
+      var card=cards[i];
+      if(card.querySelector('.drk-pc-tag')) continue;
+      var link=card.querySelector('a[href*="/productos/"]');
+      if(!link || !BY[slugFrom(link.getAttribute('href'))]) continue;
+      var img=card.querySelector('.js-item-image-padding')||card.querySelector('.item-image');
+      if(!img) continue;
+      var t=document.createElement('span'); t.className='drk-pc-tag'; t.textContent=ETQ;
+      img.appendChild(t);
+    }
+  }
+
+  function cintaFicha(){
+    var it=BY[slugFrom(location.pathname)];
+    if(!it || document.getElementById('drk-pc-ficha')) return;
+    var h1=document.querySelector('h1'); if(!h1) return;
+    var d=document.createElement('div'); d.id='drk-pc-ficha'; d.className='drk-pc-ficha';
+    d.innerHTML='<div>Precio especial <b>hasta el viernes 11/12</b></div><span data-pc="t"></span>';
+    h1.parentNode.insertBefore(d, h1.nextSibling);
+  }
+
+  function tick(){
+    var t=resta();
+    if(!t){
+      ['drk-promo-clientes','drk-pc-ficha'].forEach(function(id){ var e=document.getElementById(id); if(e&&e.parentNode) e.parentNode.removeChild(e); });
+      document.querySelectorAll('.drk-pc-tag').forEach(function(e){ e.parentNode.removeChild(e); });
+      return;
+    }
+    bloqueHome(); etiquetas(); cintaFicha();
+    document.querySelectorAll('[data-pc="t"]').forEach(function(e){ e.textContent=t; });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', tick); else tick();
+  setInterval(tick, 1000);
+})();
+
 /* ===== cierre del bloque MODO PRUEBA (no borrar) ===== */
 })();
