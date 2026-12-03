@@ -79,8 +79,8 @@ Salir del modo prueba: `?drk=normal`.
 - **Envío gratis:** CABA desde **$80.000** · resto del país desde **$140.000**
   (confirmado por el dueño el 03/12/2026; el de $140.000 es una promoción nativa de Tienda Nube).
 - Descuento por transferencia/efectivo: **15%**.
-- **Horario: A CONFIRMAR** — historias dicen L–V 9:00–17:30 y S–D 9:00–20:00; el borrador Ipanema
-  dice Lun a Sáb 9 a 18. Cuando el dueño confirme, unificar en todos lados.
+- **Horario del local:** lunes a viernes 9:00–17:30 · sábados y domingos 9:00–20:00
+  (confirmado 03/12/2026; es el de las historias de Instagram). El borrador Ipanema todavía dice otra cosa.
 
 ## Fuera de alcance
 
