@@ -1942,7 +1942,7 @@ document.addEventListener("DOMContentLoaded", function () {
         '<span class="drk-pc__go">'+FLECHA+'</span></a>';
     }).join('');
     var U=function(k,l){return '<span class="drk-pc__u"><b data-pc="'+k+'">00</b><i>'+l+'</i></span>';}, SP='<span class="drk-pc__sep">:</span>';
-    d.innerHTML='<div class="drk-pc__box"><div class="drk-pc__top"><div><span class="drk-pc__ey">Promo clientes</span><h2 class="drk-pc__t">Precios especiales <b>hasta el viernes 11/12</b></h2></div>'+
+    d.innerHTML='<div class="drk-pc__box"><div class="drk-pc__top"><div><h2 class="drk-pc__t">Precios especiales <b>hasta el viernes 11/12</b></h2></div>'+
       '<div class="drk-pc__cd"><span class="drk-pc__cl">Termina en</span>'+U('d','DÍAS')+SP+U('h','HS')+SP+U('m','MIN')+SP+U('s','SEG')+'</div></div>'+
       '<div class="drk-pc__grid">'+items+'</div></div>';
     if(ref){ ref.parentNode.insertBefore(d, ref); } else { cont.insertBefore(d, cont.firstChild); }
