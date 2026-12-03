@@ -1,4 +1,44 @@
 /* ============================================================
+   DRAKOFIT · MODO PRUEBA (no tocar este bloque)
+   - drakofit.js         = lo que ven TODOS los clientes.
+   - prueba/drakofit.js  = versión borrador, solo la ve quien entra con
+     ?drk=prueba  (por ej. https://drakofit.com.ar/?drk=prueba).
+     Para salir: ?drk=normal
+   La línea del pie de Tienda Nube NO cambia: siempre carga drakofit.js
+   y este bloque decide qué versión correr.
+   ============================================================ */
+(function(){
+var DRK_VERSION = "produccion";
+if (window.__DRK_CARGADO) return;
+var drkModo = null;
+try {
+  var drkQ = location.search.match(/[?&]drk=(prueba|normal)(?:&|$)/);
+  if (drkQ) {
+    if (drkQ[1] === "prueba") localStorage.setItem("drk_modo", "prueba");
+    else localStorage.removeItem("drk_modo");
+  }
+  drkModo = localStorage.getItem("drk_modo");
+} catch (e) {}
+if (drkModo === "prueba" && DRK_VERSION !== "prueba") {
+  document.write('<script src="https://drakofitsuplementos-cyber.github.io/drakofit/prueba/drakofit.js?v=' + Date.now() + '"><\/script>');
+  return;
+}
+window.__DRK_CARGADO = DRK_VERSION;
+if (DRK_VERSION === "prueba") {
+  var drkCartel = function(){
+    if (document.getElementById("drk-cartel-prueba")) return;
+    var a = document.createElement("a");
+    a.id = "drk-cartel-prueba";
+    a.href = location.pathname + "?drk=normal";
+    a.textContent = "MODO PRUEBA · tocá para salir";
+    a.setAttribute("style","position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:2147483647;background:#800020;color:#fff;border:2px solid #d4af37;border-radius:20px;padding:5px 14px;font:700 12px/1.2 Oswald,Arial,sans-serif;letter-spacing:.05em;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.5);");
+    document.body.appendChild(a);
+  };
+  if (document.body) drkCartel(); else document.addEventListener("DOMContentLoaded", drkCartel);
+}
+/* ====================== FIN MODO PRUEBA ====================== */
+
+/* ============================================================
    DRAKOFIT · BUNDLE COMPLETO (se carga con 1 línea en el pie)
    Incluye: barra Dónde estamos/Instagram, efecto scroll, solicitar
    stock, carrito, despacho, cuotas, envío progresivo, confianza,
@@ -1808,4 +1848,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if(viejo && viejo.style.display!=='none') viejo.style.display='none';
     }, 1000);
   }
+})();
+
+/* ===== cierre del bloque MODO PRUEBA (no borrar) ===== */
 })();

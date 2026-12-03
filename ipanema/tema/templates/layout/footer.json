@@ -1,0 +1,43 @@
+{
+  "name": "t:names.footer",
+  "order": [
+    "footer"
+  ],
+  "sections": {
+    "footer": {
+      "block_order": [
+        "institutional",
+        "menu_1"
+      ],
+      "blocks": {
+        "institutional": {
+          "settings": {
+            "description": "Suplementos deportivos. Local a la calle en José Bonifacio 256, Caballito, CABA. Lunes a sábado de 9 a 18.",
+            "logo_height": 40,
+            "show_contact": true
+          },
+          "type": "footer-institutional"
+        },
+        "menu_1": {
+          "settings": {
+            "menu": "navigation",
+            "title": "Navegación"
+          },
+          "type": "footer-menu"
+        }
+      },
+      "settings": {
+        "background_color": "#0D0D0D",
+        "footer_payments_show": true,
+        "footer_shipping_show": true,
+        "horizontal_padding": 40,
+        "menus_toggle": true,
+        "section_width": "full",
+        "text_color": "#FFFFFF",
+        "vertical_padding": 64
+      },
+      "type": "footer"
+    }
+  },
+  "type": "footer"
+}
