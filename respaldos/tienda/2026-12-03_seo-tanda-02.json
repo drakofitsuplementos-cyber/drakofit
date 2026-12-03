@@ -1,0 +1,812 @@
+{
+ "fecha": "2026-12-03",
+ "motivo": "SEO tanda 2 (161 productos restantes)",
+ "tipo": "productos_seo",
+ "antes": [
+  {
+   "id": 357209465,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209760,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209819,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209824,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 359801922,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 365361492,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 365361526,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 370982512,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209181,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209188,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209191,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209196,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209222,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209228,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209230,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209239,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209243,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209248,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209267,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209269,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209274,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209278,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209283,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209286,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209288,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209292,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209295,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209299,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209302,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209306,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209313,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209320,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209322,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209326,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209331,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209334,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209338,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209343,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209347,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209352,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209360,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209369,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209373,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209377,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209381,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209382,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209387,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209389,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209399,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209407,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209410,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209425,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209435,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209444,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209453,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209458,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209472,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209483,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209485,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209493,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209497,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209502,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209506,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209511,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209518,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209520,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209522,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209530,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209542,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209546,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209551,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209554,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209557,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209562,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209565,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209568,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209571,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209575,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209577,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209582,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209587,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209591,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209595,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209599,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209600,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209604,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209608,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209623,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209631,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209636,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209646,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209650,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209654,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209660,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209664,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209667,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209672,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209675,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209682,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209686,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209691,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209693,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209702,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209705,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209714,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209718,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209726,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209731,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209735,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209736,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209742,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209746,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209751,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209753,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209756,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209779,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209783,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209789,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209792,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209795,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209801,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209807,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209809,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209814,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209831,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209837,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 357209839,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 359801872,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 359801876,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 359801881,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 359801884,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 359801886,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 359801889,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 359801893,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 359801897,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 359801900,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 359801903,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 359801905,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 359801909,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 359801910,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 359801916,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 359801919,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 359801926,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 360581506,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 360581510,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 360581514,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 360581517,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 360581522,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 360581526,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 360581532,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 360791444,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 360791451,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 364184314,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 365361494,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 365361497,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 365361503,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 365361510,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 365361513,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 365361520,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 365361527,
+   "seo_title": "",
+   "seo_description": ""
+  },
+  {
+   "id": 369192024,
+   "seo_title": "",
+   "seo_description": ""
+  }
+ ]
+}

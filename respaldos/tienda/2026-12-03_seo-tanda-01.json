@@ -1,0 +1,127 @@
+{
+  "fecha": "2026-12-03T00:00:00-03:00",
+  "motivo": "SEO tanda 1 (20 más vendidos)",
+  "tipo": "productos_seo",
+  "antes": [
+    {
+      "id": 357209768,
+      "name": "ONE FIT - CREATINA 200G",
+      "seo_title": "",
+      "seo_description": ""
+    },
+    {
+      "id": 357209611,
+      "name": "GOLD - 100% WHEY PROTEIN 2LBS",
+      "seo_title": "",
+      "seo_description": ""
+    },
+    {
+      "id": 357209470,
+      "name": "STAR NUTRITION - CREATINA MONOHIDRATADA 300G POTE",
+      "seo_title": "",
+      "seo_description": ""
+    },
+    {
+      "id": 370983196,
+      "name": "Combo ENA Truemade Whey 2lb + Creatina Monohidrato 300g",
+      "seo_title": "",
+      "seo_description": ""
+    },
+    {
+      "id": 357209208,
+      "name": "ENA - WHEY PROTEIN TRUEMADE 2LB",
+      "seo_title": "",
+      "seo_description": ""
+    },
+    {
+      "id": 357209772,
+      "name": "BODY ADVANCE - WHEY PROTEIN 2LB",
+      "seo_title": "",
+      "seo_description": ""
+    },
+    {
+      "id": 357209416,
+      "name": "STAR NUTRITION - PLATINUM WHEY PROTEIN 1KG DOYPACK",
+      "seo_title": "",
+      "seo_description": ""
+    },
+    {
+      "id": 357209259,
+      "name": "ENA - CREATINA DOYPACK 300G",
+      "seo_title": "",
+      "seo_description": ""
+    },
+    {
+      "id": 357209460,
+      "name": "STAR NUTRITION - CREATINA 1KG",
+      "seo_title": "",
+      "seo_description": ""
+    },
+    {
+      "id": 357209468,
+      "name": "STAR NUTRITION - CREATINA MONOHIDRATADA 300G DOYPACK",
+      "seo_title": "",
+      "seo_description": ""
+    },
+    {
+      "id": 357209200,
+      "name": "ENA - WHEY PROTEIN TRUEMADE 1LB",
+      "seo_title": "",
+      "seo_description": ""
+    },
+    {
+      "id": 357209538,
+      "name": "STAR NUTRITION - COLLAGEN PLUS LIMON 360G",
+      "seo_title": "",
+      "seo_description": ""
+    },
+    {
+      "id": 357209711,
+      "name": "GOLD - MAGNESIUM GLYCINATE 60 CAPS",
+      "seo_title": "",
+      "seo_description": ""
+    },
+    {
+      "id": 359801914,
+      "name": "Proteína ENA + Creatina ENA 300g",
+      "seo_title": "",
+      "seo_description": ""
+    },
+    {
+      "id": 365361493,
+      "name": "ONE FIT - CITRATO DE MAGNESIO 150G",
+      "seo_title": "",
+      "seo_description": ""
+    },
+    {
+      "id": 365958980,
+      "name": "STAR NUTRITION - PROTEINA + CREATINA DOYPACK",
+      "seo_title": "",
+      "seo_description": ""
+    },
+    {
+      "id": 357209168,
+      "name": "ENA - 100% WHEY 2LBS",
+      "seo_title": "",
+      "seo_description": ""
+    },
+    {
+      "id": 357209233,
+      "name": "ENA - ULTRA MASS 1.5KG",
+      "seo_title": "",
+      "seo_description": ""
+    },
+    {
+      "id": 357209255,
+      "name": "ENA - CREATINA 1KG",
+      "seo_title": "",
+      "seo_description": ""
+    },
+    {
+      "id": 357209404,
+      "name": "STAR NUTRITION - JUST PLANT 2LB",
+      "seo_title": "",
+      "seo_description": ""
+    }
+  ]
+}

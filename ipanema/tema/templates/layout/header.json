@@ -1,0 +1,111 @@
+{
+  "name": "t:names.header",
+  "order": [
+    "navigation_bar",
+    "header"
+  ],
+  "sections": {
+    "header": {
+      "block_order": [
+        "logo",
+        "utilities",
+        "navigation"
+      ],
+      "blocks": {
+        "logo": {
+          "settings": {
+            "height": 48,
+            "use_different_mobile_height": false
+          },
+          "type": "header-logo"
+        },
+        "navigation": {
+          "settings": {
+            "nav_alignment_desktop": "center",
+            "nav_divider_color": "transparent",
+            "nav_uppercase": true,
+            "show_categories_link": false,
+            "show_mobile_categories": false,
+            "show_secondary_menu": false,
+            "vertical_padding": 14
+          },
+          "type": "header-navigation"
+        },
+        "utilities": {
+          "settings": {
+            "cart_icon": "bag",
+            "format": "icons",
+            "search_type": "icon",
+            "show_languages_header": false
+          },
+          "type": "header-utilities"
+        }
+      },
+      "settings": {
+        "background_color": "#0D0D0D",
+        "horizontal_padding": 40,
+        "horizontal_padding_mobile": 28,
+        "logo_position_desktop": "center",
+        "section_width": "full",
+        "text_color": "#FFFFFF",
+        "use_different_mobile_padding": true,
+        "vertical_padding": 12,
+        "vertical_padding_mobile": 16
+      },
+      "type": "header"
+    },
+    "navigation_bar": {
+      "block_order": [
+        "nav_icon_text"
+      ],
+      "blocks": {
+        "nav_icon_text": {
+          "block_order": [
+            "item_1",
+            "item_2",
+            "item_3"
+          ],
+          "blocks": {
+            "item_1": {
+              "settings": {
+                "description": "José Bonifacio 256, Caballito · Lun a Sáb 9 a 18",
+                "icon": "location",
+                "icon_source": "design",
+                "link": "https://maps.app.goo.gl/L39x7Emy4xjU8Z6D7"
+              },
+              "type": "nav-icon-text-item"
+            },
+            "item_2": {
+              "settings": {
+                "description": "Envío gratis desde $140.000 · CABA desde $80.000",
+                "icon": "shipping",
+                "icon_source": "design"
+              },
+              "type": "nav-icon-text-item"
+            },
+            "item_3": {
+              "settings": {
+                "description": "15% OFF por transferencia o efectivo",
+                "icon": "cash",
+                "icon_source": "design"
+              },
+              "type": "nav-icon-text-item"
+            }
+          },
+          "settings": {
+            "alignment": "center",
+            "gap": 24
+          },
+          "type": "nav-icon-text-group"
+        }
+      },
+      "settings": {
+        "background_color": "#800020",
+        "horizontal_padding": 32,
+        "section_width": "full"
+      },
+      "type": "navigation-bar"
+    }
+  },
+  "type": "header"
+}
