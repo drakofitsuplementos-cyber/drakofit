@@ -31,8 +31,19 @@ Ipanema, se adapta en `ipanema/drakofit.js` y se carga desde un bloque `code` de
 `https://drakofitsuplementos-cyber.github.io/drakofit/ipanema/drakofit.js`.
 Así el script de la tienda publicada nunca se ve afectado.
 
+## Prediseño (fondo blanco, opción B elegida por el dueño el 04/12/2026)
+
+- Tablero visual: https://claude.ai/artifact/1F5goPPNAAsn5XxHzsmbrq — copia de las pantallas en `prediseno/`.
+- Pantallas: Inicio compu, Inicio celular, Ficha de producto compu, Listado celular.
+- Estilo: fondo blanco `#FFFFFF`, gris cálido `#F6F4F1` para fondos de foto y secciones, negro `#141414`
+  en la franja de arriba y el pie, bordó `#800020` en botones y precio con transferencia, dorado solo en
+  detalles finos (líneas, círculo, estrellas; sobre negro `#E3C562`). Logo oscuro (dragón bordó + letras negras):
+  `prediseno/logo-oscuro.png`.
+- Flujo: el dueño aprueba en el tablero → recién ahí se arma en el borrador Ipanema (ver arriba).
+
 ## Pendientes conocidos
 
-- Unificar datos con el dueño (envío gratis $120.000 vs $140.000, horarios) — ver `../CLAUDE.md`.
+- El borrador todavía dice "Lun a Sáb 9 a 18": el horario real está en `../CLAUDE.md`.
+- La web dice "Hasta 2 cuotas sin interés" pero las fichas calculan 3 cuotas: confirmar con el dueño.
 - Decidir qué funciones del script actual se pasan a Ipanema (despacho, cuotas, envío progresivo,
   reseñas, barra fija en celular, solicitar stock por WhatsApp).
