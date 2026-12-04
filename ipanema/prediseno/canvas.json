@@ -142,6 +142,39 @@
    "h": 290,
    "title": "9 · Pie de página",
    "page": "compu"
+  },
+  "C-Carrusel.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1580,
+   "h": 700,
+   "title": "Carrusel en vivo (pasa solo cada 5 s · flechas y puntitos funcionan)",
+   "page": "carrusel",
+   "is_interactive": true
+  },
+  "Slide-1.dc.html": {
+   "x": 0,
+   "y": 1060,
+   "w": 1580,
+   "h": 700,
+   "title": "Imagen 1 · Despachamos hoy",
+   "page": "carrusel"
+  },
+  "Slide-2.dc.html": {
+   "x": 1660,
+   "y": 1060,
+   "w": 1580,
+   "h": 700,
+   "title": "Imagen 2 · 15% OFF",
+   "page": "carrusel"
+  },
+  "Slide-3.dc.html": {
+   "x": 3320,
+   "y": 1060,
+   "w": 1580,
+   "h": 700,
+   "title": "Imagen 3 · Local en Caballito",
+   "page": "carrusel"
   }
  },
  "createdOnFiles": {
@@ -161,7 +194,10 @@
   "enc-idea",
   "t-todo",
   "t-partes",
-  "como"
+  "como",
+  "t-carr",
+  "t-imgs",
+  "necesito"
  ],
  "notes": {
   "enc-idea": {
@@ -233,6 +269,31 @@
    "y": 0,
    "page": "compu",
    "text": "Cómo funciona:\n• A la izquierda está la página entera (TODO).\n• A la derecha, cada parte por separado, en orden.\n• Comentá o editá cualquier parte y el TODO cambia solo.\n• Cuando cerremos la compu, armamos el celular igual."
+  },
+  "t-carr": {
+   "kind": "title1",
+   "text": "Portada en carrusel · 1580 × 700",
+   "x": 0,
+   "y": -300,
+   "maxW": 3200,
+   "page": "carrusel"
+  },
+  "t-imgs": {
+   "kind": "title1",
+   "text": "Cada imagen por separado (editá el carrusel y cambian solas)",
+   "x": 0,
+   "y": 820,
+   "maxW": 4900,
+   "page": "carrusel"
+  },
+  "necesito": {
+   "fill": "orange",
+   "size": 24,
+   "w": 760,
+   "x": 1660,
+   "y": 0,
+   "page": "carrusel",
+   "text": "Lo que necesito de vos:\n1. Fotos tuyas: frente del local y vos (o alguien del equipo) con productos en la mano, de celular sirve.\n2. Fotos de productos de los más vendidos sobre fondo liso (o PNG sin fondo si los tenés de la marca).\n3. ¿Tenés algún regalo o beneficio con la compra? (shaker, muestras, stickers...)\n4. Números para mostrar: pedidos por mes, años abiertos, clientes, etc.\n5. Confirmar: cuotas (2, 3 o 6) y desde cuánto es el envío gratis hoy."
   }
  },
  "order": [
@@ -252,12 +313,20 @@
   "C-Banner15.dc.html",
   "C-Resenas.dc.html",
   "C-Local.dc.html",
-  "C-Pie.dc.html"
+  "C-Pie.dc.html",
+  "C-Carrusel.dc.html",
+  "Slide-1.dc.html",
+  "Slide-2.dc.html",
+  "Slide-3.dc.html"
  ],
  "pages": [
   {
    "id": "compu",
    "name": "Compu"
+  },
+  {
+   "id": "carrusel",
+   "name": "Portada · carrusel"
   },
   {
    "id": "anterior",
