@@ -44,6 +44,6 @@ Así el script de la tienda publicada nunca se ve afectado.
 ## Pendientes conocidos
 
 - El borrador todavía dice "Lun a Sáb 9 a 18": el horario real está en `../CLAUDE.md`.
-- La web dice "Hasta 2 cuotas sin interés" pero las fichas calculan 3 cuotas: confirmar con el dueño.
+- Confirmado por el dueño (04/12/2026): 3 cuotas sin interés. Envío gratis CABA desde $80.000 y todo el país desde $140.000. Drakofit es tienda online (asesoramiento por chat), no local a la calle.
 - Decidir qué funciones del script actual se pasan a Ipanema (despacho, cuotas, envío progresivo,
   reseñas, barra fija en celular, solicitar stock por WhatsApp).
