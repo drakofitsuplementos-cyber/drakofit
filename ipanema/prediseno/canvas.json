@@ -1,1 +1,124 @@
-{"v": 3, "createdOnFiles": {"v": 1, "at": "2026-12-04T12:00:00Z"}, "title": "Drakofit web nueva · prediseño", "launch": {"view": "canvas"}, "pages": [], "boards": {"Main.dc.html": {"x": 0, "y": 0, "w": 1280, "h": 2850, "title": "Inicio · compu", "expand": "fill"}, "Inicio-cel.dc.html": {"x": 1360, "y": 0, "w": 390, "h": 2900, "title": "Inicio · celular"}, "Ficha.dc.html": {"x": 1830, "y": 0, "w": 1280, "h": 1600, "title": "Ficha de producto · compu", "expand": "fill"}, "Listado-cel.dc.html": {"x": 3190, "y": 0, "w": 390, "h": 1450, "title": "Listado · celular"}}, "order": ["Main.dc.html", "Inicio-cel.dc.html", "Ficha.dc.html", "Listado-cel.dc.html"], "notes": {"titulo": {"x": 0, "y": -300, "text": "Drakofit · web nueva en Ipanema (fondo blanco)", "kind": "title1", "maxW": 3580}, "guia": {"x": 0, "y": 2990, "w": 620, "size": "m", "fill": "teal", "text": "Idea del diseño:\n• Fondo blanco y mucho aire: los productos son los protagonistas.\n• La identidad sigue: logo con dragón bordó, bordó en botones y precios con transferencia, negro en la franja de arriba y el pie, dorado en detalles finos.\n• Mismas letras que hoy: Oswald para títulos, Inter para textos.\n• Precios y productos son reales (03/12/2026)."}, "pendiente": {"x": 700, "y": 2990, "w": 580, "size": "m", "fill": "orange", "text": "Para decidir después:\n• Foto o video propio para la portada (hoy uso fotos de productos).\n• Qué categorías van en el menú de arriba.\n• Si sumamos el bloque de reseñas de Google y el mapa del local."}}, "designSystems": []}
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Ficha.dc.html": {
+   "expand": "fill",
+   "h": 1600,
+   "title": "Ficha de producto · compu",
+   "w": 1280,
+   "x": 1830,
+   "y": 0
+  },
+  "Inicio-cel.dc.html": {
+   "h": 2900,
+   "title": "Inicio · celular",
+   "w": 390,
+   "x": 1360,
+   "y": 0
+  },
+  "Listado-cel.dc.html": {
+   "h": 1450,
+   "title": "Listado · celular",
+   "w": 390,
+   "x": 3190,
+   "y": 0
+  },
+  "Main.dc.html": {
+   "expand": "fill",
+   "h": 2850,
+   "title": "Inicio · compu",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  },
+  "Encabezado-compu.dc.html": {
+   "x": 3660,
+   "y": 0,
+   "w": 1280,
+   "h": 560,
+   "title": "Encabezado · compu (con Categorías abierto)"
+  },
+  "Encabezado-cel.dc.html": {
+   "x": 5020,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Encabezado · celular"
+  },
+  "Menu-cel.dc.html": {
+   "x": 5490,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Menú abierto · celular"
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-04T12:00:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "noteOrder": [
+  "titulo",
+  "guia",
+  "pendiente",
+  "titulo-enc",
+  "enc-idea"
+ ],
+ "notes": {
+  "guia": {
+   "fill": "teal",
+   "size": 24,
+   "text": "Idea del diseño:\n• Fondo blanco y mucho aire: los productos son los protagonistas.\n• La identidad sigue: logo con dragón bordó, bordó en botones y precios con transferencia, negro en la franja de arriba y el pie, dorado en detalles finos.\n• Mismas letras que hoy: Oswald para títulos, Inter para textos.\n• Precios y productos son reales (03/12/2026).",
+   "w": 620,
+   "x": 0,
+   "y": 2990
+  },
+  "pendiente": {
+   "fill": "orange",
+   "size": 24,
+   "text": "Para decidir después:\n• Foto o video propio para la portada (hoy uso fotos de productos).\n• Qué categorías van en el menú de arriba.\n• Si sumamos el bloque de reseñas de Google y el mapa del local.",
+   "w": 580,
+   "x": 700,
+   "y": 2990
+  },
+  "titulo": {
+   "kind": "title1",
+   "maxW": 3580,
+   "text": "Drakofit · web nueva en Ipanema (fondo blanco)",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "titulo-enc": {
+   "x": 3660,
+   "y": -300,
+   "text": "Encabezado · propuesta",
+   "kind": "title1",
+   "maxW": 2220
+  },
+  "enc-idea": {
+   "x": 3660,
+   "y": 680,
+   "w": 620,
+   "size": "m",
+   "fill": "teal",
+   "text": "Misma estructura que la web publicada, en versión clara:\n1. Franja negra: el contador de despacho (igual que hoy).\n2. Franja blanca: logo, buscador grande, cuenta y carrito.\n3. Franja bordó: botón dorado CATEGORÍAS + las mismas páginas de hoy.\nDónde estamos e Instagram pasan a la derecha de la franja bordó (en celular, al menú) para que el encabezado ocupe menos alto."
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Inicio-cel.dc.html",
+  "Ficha.dc.html",
+  "Listado-cel.dc.html",
+  "Encabezado-compu.dc.html",
+  "Encabezado-cel.dc.html",
+  "Menu-cel.dc.html"
+ ],
+ "pages": [],
+ "title": "Drakofit web nueva · prediseño"
+}
