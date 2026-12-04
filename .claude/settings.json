@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Instagram__COMPOSIO_SEARCH_TOOLS",
+      "mcp__Instagram__COMPOSIO_MULTI_EXECUTE_TOOL",
+      "Bash(node historias/src/plan.js:*)"
+    ]
+  }
+}
