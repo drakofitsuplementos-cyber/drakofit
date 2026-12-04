@@ -15,7 +15,6 @@
 
   <!-- ===== SLIDE 1 · DESPACHAMOS HOY ===== -->
   <div style="position: absolute; inset: 0; opacity: {{ o0 }}; visibility: {{ v0 }}; transition: opacity 0.6s; background: radial-gradient(ellipse 70% 90% at 72% 55%, #fffaf0 0%, #f6e7bd 55%, #ecd391 100%)">
-    <div style="position: absolute; right: 140px; top: 70px; width: 560px; height: 560px; border-radius: 50%; border: 3px solid #c9a227; opacity: 0.5"></div>
     <div style="position: absolute; left: 96px; top: 0; bottom: 0; width: 720px; display: flex; flex-direction: column; justify-content: center; gap: 26px">
       <span style="align-self: flex-start; display: flex; align-items: center; gap: 8px; background: rgba(128,0,32,0.1); color: #800020; font-weight: 700; font-size: 17px; padding: 9px 18px; border-radius: 999px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"></path><circle cx="12" cy="9" r="2.2"></circle></svg>CABA y alrededores</span>
       <h2 style="margin: 0; font-family: Oswald, sans-serif; font-weight: 700; font-size: 104px; line-height: 0.95; text-transform: uppercase; letter-spacing: -0.01em; color: #141414">Despachamos<br><span style="display: inline-block; background: #800020; color: #fff; padding: 0 26px 6px; border-radius: 22px; transform: rotate(-2deg); margin-top: 10px">hoy mismo</span></h2>
@@ -28,12 +27,31 @@
         </span>
       </div>
     </div>
-    <img src="/_blob/46c8c254359887b65afd306667ecef30" alt="Creatina Star Nutrition 1 kg" style="position: absolute; width: 380px; height: 380px; object-fit: contain; right: 470px; top: 220px; mix-blend-mode: multiply; transform: {{ flA }} rotate(-8deg)">
-    <img src="/_blob/fe43126cfaac917608a95f75053a2535" alt="One Fit Classic Whey Protein" style="position: absolute; width: 470px; height: 470px; object-fit: contain; right: 180px; top: 110px; mix-blend-mode: multiply; transform: {{ flB }}">
-    <img src="/_blob/9348d195dcc1860c6720e18b1a2f40ad" alt="ENA Creatina doypack" style="position: absolute; width: 340px; height: 340px; object-fit: contain; right: 20px; top: 260px; mix-blend-mode: multiply; transform: {{ flC }} rotate(7deg)">
-    <div style="position: absolute; right: 230px; bottom: 70px; display: flex; align-items: center; gap: 16px; background: #fff; border-radius: 20px; padding: 16px 26px 16px 16px; box-shadow: 0 16px 40px rgba(20,20,20,0.18); transform: {{ flCard }}">
-      <span style="width: 56px; height: 56px; border-radius: 50%; background: #800020; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"></path><circle cx="7" cy="17.5" r="1.8"></circle><circle cx="17" cy="17.5" r="1.8"></circle></svg></span>
-      <span style="display: flex; flex-direction: column; line-height: 1.25"><b style="font-size: 22px">Envío gratis en CABA</b><span style="font-size: 16px; color: #5e5a55">desde <b style="color: #141414">$80.000</b> de compra</span></span>
+    <div style="position: absolute; right: 150px; top: 50px; width: 520px; height: 520px; border-radius: 50%; border: 3px solid #c9a227; opacity: 0.45"></div>
+    <sc-for list="{{ rayos }}" as="r" hint-placeholder-count="7">
+      <span style="position: absolute; left: {{ r.x }}; top: {{ r.y }}; width: 6px; height: {{ r.h }}; border-radius: 3px; background: #c9a227; transform: rotate({{ r.rot }}); transform-origin: 50% 100%; opacity: {{ r.op }}; transition: opacity 0.2s"></span>
+    </sc-for>
+    <div style="position: absolute; right: 180px; bottom: 50px; width: 460px; height: 600px">
+      <div style="position: absolute; left: 34px; bottom: 228px; width: 392px; height: 58px; background: #b9854a; clip-path: polygon(0 100%, 6% 0, 94% 0, 100% 100%)"></div>
+      <div style="position: absolute; left: -96px; bottom: 214px; width: 150px; height: 54px; background: linear-gradient(180deg, #d7a466, #c28d50); border-radius: 6px 0 0 6px; transform: rotate(-24deg); transform-origin: 100% 100%"></div>
+      <div style="position: absolute; right: -96px; bottom: 214px; width: 150px; height: 54px; background: linear-gradient(180deg, #d7a466, #c28d50); border-radius: 0 6px 6px 0; transform: rotate(24deg); transform-origin: 0 100%"></div>
+      <div style="position: absolute; left: 10px; bottom: 200px; width: 440px; height: 40px; background: #7a522a; border-radius: 6px"></div>
+      <img src="/_blob/3837e3bdaf3526ad53ebcbd508e9158e" alt="Citrato de magnesio Star Nutrition" style="position: absolute; left: 70px; bottom: 210px; width: 150px; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.25)); transform: {{ pop1 }} rotate(-12deg); transition: transform 0.12s linear">
+      <img src="/_blob/cd732d5bcbb030f779a70c4ea3761826" alt="One Fit Creatina micronizada" style="position: absolute; right: 60px; bottom: 210px; width: 150px; filter: drop-shadow(0 8px 10px rgba(0,0,0,0.25)); transform: {{ pop2 }} rotate(12deg); transition: transform 0.12s linear">
+      <img src="/_blob/e157cca23af2f694ede860b93635d1f6" alt="Body Advance Whey Protein" style="position: absolute; left: -10px; bottom: 190px; width: 190px; filter: drop-shadow(0 10px 12px rgba(0,0,0,0.28)); transform: {{ pop3 }} rotate(-6deg); transition: transform 0.12s linear">
+      <img src="/_blob/a462ee79b255ed45ed4303b338487fe4" alt="Star Nutrition Creatina 1 kg" style="position: absolute; right: -14px; bottom: 190px; width: 200px; filter: drop-shadow(0 10px 12px rgba(0,0,0,0.28)); transform: {{ pop4 }} rotate(7deg); transition: transform 0.12s linear">
+      <img src="/_blob/e68880221ae9ac04326000f69f7d30bc" alt="One Fit Classic Whey Protein" style="position: absolute; left: 110px; bottom: 196px; width: 250px; filter: drop-shadow(0 12px 14px rgba(0,0,0,0.3)); transform: {{ pop5 }}; transition: transform 0.12s linear">
+      <div style="position: absolute; left: 0; bottom: 0; width: 460px; height: 236px; border-radius: 8px 8px 14px 14px; background: linear-gradient(180deg, #d9a76a 0%, #c99252 100%); box-shadow: 0 26px 40px rgba(90,55,20,0.35), inset 0 -10px 0 rgba(0,0,0,0.06); overflow: hidden">
+        <div style="position: absolute; left: 0; right: 0; top: 0; height: 14px; background: rgba(0,0,0,0.12)"></div>
+        <div style="position: absolute; left: 196px; top: 0; width: 68px; height: 236px; background: rgba(255,255,255,0.22)"></div>
+        <img src="/_blob/ece0d045e68a2ada73adaacf98c07239" alt="" style="position: absolute; left: 50%; top: 58px; height: 92px; transform: translateX(-50%); mix-blend-mode: multiply; opacity: 0.9">
+        <span style="position: absolute; left: 0; right: 0; top: 160px; text-align: center; font-family: Oswald, sans-serif; font-weight: 600; font-size: 20px; letter-spacing: 0.2em; color: #5a3a17; text-transform: uppercase">Suplementos originales</span>
+      </div>
+      <span style="position: absolute; right: -26px; bottom: 120px; width: 120px; height: 120px; border-radius: 50%; border: 4px solid #800020; color: #800020; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: Oswald, sans-serif; font-weight: 700; text-transform: uppercase; line-height: 1.05; transform: rotate(-14deg); background: rgba(255,250,240,0.6)"><span style="font-size: 15px; letter-spacing: 0.12em">Sale</span><span style="font-size: 34px">HOY</span><span style="font-size: 12px; letter-spacing: 0.12em">Drakofit</span></span>
+    </div>
+    <div style="position: absolute; right: 60px; top: 60px; display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 20px; padding: 14px 24px 14px 14px; box-shadow: 0 16px 40px rgba(20,20,20,0.16); transform: {{ flCard }}">
+      <span style="width: 50px; height: 50px; border-radius: 50%; background: #800020; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"></path><circle cx="7" cy="17.5" r="1.8"></circle><circle cx="17" cy="17.5" r="1.8"></circle></svg></span>
+      <span style="display: flex; flex-direction: column; line-height: 1.25"><b style="font-size: 20px">Envío gratis en CABA</b><span style="font-size: 15px; color: #5e5a55">desde <b style="color: #141414">$80.000</b> de compra</span></span>
     </div>
   </div>
 
@@ -41,10 +59,9 @@
   <div style="position: absolute; inset: 0; opacity: {{ o1 }}; visibility: {{ v1 }}; transition: opacity 0.6s; background: radial-gradient(ellipse 80% 100% at 75% 50%, #a3122f 0%, #800020 45%, #4a0013 100%); color: #fff">
     <div style="position: absolute; right: 520px; bottom: -300px; width: 420px; height: 420px; border-radius: 50%; border: 3px solid #c9a227; opacity: 0.35"></div>
     <div style="position: absolute; left: 96px; top: 0; bottom: 0; width: 760px; display: flex; flex-direction: column; justify-content: center; gap: 22px">
-      <span style="align-self: flex-start; display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.12); color: #fff; font-weight: 700; font-size: 17px; padding: 9px 18px; border-radius: 999px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e3c562" stroke-width="2.2" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h4"></path></svg>También pagando en efectivo en el local</span>
       <h2 style="margin: 0; display: flex; align-items: center; gap: 22px; font-family: Oswald, sans-serif; font-weight: 700; text-transform: uppercase; line-height: 0.85">
         <span style="font-size: 230px; color: #e3c562; letter-spacing: -0.03em">15%</span>
-        <span style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px"><span style="display: inline-block; background: #fff; color: #800020; font-size: 92px; padding: 6px 22px 12px; border-radius: 20px; transform: rotate(-3deg)">OFF</span><span style="font-size: 40px; letter-spacing: 0.02em">con<br>transferencia</span></span>
+        <span style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px"><span style="display: inline-block; background: #fff; color: #800020; font-size: 92px; padding: 6px 22px 12px; border-radius: 20px; transform: rotate(-3deg)">OFF</span><span style="display: flex; flex-direction: column; gap: 8px; font-size: 40px; line-height: 1; letter-spacing: 0.02em"><span>con</span><span>transferencia</span><span style="color: #e3c562">&amp; efectivo</span></span></span>
       </h2>
       <div style="display: flex; align-items: flex-start; margin-top: 6px">
         <sc-for list="{{ pasos }}" as="p" hint-placeholder-count="3">
@@ -60,26 +77,41 @@
       <a href="#" style="align-self: flex-start; display: flex; align-items: center; gap: 12px; background: #c9a227; color: #141414; text-decoration: none; font-weight: 700; font-size: 21px; padding: 20px 34px; border-radius: 999px; box-shadow: 0 10px 24px rgba(0,0,0,0.3)">Ver productos <span aria-hidden="true">→</span></a>
     </div>
     <div style="position: absolute; right: 90px; top: 70px; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f6f1ea 70%); box-shadow: 0 30px 80px rgba(0,0,0,0.35)"></div>
-    <img src="/_blob/c0571bce819113c725ed69b34d232d53" alt="Creatina Star Nutrition 300 g" style="position: absolute; width: 270px; right: 380px; top: 210px; mix-blend-mode: multiply; transform: {{ flA }} rotate(-6deg)">
-    <img src="/_blob/54f1edc5d0aed8bd6ff1bacd57ad5447" alt="Whey Protein Star Nutrition 2 lb" style="position: absolute; width: 300px; right: 150px; top: 170px; mix-blend-mode: multiply; transform: {{ flB }} rotate(5deg)">
+    <span style="position: absolute; left: 990px; top: 470px; width: 470px; height: 26px; border-radius: 50%; background: rgba(60,20,20,0.18); filter: blur(8px)"></span>
+    <img src="/_blob/a462ee79b255ed45ed4303b338487fe4" alt="Star Nutrition Creatina 1 kg" style="position: absolute; left: 985px; top: 290px; width: 240px; filter: drop-shadow(0 12px 14px rgba(0,0,0,0.22)); transform: {{ flA }}">
+    <img src="/_blob/22bd852877c7c46c1057f9a4794979f8" alt="Star Nutrition Whey Protein 2 lb" style="position: absolute; left: 1225px; top: 180px; width: 240px; filter: drop-shadow(0 14px 16px rgba(0,0,0,0.25)); transform: {{ flB }}">
     <span style="position: absolute; right: 80px; top: 90px; width: 150px; height: 150px; border-radius: 50%; background: #141414; color: #e3c562; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: Oswald, sans-serif; font-weight: 700; text-transform: uppercase; line-height: 1; transform: rotate({{ giroSello }}); box-shadow: 0 10px 30px rgba(0,0,0,0.35)"><span style="font-size: 18px; letter-spacing: 0.1em">Ahorrás</span><span style="font-size: 54px">15%</span><span style="font-size: 14px; letter-spacing: 0.12em; color: #fff">al instante</span></span>
   </div>
 
-  <!-- ===== SLIDE 3 · LOCAL EN CABALLITO ===== -->
-  <div style="position: absolute; inset: 0; opacity: {{ o2 }}; visibility: {{ v2 }}; transition: opacity 0.6s; background: #141414; color: #fff">
-    <div style="position: absolute; right: 0; top: 0; bottom: 0; width: 900px; background: repeating-linear-gradient(135deg, #2a2622 0 22px, #24201d 22px 44px); display: flex; align-items: center; justify-content: center">
-      <span style="margin-left: 200px; max-width: 360px; text-align: center; border: 2px dashed #6b645b; border-radius: 16px; padding: 22px 26px; color: #b8b0a4; font-size: 18px; line-height: 1.45">FOTO DEL LOCAL<br><span style="font-size: 15px">(frente del local o vos con productos en la mano, recortada o de fondo)</span></span>
-    </div>
-    <div style="position: absolute; right: 0; top: 0; bottom: 0; width: 900px; background: linear-gradient(90deg, #141414 0%, rgba(20,20,20,0.85) 25%, rgba(20,20,20,0) 60%)"></div>
+  <!-- ===== SLIDE 3 · ASESORAMOS POR CHAT ===== -->
+  <div style="position: absolute; inset: 0; opacity: {{ o2 }}; visibility: {{ v2 }}; transition: opacity 0.6s; background: radial-gradient(ellipse 55% 80% at 74% 50%, #4a0013 0%, #1d1010 55%, #141414 100%); color: #fff">
     <div style="position: absolute; left: 96px; top: 0; bottom: 0; width: 760px; display: flex; flex-direction: column; justify-content: center; gap: 26px">
-      <span style="align-self: flex-start; display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); font-weight: 700; font-size: 17px; padding: 9px 18px; border-radius: 999px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e3c562" stroke-width="2.2" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"></path></svg>José Bonifacio 256</span>
-      <h2 style="margin: 0; font-family: Oswald, sans-serif; font-weight: 700; font-size: 96px; line-height: 0.95; text-transform: uppercase; letter-spacing: -0.01em">Local a la calle<br><span style="display: inline-block; background: #c9a227; color: #141414; padding: 0 26px 6px; border-radius: 22px; transform: rotate(-2deg); margin-top: 10px">en Caballito</span></h2>
-      <p style="margin: 0; font-size: 24px; line-height: 1.4; color: #d6cfc4; max-width: 580px">Retirá tu pedido sin cargo o vení a asesorarte en persona. Suplementos 100% originales.</p>
+      <span style="align-self: flex-start; display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); font-weight: 700; font-size: 17px; padding: 9px 18px; border-radius: 999px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e3c562" stroke-width="2.2" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"></path><path d="M9 8V6a3 3 0 016 0v2"></path></svg>Tienda online · envíos a todo el país</span>
+      <h2 style="margin: 0; font-family: Oswald, sans-serif; font-weight: 700; font-size: 104px; line-height: 0.95; text-transform: uppercase; letter-spacing: -0.01em">Te asesoramos<br><span style="display: inline-block; background: #c9a227; color: #141414; padding: 0 26px 6px; border-radius: 22px; transform: rotate(-2deg); margin-top: 10px">por chat</span></h2>
+      <p style="margin: 0; font-size: 24px; line-height: 1.4; color: #d6cfc4; max-width: 600px">¿No sabés qué tomar? Escribinos y te recomendamos lo ideal para tu objetivo. De persona a persona, sin vueltas.</p>
       <div style="display: flex; gap: 14px">
         <span style="display: flex; align-items: center; gap: 10px; background: #fff; color: #141414; border-radius: 999px; padding: 12px 22px; font-weight: 700; font-size: 18px"><span style="color: #c9a227; letter-spacing: 1px">★★★★★</span>5,0 en Google</span>
-        <span style="display: flex; align-items: center; gap: 10px; background: #800020; border-radius: 999px; padding: 12px 22px; font-weight: 700; font-size: 18px">+40 reseñas reales</span>
+        <span style="display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.1); border-radius: 999px; padding: 12px 22px; font-weight: 700; font-size: 18px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #36d36a"></span>Respondemos en minutos</span>
       </div>
-      <a href="https://maps.google.com/?cid=3420037413311866864" target="_blank" rel="noopener" style="align-self: flex-start; display: flex; align-items: center; gap: 12px; background: #c9a227; color: #141414; text-decoration: none; font-weight: 700; font-size: 21px; padding: 20px 34px; border-radius: 999px">Cómo llegar <span aria-hidden="true">→</span></a>
+      <a href="#" style="align-self: flex-start; display: flex; align-items: center; gap: 12px; background: #c9a227; color: #141414; text-decoration: none; font-weight: 700; font-size: 21px; padding: 20px 34px; border-radius: 999px">Escribinos <span aria-hidden="true">→</span></a>
+    </div>
+    <div style="position: absolute; right: 130px; top: 90px; width: 520px; height: 520px; background: #f6f4f1; border-radius: 30px; box-shadow: 0 40px 90px rgba(0,0,0,0.5); overflow: hidden; color: #141414; transform: {{ flCard }} rotate(-2deg)">
+      <div style="height: 76px; background: #800020; display: flex; align-items: center; gap: 14px; padding: 0 22px; color: #fff">
+        <span style="width: 46px; height: 46px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden"><img src="/_blob/ece0d045e68a2ada73adaacf98c07239" alt="" style="width: 40px; height: 40px; object-fit: contain"></span>
+        <span style="display: flex; flex-direction: column; line-height: 1.2"><b style="font-size: 18px">Drakofit</b><span style="font-size: 13px; color: #f1d9de; display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #36d36a"></span>en línea</span></span>
+      </div>
+      <div style="padding: 22px; display: flex; flex-direction: column; gap: 14px">
+        <div style="align-self: flex-end; max-width: 330px; background: #e3c562; border-radius: 18px 18px 4px 18px; padding: 12px 16px; font-size: 17px; line-height: 1.4; opacity: {{ m1 }}; transform: translateY({{ m1y }}); transition: all 0.35s">¡Hola! Quiero ganar masa muscular, ¿qué me recomiendan?</div>
+        <div style="align-self: flex-start; max-width: 360px; background: #fff; border-radius: 18px 18px 18px 4px; padding: 12px 16px; font-size: 17px; line-height: 1.4; box-shadow: 0 2px 6px rgba(0,0,0,0.06); opacity: {{ m2 }}; transform: translateY({{ m2y }}); transition: all 0.35s">¡Hola! Para arrancar te recomendamos proteína + creatina. Mirá esta opción:</div>
+        <div style="align-self: flex-start; width: 340px; background: #fff; border-radius: 18px; padding: 12px; display: flex; align-items: center; gap: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); opacity: {{ m3 }}; transform: translateY({{ m3y }}); transition: all 0.35s">
+          <span style="width: 92px; height: 92px; border-radius: 12px; background: #f6f4f1; display: flex; align-items: center; justify-content: center; gap: 0"><img src="/_blob/22bd852877c7c46c1057f9a4794979f8" alt="" style="height: 74px"><img src="/_blob/a462ee79b255ed45ed4303b338487fe4" alt="" style="height: 40px; margin-left: -10px; align-self: flex-end; margin-bottom: 12px"></span>
+          <span style="display: flex; flex-direction: column; gap: 6px"><b style="font-size: 16px; line-height: 1.25">Whey Protein + Creatina</b><span style="align-self: flex-start; background: #800020; color: #fff; font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 999px">Ver productos</span></span>
+        </div>
+        <div style="align-self: flex-end; max-width: 330px; background: #e3c562; border-radius: 18px 18px 4px 18px; padding: 12px 16px; font-size: 17px; line-height: 1.4; opacity: {{ m4 }}; transform: translateY({{ m4y }}); transition: all 0.35s">¡Genial, me lo llevo!</div>
+        <div style="align-self: flex-start; background: #fff; border-radius: 18px; padding: 14px 18px; display: {{ escribiendo }}; gap: 6px">
+          <span style="width: 9px; height: 9px; border-radius: 50%; background: #8a847c; opacity: {{ d1 }}"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #8a847c; opacity: {{ d2 }}"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #8a847c; opacity: {{ d3 }}"></span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -108,12 +140,20 @@ const ahora = new Date(), meta = new Date(ahora); meta.setHours(11, 0, 0, 0);
 if (meta <= ahora) meta.setDate(meta.getDate() + 1);
 const falta = Math.floor((meta - ahora) / 1000), dos = (n) => String(n).padStart(2, '0');
 const paso = Math.floor(f / 12) % 3;
-const pasosTxt = ['Elegí tus productos', 'Pagá con transferencia', 'Ahorrás 15% al instante'];
+const pasosTxt = ['Elegí tus productos', 'Pagá con transferencia o efectivo', 'Ahorrás 15% al instante'];
 const oscuro = idx === 0;
+const pop = (fase) => 'translateY(' + (-Math.max(0, Math.sin(f / 7 + fase)) * 70).toFixed(1) + 'px)';
+const cs = Math.floor((st.t || 0) / 5);
+const ver = (n) => cs >= n ? 1 : 0, sube = (n) => cs >= n ? '0px' : '12px';
+const dot = (k) => (Math.floor(f / 3) % 3 === k ? 1 : 0.35);
 return {
 o0: idx === 0 ? 1 : 0, o1: idx === 1 ? 1 : 0, o2: idx === 2 ? 1 : 0,
 v0: idx === 0 ? 'visible' : 'hidden', v1: idx === 1 ? 'visible' : 'hidden', v2: idx === 2 ? 'visible' : 'hidden',
 flA: fl(0, 10), flB: fl(2, 12), flC: fl(4, 9), flCard: fl(1, 6),
+pop1: pop(0.6), pop2: pop(2.2), pop3: pop(1.4), pop4: pop(3.0), pop5: pop(0),
+rayos: [[-62, 40], [-40, 52], [-20, 60], [0, 66], [20, 60], [40, 52], [62, 40]].map((r, i) => ({ x: (1170 + Math.sin(r[0] * Math.PI / 180) * 300).toFixed(0) + 'px', y: (300 - Math.cos(r[0] * Math.PI / 180) * 200).toFixed(0) + 'px', h: r[1] + 'px', rot: r[0] + 'deg', op: Math.sin(f / 5 + i) > 0 ? 0.9 : 0.25 })),
+m1: ver(1), m1y: sube(1), m2: ver(4), m2y: sube(4), m3: ver(6), m3y: sube(6), m4: ver(8), m4y: sube(8),
+escribiendo: (cs === 2 || cs === 3 || cs === 5 || cs >= 9) ? 'flex' : 'none', d1: dot(0), d2: dot(1), d3: dot(2),
 giroSello: (Math.sin(f / 14) * 8).toFixed(1) + 'deg',
 hh: dos(Math.floor(falta / 3600)), mm: dos(Math.floor(falta / 60) % 60), ss: dos(falta % 60),
 pasos: pasosTxt.map((t, i) => ({ n: i + 1, t: t, op: i === paso ? 1 : 0.55, bg: i === paso ? '#e3c562' : 'rgba(255,255,255,0.14)', fg: i === paso ? '#141414' : '#fff', glow: i === paso ? '0 0 0 8px rgba(227,197,98,0.25)' : 'none', linea: i < 2 ? 'block' : 'none' })),
