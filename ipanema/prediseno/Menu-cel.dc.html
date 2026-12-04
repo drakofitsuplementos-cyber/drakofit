@@ -31,7 +31,7 @@ a{color:#141414;text-decoration:none}
         </sc-for>
       </div>
     </div>
-    <sc-for list="{{ paginas }}" as="p" hint-placeholder-count="5">
+    <sc-for list="{{ paginas }}" as="p" hint-placeholder-count="3">
       <a href="#" style="display: block; padding: 15px 18px 15px 38px; border-bottom: 1px solid #efebe5; font-weight: 500">{{ p }}</a>
     </sc-for>
   </nav>
@@ -50,7 +50,7 @@ class Component extends DCLogic {
 renderVals() {
 return {
 categorias: ['Proteínas','Creatinas','Pre-entrenos','Aminoácidos','Ganadores de peso','Colágenos','Magnesios','Vitaminas y minerales','Omega 3','Energía y carbohidratos','Salud y definición','Barritas proteicas','Accesorios','Combos y promos','Optimum Nutrition'],
-paginas: ['Contacto','Quiénes somos','Solicitar stock','Política de devolución','Combos']
+paginas: ['Quiénes somos','Solicitar stock','Combos']
 };
 }
 }
