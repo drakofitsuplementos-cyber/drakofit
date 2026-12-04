@@ -12,11 +12,6 @@
 <style>
 body{margin:0;background:#fff}
 a{color:#141414;text-decoration:none}a:hover{color:#800020}
-@keyframes drkSalto{0%,60%,100%{transform:translateY(0)}20%{transform:translateY(-14px)}35%{transform:translateY(0)}45%{transform:translateY(-5px)}}
-@keyframes drkSombra{0%,60%,100%{transform:scaleX(1);opacity:.55}20%{transform:scaleX(.7);opacity:.25}35%{transform:scaleX(1);opacity:.55}45%{transform:scaleX(.88);opacity:.4}}
-.drk-salta{animation:drkSalto 2.4s ease-in-out infinite}
-.drk-sombra{animation:drkSombra 2.4s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.drk-salta,.drk-sombra{animation:none}}
 </style>
 </helmet>
 <div style="width: 1280px; height: 560px; box-sizing: border-box; background: #ffffff; color: #141414; font-family: Inter, system-ui, sans-serif; font-size: 15px; position: relative; overflow: hidden">
@@ -74,27 +69,21 @@ a{color:#141414;text-decoration:none}a:hover{color:#800020}
       </sc-for>
       <a href="#" style="grid-column: 1 / -1; margin-top: 12px; color: #800020; font-weight: 600">Ver todos los productos</a>
     </div>
-    <a href="#" aria-label="Ver combo Star Nutrition: Creatina 300 g más Whey Protein 2 lb" style="width: 320px; margin: 14px; border-radius: 12px; background: #141414; color: #fff; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden">
-      <div style="position: absolute; left: 50%; top: 40px; width: 210px; height: 210px; margin-left: -105px; border: 2px solid #c9a227; border-radius: 50%; opacity: 0.35"></div>
-      <span style="align-self: flex-start; position: relative; background: #c9a227; color: #141414; font-family: Oswald, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.12em; padding: 3px 10px; border-radius: 999px">COMBO</span>
-      <div style="position: relative; height: 170px; display: flex; align-items: flex-end; justify-content: center; gap: 0">
-        <div style="position: relative; width: 118px; height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end">
-          <img class="drk-salta" src="/_blob/563000c72643544810818656b75ca16f" alt="Creatina Star Nutrition 300 g" style="width: 112px; height: auto; display: block; position: relative; z-index: 1">
-          <span class="drk-sombra" style="width: 90px; height: 10px; border-radius: 50%; background: #000; margin-top: -4px; filter: blur(3px)"></span>
+    <div style="width: 300px; margin: 14px; border-radius: 12px; background: #f6f4f1; padding: 16px 18px 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; position: relative; overflow: hidden">
+      <div style="position: absolute; left: 50%; top: 46px; width: 200px; height: 200px; margin-left: -100px; border: 2px solid #c9a227; border-radius: 50%; opacity: 0.45"></div>
+      <span style="position: relative; display: flex; align-items: center; gap: 10px; font-family: Oswald, sans-serif; font-weight: 600; font-size: 18px; letter-spacing: 0.16em; color: #800020"><span style="width: 22px; height: 2px; background: #c9a227"></span>COMBO<span style="width: 22px; height: 2px; background: #c9a227"></span></span>
+      <div style="position: relative; height: 190px; width: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 4px">
+        <div style="width: 126px; display: flex; flex-direction: column; align-items: center">
+          <img src="/_blob/c0571bce819113c725ed69b34d232d53" alt="Creatina Star Nutrition 300 g" style="width: 120px; height: auto; display: block; mix-blend-mode: multiply; transform: {{ saltoA }}; transition: transform 0.18s ease-out">
+          <span style="width: 92px; height: 9px; border-radius: 50%; background: rgba(20,20,20,0.22); filter: blur(3px); margin-top: 2px; transform: {{ sombraA }}; transition: transform 0.18s ease-out"></span>
         </div>
-        <span style="position: relative; z-index: 2; width: 30px; height: 30px; margin: 0 -6px 64px; border-radius: 50%; background: #c9a227; color: #141414; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center">+</span>
-        <div style="position: relative; width: 128px; height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end">
-          <img class="drk-salta" src="/_blob/c48e68734cc16f4e2ad5b80b50fae759" alt="Whey Protein Star Nutrition 2 lb" style="width: 122px; height: auto; display: block; position: relative; z-index: 1; animation-delay: 0.3s">
-          <span class="drk-sombra" style="width: 96px; height: 10px; border-radius: 50%; background: #000; margin-top: -4px; filter: blur(3px); animation-delay: 0.3s"></span>
+        <div style="width: 134px; display: flex; flex-direction: column; align-items: center">
+          <img src="/_blob/54f1edc5d0aed8bd6ff1bacd57ad5447" alt="Whey Protein Star Nutrition 2 lb" style="width: 128px; height: auto; display: block; mix-blend-mode: multiply; transform: {{ saltoB }}; transition: transform 0.18s ease-out">
+          <span style="width: 98px; height: 9px; border-radius: 50%; background: rgba(20,20,20,0.22); filter: blur(3px); margin-top: 2px; transform: {{ sombraB }}; transition: transform 0.18s ease-out"></span>
         </div>
       </div>
-      <span style="position: relative; font-family: Oswald, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.05; text-transform: uppercase">Combo Star Nutrition</span>
-      <span style="position: relative; font-size: 13px; color: #cfc8bd">Creatina 300 g + Whey Protein 2 lb</span>
-      <div style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px">
-        <span style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 22px; color: #e3c562">[PRECIO]</span>
-        <span style="background: #c9a227; color: #141414; font-weight: 700; font-size: 14px; padding: 9px 16px; border-radius: 6px">Ver combo</span>
-      </div>
-    </a>
+      <a href="#" style="position: relative; background: #800020; color: #fff; font-weight: 700; font-size: 15px; padding: 10px 34px; border-radius: 8px">Ver</a>
+    </div>
     </div>
 
   <div style="position: absolute; left: 0; right: 0; top: 180px; bottom: 0; background: #faf9f7; z-index: -1"></div>
@@ -102,8 +91,15 @@ a{color:#141414;text-decoration:none}a:hover{color:#800020}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":560}}'>
 class Component extends DCLogic {
+componentDidMount() { this.reloj = setInterval(() => this.setState({ f: ((this.state && this.state.f) || 0) + 1 }), 180); }
+componentWillUnmount() { clearInterval(this.reloj); }
 renderVals() {
+const salto = [0, -10, -16, -10, 0, -5, 0, 0, 0, 0, 0, 0, 0, 0];
+const f = (this.state && this.state.f) || 0;
+const a = salto[f % 14], b = salto[(f + 12) % 14];
 return {
+saltoA: 'translateY(' + a + 'px)', saltoB: 'translateY(' + b + 'px)',
+sombraA: 'scaleX(' + (1 + a / 40) + ')', sombraB: 'scaleX(' + (1 + b / 40) + ')',
 categorias: ['Proteínas','Creatinas','Pre-entrenos','Aminoácidos','Ganadores de peso','Colágenos','Magnesios','Vitaminas y minerales','Omega 3','Energía y carbohidratos','Salud y definición','Barritas proteicas','Accesorios','Combos y promos','Optimum Nutrition']
 };
 }
