@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Parte 7 · Reseñas de Google</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<section style="width: 100%; background: #f6f4f1; color: #141414; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+  <div style="max-width: 1280px; box-sizing: border-box; margin: 0 auto; padding: 56px 40px">
+    <div style="display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 22px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h2 style="margin: 0; font-family: Oswald, sans-serif; font-weight: 600; font-size: 32px; text-transform: uppercase">Lo que dicen en Google</h2>
+        <span style="display: flex; align-items: center; gap: 8px; color: #4f4a44"><span style="color: #b8921f; letter-spacing: 2px; font-size: 18px" aria-hidden="true">★★★★★</span><b style="color: #141414">5,0</b> · 42 reseñas</span>
+      </div>
+      <a href="#" style="font-weight: 600; color: #800020; text-decoration: none">Ver todas en Google</a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+      <sc-for list="{{ resenas }}" as="r" hint-placeholder-count="3">
+        <figure style="margin: 0; background: #fff; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+          <span style="color: #b8921f; letter-spacing: 2px" aria-label="5 estrellas">★★★★★</span>
+          <blockquote style="margin: 0; font-size: 16px">“{{ r.t }}”</blockquote>
+          <figcaption style="font-size: 13px; color: #5e5a55; font-weight: 600">{{ r.n }}</figcaption>
+        </figure>
+      </sc-for>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":350}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+resenas: [
+{ n: 'Carlos Luis', t: 'Excelente precio y calidad' },
+{ n: 'Sebastian Guzzo', t: 'Buena calidad de productos' },
+{ n: 'Freyder González Orellana', t: 'Excelente vendedor y producto' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

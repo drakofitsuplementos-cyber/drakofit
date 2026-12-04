@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Parte 6 · Banner 15% OFF</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<section style="width: 100%; background: #ffffff; color: #141414; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+  <div style="max-width: 1280px; box-sizing: border-box; margin: 0 auto; padding: 0 40px 56px">
+    <div style="background: #141414; color: #fff; border-radius: 20px; padding: 40px 44px; display: flex; align-items: center; justify-content: space-between; gap: 24px; position: relative; overflow: hidden">
+      <div style="position: absolute; right: -60px; top: -90px; width: 300px; height: 300px; border: 2px solid #c9a227; border-radius: 50%; opacity: 0.35"></div>
+      <div style="display: flex; flex-direction: column; gap: 8px; position: relative">
+        <span style="font-family: Oswald, sans-serif; font-weight: 700; font-size: 44px; line-height: 1; text-transform: uppercase">15% OFF <span style="color: #e3c562">con transferencia</span></span>
+        <span style="color: #cfc8bd; font-size: 16px">También pagando en efectivo en el local. Se aplica al elegir el medio de pago.</span>
+      </div>
+      <a href="#" style="position: relative; flex: none; background: #c9a227; color: #141414; font-weight: 700; padding: 14px 26px; border-radius: 8px; text-decoration: none">Ver productos</a>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":200}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

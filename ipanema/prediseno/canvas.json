@@ -7,7 +7,8 @@
    "title": "Encabezado · celular",
    "w": 390,
    "x": 5020,
-   "y": 0
+   "y": 0,
+   "page": "anterior"
   },
   "Encabezado-compu.dc.html": {
    "h": 560,
@@ -15,7 +16,8 @@
    "w": 1280,
    "x": 3660,
    "y": 0,
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "anterior"
   },
   "Ficha.dc.html": {
    "expand": "fill",
@@ -23,21 +25,24 @@
    "title": "Ficha de producto · compu",
    "w": 1280,
    "x": 1830,
-   "y": 0
+   "y": 0,
+   "page": "anterior"
   },
   "Inicio-cel.dc.html": {
    "h": 2900,
    "title": "Inicio · celular",
    "w": 390,
    "x": 1360,
-   "y": 0
+   "y": 0,
+   "page": "anterior"
   },
   "Listado-cel.dc.html": {
    "h": 1450,
    "title": "Listado · celular",
    "w": 390,
    "x": 3190,
-   "y": 0
+   "y": 0,
+   "page": "anterior"
   },
   "Main.dc.html": {
    "expand": "fill",
@@ -45,14 +50,98 @@
    "title": "Inicio · compu",
    "w": 1280,
    "x": 0,
-   "y": 0
+   "y": 0,
+   "page": "anterior"
   },
   "Menu-cel.dc.html": {
    "h": 844,
    "title": "Menú abierto · celular",
    "w": 390,
    "x": 5490,
-   "y": 0
+   "y": 0,
+   "page": "anterior"
+  },
+  "Todo-compu.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 2900,
+   "title": "TODO · Inicio completo (se arma con las partes)",
+   "page": "compu",
+   "is_interactive": true
+  },
+  "C-Encabezado.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 1280,
+   "h": 560,
+   "title": "1 · Encabezado (pasá el mouse por Categorías)",
+   "page": "compu",
+   "is_interactive": true
+  },
+  "C-Portada.dc.html": {
+   "x": 1440,
+   "y": 680,
+   "w": 1280,
+   "h": 524,
+   "title": "2 · Portada",
+   "page": "compu"
+  },
+  "C-Beneficios.dc.html": {
+   "x": 1440,
+   "y": 1324,
+   "w": 1280,
+   "h": 92,
+   "title": "3 · Beneficios",
+   "page": "compu"
+  },
+  "C-Categorias.dc.html": {
+   "x": 1440,
+   "y": 1536,
+   "w": 1280,
+   "h": 250,
+   "title": "4 · Comprá por categoría",
+   "page": "compu"
+  },
+  "C-MasVendidos.dc.html": {
+   "x": 1440,
+   "y": 1906,
+   "w": 1280,
+   "h": 600,
+   "title": "5 · Los más vendidos",
+   "page": "compu"
+  },
+  "C-Banner15.dc.html": {
+   "x": 1440,
+   "y": 2626,
+   "w": 1280,
+   "h": 200,
+   "title": "6 · Banner 15% OFF",
+   "page": "compu"
+  },
+  "C-Resenas.dc.html": {
+   "x": 1440,
+   "y": 2946,
+   "w": 1280,
+   "h": 350,
+   "title": "7 · Reseñas de Google",
+   "page": "compu"
+  },
+  "C-Local.dc.html": {
+   "x": 1440,
+   "y": 3416,
+   "w": 1280,
+   "h": 372,
+   "title": "8 · Visitanos en Caballito",
+   "page": "compu"
+  },
+  "C-Pie.dc.html": {
+   "x": 1440,
+   "y": 3908,
+   "w": 1280,
+   "h": 290,
+   "title": "9 · Pie de página",
+   "page": "compu"
   }
  },
  "createdOnFiles": {
@@ -61,14 +150,18 @@
  },
  "designSystems": [],
  "launch": {
-  "view": "canvas"
+  "view": "canvas",
+  "page": "compu"
  },
  "noteOrder": [
   "titulo",
   "guia",
   "pendiente",
   "titulo-enc",
-  "enc-idea"
+  "enc-idea",
+  "t-todo",
+  "t-partes",
+  "como"
  ],
  "notes": {
   "enc-idea": {
@@ -77,7 +170,8 @@
    "text": "Misma estructura que la web publicada, en versión clara:\n1. Franja negra: el contador de despacho (igual que hoy).\n2. Franja blanca: logo, buscador grande, cuenta y carrito.\n3. Franja bordó: botón dorado CATEGORÍAS + las mismas páginas de hoy.\nDónde estamos e Instagram pasan a la derecha de la franja bordó (en celular, al menú) para que el encabezado ocupe menos alto.",
    "w": 620,
    "x": 3660,
-   "y": 680
+   "y": 680,
+   "page": "anterior"
   },
   "guia": {
    "fill": "teal",
@@ -85,7 +179,8 @@
    "text": "Idea del diseño:\n• Fondo blanco y mucho aire: los productos son los protagonistas.\n• La identidad sigue: logo con dragón bordó, bordó en botones y precios con transferencia, negro en la franja de arriba y el pie, dorado en detalles finos.\n• Mismas letras que hoy: Oswald para títulos, Inter para textos.\n• Precios y productos son reales (03/12/2026).",
    "w": 620,
    "x": 0,
-   "y": 2990
+   "y": 2990,
+   "page": "anterior"
   },
   "pendiente": {
    "fill": "orange",
@@ -93,7 +188,8 @@
    "text": "Para decidir después:\n• Foto o video propio para la portada (hoy uso fotos de productos).\n• Qué categorías van en el menú de arriba.\n• Si sumamos el bloque de reseñas de Google y el mapa del local.",
    "w": 580,
    "x": 700,
-   "y": 2990
+   "y": 2990,
+   "page": "anterior"
   },
   "titulo": {
    "kind": "title1",
@@ -101,7 +197,8 @@
    "text": "Drakofit · web nueva en Ipanema (fondo blanco)",
    "w": 240,
    "x": 0,
-   "y": -300
+   "y": -300,
+   "page": "anterior"
   },
   "titulo-enc": {
    "kind": "title1",
@@ -109,7 +206,33 @@
    "text": "Encabezado · propuesta",
    "w": 240,
    "x": 3660,
-   "y": -300
+   "y": -300,
+   "page": "anterior"
+  },
+  "t-todo": {
+   "kind": "title1",
+   "text": "Inicio · compu",
+   "x": 0,
+   "y": -300,
+   "maxW": 1280,
+   "page": "compu"
+  },
+  "t-partes": {
+   "kind": "title1",
+   "text": "Las partes (editá acá y el TODO se actualiza)",
+   "x": 1440,
+   "y": -300,
+   "maxW": 1280,
+   "page": "compu"
+  },
+  "como": {
+   "fill": "teal",
+   "size": 24,
+   "w": 560,
+   "x": 2800,
+   "y": 0,
+   "page": "compu",
+   "text": "Cómo funciona:\n• A la izquierda está la página entera (TODO).\n• A la derecha, cada parte por separado, en orden.\n• Comentá o editá cualquier parte y el TODO cambia solo.\n• Cuando cerremos la compu, armamos el celular igual."
   }
  },
  "order": [
@@ -119,8 +242,27 @@
   "Listado-cel.dc.html",
   "Encabezado-compu.dc.html",
   "Encabezado-cel.dc.html",
-  "Menu-cel.dc.html"
+  "Menu-cel.dc.html",
+  "Todo-compu.dc.html",
+  "C-Encabezado.dc.html",
+  "C-Portada.dc.html",
+  "C-Beneficios.dc.html",
+  "C-Categorias.dc.html",
+  "C-MasVendidos.dc.html",
+  "C-Banner15.dc.html",
+  "C-Resenas.dc.html",
+  "C-Local.dc.html",
+  "C-Pie.dc.html"
  ],
- "pages": [],
+ "pages": [
+  {
+   "id": "compu",
+   "name": "Compu"
+  },
+  {
+   "id": "anterior",
+   "name": "Primer borrador"
+  }
+ ],
  "title": "Drakofit web nueva · prediseño"
 }

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Parte 3 · Beneficios</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<section aria-label="Por qué Drakofit" style="width: 100%; background: #ffffff; color: #141414; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5; border-top: 1px solid #ebe7e1; border-bottom: 1px solid #ebe7e1">
+  <div style="max-width: 1280px; box-sizing: border-box; margin: 0 auto; padding: 22px 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px">
+    <sc-for list="{{ beneficios }}" as="b" hint-placeholder-count="4">
+      <div style="display: flex; gap: 14px; align-items: center">
+        <span style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #f7eef0; color: #800020; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ b.icono }}"></path></svg></span>
+        <span style="display: flex; flex-direction: column"><b style="font-weight: 600; font-size: 15px">{{ b.t }}</b><span style="font-size: 13px; color: #5e5a55">{{ b.d }}</span></span>
+      </div>
+    </sc-for>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":92}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+beneficios: [
+{ t: 'Productos 100% originales', d: '100% garantizados', icono: 'M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM9 12l2 2 4-4' },
+{ t: 'Envío en 24 hs en CABA', d: 'Con moto propia', icono: 'M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z' },
+{ t: 'Hasta 3 cuotas sin interés', d: 'Con tarjeta de crédito', icono: 'M3 6h18v12H3zM3 10h18M7 15h4' },
+{ t: 'Retiro en el local', d: 'José Bonifacio 256, Caballito', icono: 'M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12zM12 11a2 2 0 100-4 2 2 0 000 4z' }
+]
+};
+}
+}
+</script>
+</body>
+</html>
