@@ -19,3 +19,14 @@ NODE_PATH=$(npm root -g) node historias/src/render.js   # regenera todas las im�
 ```
 
 Para cambiar textos: horarios y frases en `src/disenos.js`; datos en `src/datos.json`. Después hay que volver a generar las imágenes.
+
+## Publicación automática (GitHub Actions)
+
+Desde el 05/12/2026 las historias las publica GitHub solo, sin depender de ningún chat:
+`.github/workflows/historias.yml` corre `historias/src/publicar.js` a las 8:52, 12:52 y 19:52 (hora Argentina;
+GitHub puede arrancar unos minutos tarde).
+
+- La llave de Instagram está en el secreto `IG_TOKEN` (Settings → Secrets and variables → Actions). **Nunca** en el repo.
+  Es una llave de Facebook (EAA…) que dura 60 días: hay que renovarla antes del 03/02/2027.
+- Probar sin publicar: pestaña Actions → "Historias de Instagram" → Run workflow con "Solo probar".
+- Si una corrida falla, GitHub manda un mail al dueño del repo.
