@@ -5,7 +5,7 @@
 const { plan } = require('./plan');
 
 const API = 'https://graph.instagram.com/v21.0';
-const TOKEN = process.env.IG_TOKEN;
+const TOKEN = (process.env.IG_TOKEN || '').trim().replace(/^["']|["']$/g, '');
 const [tipo, modo] = process.argv.slice(2);
 const probar = modo === '--probar';
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
