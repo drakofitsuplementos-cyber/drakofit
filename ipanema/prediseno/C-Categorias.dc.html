@@ -9,27 +9,67 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap">
-<style>body{margin:0}</style>
+<style>
+body{margin:0}
+.dk-cat .dk-tile{transition:box-shadow .2s ease}
+.dk-cat .dk-img{transition:transform .2s ease}
+.dk-cat:hover .dk-tile{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 20px rgba(58,0,15,.32)}
+.dk-cat:hover .dk-img{transform:translateX(-50%) translateY(-6px)}
+.dk-fl:hover{background:#141414}
+.dk-fl:hover svg{stroke:#fff}
+</style>
 </helmet>
 <section style="width: 100%; background: #ffffff; color: #141414; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
-  <div style="max-width: 1280px; box-sizing: border-box; margin: 0 auto; padding: 56px 40px 8px">
-    <div style="display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 22px">
-      <h2 style="margin: 0; font-family: Oswald, sans-serif; font-weight: 600; font-size: 32px; text-transform: uppercase">Comprá por categoría</h2>
-      <a href="#" style="font-weight: 600; color: #800020; text-decoration: none">Ver todas</a>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
-      <sc-for list="{{ categorias }}" as="c" hint-placeholder-count="8">
-        <a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #f6f4f1; border-radius: 12px; padding: 22px 20px; color: #141414; text-decoration: none; font-family: Oswald, sans-serif; font-weight: 500; font-size: 18px; text-transform: uppercase; letter-spacing: 0.03em">{{ c }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#800020" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-      </sc-for>
+  <div style="max-width: 1280px; box-sizing: border-box; margin: 0 auto; padding: 52px 40px 10px; text-align: center">
+    <h2 style="margin: 0 0 6px; font-family: Oswald, sans-serif; font-weight: 600; font-size: 30px; letter-spacing: 0.02em; text-transform: uppercase">Comprá por categoría</h2>
+    <div style="position: relative">
+      <button type="button" class="dk-fl" aria-label="Categorías anteriores" onClick="{{ ant }}" style="position: absolute; left: -22px; top: 50%; transform: translateY(-50%); z-index: 3; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #141414; background: #fff; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; opacity: {{ opAnt }}; transition: background .15s, opacity .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+      <div style="overflow: hidden; padding: 12px 0 30px">
+        <div style="display: flex; gap: 18px; transform: {{ corrida }}; transition: transform .45s cubic-bezier(.2,.7,.2,1)">
+          <sc-for list="{{ categorias }}" as="c" hint-placeholder-count="8">
+            <a href="{{ c.url }}" target="_blank" rel="noopener" class="dk-cat" style="flex: none; width: 188px; height: 226px; position: relative; display: block; color: #fff; text-decoration: none">
+              <img class="dk-img" src="{{ c.img }}" alt="" style="position: absolute; z-index: 2; left: 50%; bottom: 46px; height: {{ c.alto }}; width: auto; transform: translateX(-50%); filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); pointer-events: none">
+              <div class="dk-tile" style="position: absolute; left: 0; right: 0; bottom: 0; height: 92px; border-radius: 18px; background: radial-gradient(130% 150% at 50% -10%, #a1052b 0%, #800020 48%, #3a000f 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 6px 14px rgba(58,0,15,.22); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; box-sizing: border-box">
+                <span style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 23px; letter-spacing: 0.8px; text-transform: uppercase; line-height: 1">{{ c.nombre }}</span>
+              </div>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+      <button type="button" class="dk-fl" aria-label="Más categorías" onClick="{{ sig }}" style="position: absolute; right: -22px; top: 50%; transform: translateY(-50%); z-index: 3; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #141414; background: #fff; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; opacity: {{ opSig }}; transition: background .15s, opacity .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
     </div>
   </div>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":250}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":372}}'>
 class Component extends DCLogic {
+mover(paso) {
+  const st = this.state || {};
+  const max = 3;
+  const p = Math.max(0, Math.min(max, (st.pos || 0) + paso));
+  this.setState({ pos: p });
+}
 renderVals() {
+const st = this.state || {};
+const pos = st.pos || 0;
+const paso = 206, tope = 8 * 206 - 18 - 1200;
+const corrimiento = Math.min(pos * paso, tope);
 return {
-categorias: ['Proteínas','Creatinas','Pre-entrenos','Aminoácidos','Ganadores de peso','Colágenos','Vitaminas y minerales','Combos y promos']
+  corrida: 'translateX(-' + corrimiento + 'px)',
+  opAnt: pos > 0 ? 1 : 0.35,
+  opSig: corrimiento < tope ? 1 : 0.35,
+  ant: () => this.mover(-1),
+  sig: () => this.mover(1),
+  categorias: [
+    { nombre: 'Proteínas', url: 'https://drakofit.com.ar/proteinas/', img: '/_blob/2f9ef531e41b1f57a3e2655ba7cb0d57', alto: '170px' },
+    { nombre: 'Creatinas', url: 'https://drakofit.com.ar/creatinas/', img: '/_blob/50f6f27de426518d6264f8d2bd3844ff', alto: '170px' },
+    { nombre: 'Pre-entrenos', url: 'https://drakofit.com.ar/pre-entrenos/', img: '/_blob/ea9f627aa67e6d848897a088f31beef9', alto: '170px' },
+    { nombre: 'Aminoácidos', url: 'https://drakofit.com.ar/aminoacidos/', img: '/_blob/7f61a83ca923c9271e4836929e56aba0', alto: '170px' },
+    { nombre: 'Ganadores', url: 'https://drakofit.com.ar/ganadores-de-peso/', img: '/_blob/a26a92f2ee45f6878ca347d2ee4a084f', alto: '170px' },
+    { nombre: 'Colágenos', url: 'https://drakofit.com.ar/colagenos/', img: '/_blob/c9edad97c21f4cf41fe7c32b3a232601', alto: '170px' },
+    { nombre: 'Vitaminas', url: 'https://drakofit.com.ar/vitaminas-y-minerales/', img: '/_blob/46ed54974fef393eac73e3effc6b6291', alto: '170px' },
+    { nombre: 'Combos', url: 'https://drakofit.com.ar/combos-y-promos/', img: '/_blob/05eda2b2b8829f8082b5f358be675141', alto: '150px' }
+  ]
 };
 }
 }

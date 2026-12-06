@@ -65,7 +65,7 @@
    "x": 0,
    "y": 0,
    "w": 1280,
-   "h": 2980,
+   "h": 3102,
    "title": "TODO · Inicio completo (se arma con las partes)",
    "page": "compu",
    "is_interactive": true
@@ -99,13 +99,14 @@
    "x": 1440,
    "y": 1536,
    "w": 1280,
-   "h": 250,
-   "title": "4 · Comprá por categoría",
-   "page": "compu"
+   "h": 372,
+   "title": "4 · Comprá por categoría (carrusel · las flechas funcionan)",
+   "page": "compu",
+   "is_interactive": true
   },
   "C-MasVendidos.dc.html": {
    "x": 1440,
-   "y": 1906,
+   "y": 2028,
    "w": 1280,
    "h": 600,
    "title": "5 · Los más vendidos",
@@ -113,7 +114,7 @@
   },
   "C-Banner15.dc.html": {
    "x": 1440,
-   "y": 2626,
+   "y": 2748,
    "w": 1280,
    "h": 200,
    "title": "6 · Banner 15% OFF",
@@ -121,7 +122,7 @@
   },
   "C-Resenas.dc.html": {
    "x": 1440,
-   "y": 2946,
+   "y": 3068,
    "w": 1280,
    "h": 350,
    "title": "7 · Reseñas de Google",
@@ -129,7 +130,7 @@
   },
   "C-Local.dc.html": {
    "x": 1440,
-   "y": 3416,
+   "y": 3538,
    "w": 1280,
    "h": 372,
    "title": "8 · Visitanos en Caballito",
@@ -137,7 +138,7 @@
   },
   "C-Pie.dc.html": {
    "x": 1440,
-   "y": 3908,
+   "y": 4030,
    "w": 1280,
    "h": 290,
    "title": "9 · Pie de página",
