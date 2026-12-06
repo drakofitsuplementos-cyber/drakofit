@@ -65,7 +65,7 @@
    "x": 0,
    "y": 0,
    "w": 1280,
-   "h": 2900,
+   "h": 2980,
    "title": "TODO · Inicio completo (se arma con las partes)",
    "page": "compu",
    "is_interactive": true
@@ -80,12 +80,12 @@
    "is_interactive": true
   },
   "C-Portada.dc.html": {
-   "x": 1440,
-   "y": 680,
+   "x": 0,
+   "y": 3200,
    "w": 1280,
    "h": 524,
-   "title": "2 · Portada",
-   "page": "compu"
+   "title": "Portada anterior (reemplazada por el carrusel)",
+   "page": "anterior"
   },
   "C-Beneficios.dc.html": {
    "x": 1440,
@@ -197,7 +197,8 @@
   "como",
   "t-carr",
   "t-imgs",
-  "necesito"
+  "necesito",
+  "portada-carr"
  ],
  "notes": {
   "enc-idea": {
@@ -294,6 +295,15 @@
    "y": 0,
    "page": "carrusel",
    "text": "Datos confirmados:\n• Envío gratis: CABA desde $80.000, todo el país desde $140.000.\n• 3 cuotas sin interés.\n\nPendiente (opcional):\n1. Magnesio Star sin fondo (hoy uso un recorte mío).\n2. Foto de la caja real con la que despachan.\n3. ¿Regalás algo con la compra?\n4. Números para mostrar: pedidos por mes, clientes, etc."
+  },
+  "portada-carr": {
+   "fill": "orange",
+   "size": 24,
+   "w": 1280,
+   "x": 1440,
+   "y": 680,
+   "page": "compu",
+   "text": "2 · Portada → ahora es el CARRUSEL (3 imágenes que pasan solas).\nPara editarlo andá a la página «Portada · carrusel». Lo que cambies ahí se ve acá en el TODO."
   }
  },
  "order": [
