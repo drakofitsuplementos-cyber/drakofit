@@ -11,6 +11,10 @@
         "/opt/pw-browsers/chromium"
       ],
       "env": {}
+    },
+    "huggingface": {
+      "type": "http",
+      "url": "https://huggingface.co/mcp"
     }
   }
 }
