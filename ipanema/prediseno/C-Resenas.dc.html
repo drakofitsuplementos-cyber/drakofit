@@ -2,46 +2,72 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Parte 7 · Reseñas de Google</title>
+<title>Parte 7 · Google Maps</title>
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap">
-<style>body{margin:0}</style>
+<style>
+body{margin:0}
+@keyframes dkCintaDer{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.dk-cinta{animation:dkCintaDer 60s linear infinite}
+.dk-cinta:hover{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.dk-cinta{animation:none}}
+</style>
 </helmet>
 <section style="width: 100%; background: #f6f4f1; color: #141414; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
-  <div style="max-width: 1280px; box-sizing: border-box; margin: 0 auto; padding: 56px 40px">
-    <div style="display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 22px">
-      <div style="display: flex; flex-direction: column; gap: 6px">
-        <h2 style="margin: 0; font-family: Oswald, sans-serif; font-weight: 600; font-size: 32px; text-transform: uppercase">Lo que dicen en Google</h2>
-        <span style="display: flex; align-items: center; gap: 8px; color: #4f4a44"><span style="color: #b8921f; letter-spacing: 2px; font-size: 18px" aria-hidden="true">★★★★★</span><b style="color: #141414">5,0</b> · 42 reseñas</span>
+  <div style="max-width: 1280px; box-sizing: border-box; margin: 0 auto; padding: 52px 40px 26px">
+    <div style="display: flex; justify-content: space-between; align-items: end; gap: 16px">
+      <div style="display: flex; align-items: center; gap: 14px">
+        <span style="width: 52px; height: 52px; border-radius: 14px; background: #fff; box-shadow: 0 2px 8px rgba(20,20,20,0.08); display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="gmPin"><path d="M12 2C7.9 2 4.5 5.4 4.5 9.5c0 5 7.5 12.5 7.5 12.5s7.5-7.5 7.5-12.5C19.5 5.4 16.1 2 12 2z"/></clipPath></defs><g clip-path="url(#gmPin)"><rect x="0" y="0" width="12" height="10" fill="#EA4335"/><rect x="12" y="0" width="12" height="10" fill="#4285F4"/><rect x="0" y="10" width="10" height="14" fill="#FBBC04"/><rect x="10" y="10" width="14" height="14" fill="#34A853"/></g><circle cx="12" cy="9.3" r="3" fill="#fff"/></svg></span>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h2 style="margin: 0; font-family: Oswald, sans-serif; font-weight: 600; font-size: 32px; line-height: 1.1; text-transform: uppercase">Google Maps</h2>
+          <span style="display: flex; align-items: center; gap: 8px; color: #4f4a44"><b style="color: #141414; font-size: 17px">5,0</b><span style="color: #f4b400; letter-spacing: 2px; font-size: 18px" aria-hidden="true">★★★★★</span>42 reseñas</span>
+        </div>
       </div>
-      <a href="#" style="font-weight: 600; color: #800020; text-decoration: none">Ver todas en Google</a>
+      <div style="display: flex; align-items: center; gap: 12px">
+        <a href="https://g.page/r/CfDn_0LoaXYvEBM/review" target="_blank" rel="noopener" style="height: 42px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #141414; color: #141414; font-weight: 600; font-size: 14px; text-decoration: none; display: flex; align-items: center">Dejá tu reseña</a>
+        <a href="https://maps.google.com/?cid=3420037413311866864" target="_blank" rel="noopener" style="height: 42px; padding: 0 18px; border-radius: 999px; background: #800020; color: #fff; font-weight: 600; font-size: 14px; text-decoration: none; display: flex; align-items: center">Ver en Google Maps</a>
+      </div>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
-      <sc-for list="{{ resenas }}" as="r" hint-placeholder-count="3">
-        <figure style="margin: 0; background: #fff; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
-          <span style="color: #b8921f; letter-spacing: 2px" aria-label="5 estrellas">★★★★★</span>
-          <blockquote style="margin: 0; font-size: 16px">“{{ r.t }}”</blockquote>
-          <figcaption style="font-size: 13px; color: #5e5a55; font-weight: 600">{{ r.n }}</figcaption>
+  </div>
+  <div style="overflow: hidden; padding: 0 0 56px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)">
+    <div class="dk-cinta" style="display: flex; gap: 16px; width: max-content; padding: 4px 0 8px">
+      <sc-for list="{{ cinta }}" as="r" hint-placeholder-count="12">
+        <figure style="flex: none; width: 330px; box-sizing: border-box; margin: 0; background: #fff; border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 10px rgba(20,20,20,0.05)">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="width: 38px; height: 38px; border-radius: 50%; background: {{ r.color }}; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ r.i }}</span>
+            <div style="display: flex; flex-direction: column; line-height: 1.25; min-width: 0"><b style="font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ r.n }}</b><span style="font-size: 12px; color: #8a847c">Reseña en Google Maps</span></div>
+          </div>
+          <span style="color: #f4b400; letter-spacing: 2px" aria-label="5 estrellas">★★★★★</span>
+          <blockquote style="margin: 0; font-size: 15px; line-height: 1.45">“{{ r.t }}”</blockquote>
         </figure>
       </sc-for>
     </div>
   </div>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":350}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":420}}'>
 class Component extends DCLogic {
 renderVals() {
-return {
-resenas: [
-{ n: 'Carlos Luis', t: 'Excelente precio y calidad' },
-{ n: 'Sebastian Guzzo', t: 'Buena calidad de productos' },
-{ n: 'Freyder González Orellana', t: 'Excelente vendedor y producto' }
-]
-};
+const colores = ['#800020', '#c9a227', '#141414', '#4285F4', '#34A853', '#5c0017'];
+const resenas = [
+{ n: 'Carlos Luis', t: 'Excelente precio y calidad', i: 'C' },
+{ n: 'Milagros Zaira', t: 'Buenisima la atencion y los precios!! Superrr recomendable 😊', i: 'M' },
+{ n: 'Sebastian Guzzo', t: 'Buena calidad de productos', i: 'S' },
+{ n: 'Freyder González Orellana', t: 'Excelente vendedor y producto', i: 'F' },
+{ n: 'Matias Loprieno', t: 'Le compré un producto para fitness,o sea creatina es muy buen producto y aún precio,súper accesible, recomendable y muy buen trato!!!!', i: 'M' },
+{ n: 'lucas silva', t: 'Genial 👌 Puntualidad Precio producto 🙌', i: 'L' },
+{ n: 'Leonardo Podworny', t: 'Buenos precios, excelente atencion y disponibilidad!', i: 'L' },
+{ n: 'Vailife Wellness TV', t: 'Buen precio, responsable y amable!!! Lo recomiendo!!!', i: 'V' },
+{ n: 'Emiliano Lescano', t: 'Excelente producto y atención. Muy recomendable 💯', i: 'E' },
+{ n: 'Federico Guzmán', t: 'Exelente puntual .', i: 'F' },
+{ n: 'Tu Óptica', t: 'Unos capos , buenos precios , excelente atención y rapidez', i: 'T' },
+{ n: 'tomasteixi', t: 'muy buen servicio recomendado', i: 'T' }
+].map((r, k) => Object.assign({}, r, { color: colores[k % colores.length] }));
+return { cinta: resenas.concat(resenas) };
 }
 }
 </script>

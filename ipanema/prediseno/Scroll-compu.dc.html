@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Probá el scroll · compu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}.dk-scroll{scrollbar-width:none}.dk-scroll::-webkit-scrollbar{display:none}</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 820px; overflow: hidden; background: #ffffff">
+  <div class="dk-scroll" onScroll="{{ alScroll }}" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden">
+    <dc-import name="Todo-compu" hint-size="1280px,3113px"></dc-import>
+  </div>
+  <div aria-hidden="{{ oculto }}" style="position: absolute; left: 0; right: 0; top: 0; z-index: 40; transform: {{ bajada }}; transition: transform 0.35s cubic-bezier(.2,.7,.2,1); pointer-events: {{ toques }}">
+    <dc-import name="C-EncabezadoFijo" hint-size="100%,66px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+renderVals() {
+const fijo = !!(this.state && this.state.fijo);
+return {
+bajada: fijo ? 'translateY(0)' : 'translateY(-110%)',
+toques: fijo ? 'auto' : 'none',
+oculto: fijo ? 'false' : 'true',
+alScroll: (e) => {
+  const el = e && (e.currentTarget || e.target);
+  const y = el ? el.scrollTop : 0;
+  const v = y > 190;
+  const ahora = !!(this.state && this.state.fijo);
+  if (v !== ahora) this.setState({ fijo: v });
+}
+};
+}
+}
+</script>
+</body>
+</html>

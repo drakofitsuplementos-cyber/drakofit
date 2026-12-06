@@ -20,8 +20,7 @@ body{margin:0}
 </style>
 </helmet>
 <section style="width: 100%; background: #ffffff; color: #141414; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
-  <div style="max-width: 1280px; box-sizing: border-box; margin: 0 auto; padding: 52px 40px 10px; text-align: center">
-    <h2 style="margin: 0 0 6px; font-family: Oswald, sans-serif; font-weight: 600; font-size: 30px; letter-spacing: 0.02em; text-transform: uppercase">Comprá por categoría</h2>
+  <div style="max-width: 1280px; box-sizing: border-box; margin: 0 auto; padding: 34px 40px 6px; text-align: center">
     <div style="position: relative">
       <button type="button" class="dk-fl" aria-label="Categorías anteriores" onClick="{{ ant }}" style="position: absolute; left: -22px; top: 50%; transform: translateY(-50%); z-index: 3; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #141414; background: #fff; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; opacity: {{ opAnt }}; transition: background .15s, opacity .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
       <div style="overflow: hidden; padding: 12px 0 30px">
@@ -41,7 +40,7 @@ body{margin:0}
   </div>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":372}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":310}}'>
 class Component extends DCLogic {
 mover(paso) {
   const st = this.state || {};

@@ -65,7 +65,7 @@
    "x": 0,
    "y": 0,
    "w": 1280,
-   "h": 3113,
+   "h": 3221,
    "title": "TODO · Inicio completo (se arma con las partes)",
    "page": "compu",
    "is_interactive": true
@@ -99,22 +99,23 @@
    "x": 1440,
    "y": 1536,
    "w": 1280,
-   "h": 372,
-   "title": "4 · Comprá por categoría (carrusel · las flechas funcionan)",
+   "h": 310,
+   "title": "4 · Categorías (carrusel · las flechas funcionan)",
    "page": "compu",
    "is_interactive": true
   },
   "C-MasVendidos.dc.html": {
    "x": 1440,
-   "y": 2028,
+   "y": 1966,
    "w": 1280,
-   "h": 600,
-   "title": "5 · Los más vendidos",
-   "page": "compu"
+   "h": 700,
+   "title": "5 · Tus favoritos (carrusel · las flechas funcionan)",
+   "page": "compu",
+   "is_interactive": true
   },
   "C-Banner15.dc.html": {
    "x": 1440,
-   "y": 2748,
+   "y": 2786,
    "w": 1280,
    "h": 200,
    "title": "6 · Banner 15% OFF",
@@ -122,15 +123,16 @@
   },
   "C-Resenas.dc.html": {
    "x": 1440,
-   "y": 3068,
+   "y": 3106,
    "w": 1280,
-   "h": 350,
-   "title": "7 · Reseñas de Google",
-   "page": "compu"
+   "h": 420,
+   "title": "7 · Google Maps (las reseñas pasan solas hacia la derecha)",
+   "page": "compu",
+   "is_interactive": true
   },
   "C-Local.dc.html": {
    "x": 1440,
-   "y": 3538,
+   "y": 3646,
    "w": 1280,
    "h": 372,
    "title": "8 · Visitanos en Caballito",
@@ -138,7 +140,7 @@
   },
   "C-Pie.dc.html": {
    "x": 1440,
-   "y": 4030,
+   "y": 4138,
    "w": 1280,
    "h": 290,
    "title": "9 · Pie de página",
@@ -176,6 +178,23 @@
    "h": 700,
    "title": "Imagen 3 · Te asesoramos por chat",
    "page": "carrusel"
+  },
+  "C-EncabezadoFijo.dc.html": {
+   "x": 1440,
+   "y": 590,
+   "w": 1280,
+   "h": 66,
+   "title": "1b · Encabezado al bajar (aparece cuando scrolleás)",
+   "page": "compu"
+  },
+  "Scroll-compu.dc.html": {
+   "x": 3440,
+   "y": 0,
+   "w": 1280,
+   "h": 820,
+   "title": "Probá el scroll · bajá adentro de este recuadro",
+   "page": "compu",
+   "is_interactive": true
   }
  },
  "createdOnFiles": {
@@ -302,7 +321,7 @@
    "size": 24,
    "w": 1280,
    "x": 1440,
-   "y": 680,
+   "y": 700,
    "page": "compu",
    "text": "2 · Portada → ahora es el CARRUSEL (3 imágenes que pasan solas).\nPara editarlo andá a la página «Portada · carrusel». Lo que cambies ahí se ve acá en el TODO."
   }
@@ -328,7 +347,9 @@
   "C-Carrusel.dc.html",
   "Slide-1.dc.html",
   "Slide-2.dc.html",
-  "Slide-3.dc.html"
+  "Slide-3.dc.html",
+  "C-EncabezadoFijo.dc.html",
+  "Scroll-compu.dc.html"
  ],
  "pages": [
   {
