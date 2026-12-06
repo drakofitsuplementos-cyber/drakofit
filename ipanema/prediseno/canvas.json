@@ -65,7 +65,7 @@
    "x": 0,
    "y": 0,
    "w": 1280,
-   "h": 3221,
+   "h": 3323,
    "title": "TODO · Inicio completo (se arma con las partes)",
    "page": "compu",
    "is_interactive": true
@@ -108,14 +108,14 @@
    "x": 1440,
    "y": 1966,
    "w": 1280,
-   "h": 700,
+   "h": 802,
    "title": "5 · Tus favoritos (carrusel · las flechas funcionan)",
    "page": "compu",
    "is_interactive": true
   },
   "C-Banner15.dc.html": {
    "x": 1440,
-   "y": 2786,
+   "y": 2888,
    "w": 1280,
    "h": 200,
    "title": "6 · Banner 15% OFF",
@@ -123,7 +123,7 @@
   },
   "C-Resenas.dc.html": {
    "x": 1440,
-   "y": 3106,
+   "y": 3208,
    "w": 1280,
    "h": 420,
    "title": "7 · Google Maps (las reseñas pasan solas hacia la derecha)",
@@ -132,7 +132,7 @@
   },
   "C-Local.dc.html": {
    "x": 1440,
-   "y": 3646,
+   "y": 3748,
    "w": 1280,
    "h": 372,
    "title": "8 · Visitanos en Caballito",
@@ -140,7 +140,7 @@
   },
   "C-Pie.dc.html": {
    "x": 1440,
-   "y": 4138,
+   "y": 4240,
    "w": 1280,
    "h": 290,
    "title": "9 · Pie de página",

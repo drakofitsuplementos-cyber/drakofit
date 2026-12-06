@@ -11,35 +11,51 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap">
 <style>
 body{margin:0}
-.dk-prod .dk-btn{transition:background .15s,color .15s}
-.dk-prod .dk-btn:hover{background:#b8921f;color:#141414}
-.dk-fl{transition:background .15s,opacity .2s}
-.dk-fl:hover{background:#141414}
-.dk-fl:hover svg{stroke:#fff}
+.dk-prod{transition:box-shadow .2s,border-color .2s}
+.dk-prod:hover{border-color:#cfcfcf;box-shadow:0 10px 28px rgba(0,0,0,.09)}
+.dk-cta{transition:background .15s}
+.dk-cta:hover{background:#800020}
+.dk-ver:hover{color:#800020}
+.dk-fl{transition:border-color .15s,opacity .2s}
+.dk-fl:hover{border-color:#111}
 </style>
 </helmet>
-<section style="width: 100%; background: #ffffff; color: #141414; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
-  <div style="max-width: 1280px; box-sizing: border-box; margin: 0 auto; padding: 48px 40px 56px">
-    <div style="display: flex; align-items: end; gap: 16px; margin-bottom: 22px">
-      <h2 style="margin: 0; font-family: Oswald, sans-serif; font-weight: 600; font-size: 32px; text-transform: uppercase">Tus favoritos</h2>
+<section style="width: 100%; background: #ffffff; color: #111; font-family: Inter, Arial, sans-serif; font-size: 14px; line-height: 1.45">
+  <div style="max-width: 1280px; box-sizing: border-box; margin: 0 auto; padding: 48px 40px 52px">
+    <div style="display: flex; align-items: flex-end; gap: 16px; margin-bottom: 24px; border-bottom: 1px solid #e6e6e6; padding-bottom: 16px">
+      <div style="position: relative">
+        <h2 style="margin: 0; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-weight: 700; font-size: 46px; line-height: 1; letter-spacing: 0.5px; text-transform: uppercase">Tus favoritos</h2>
+        <span style="position: absolute; left: 0; bottom: -17px; width: 72px; height: 4px; background: #800020"></span>
+      </div>
       <span style="flex: 1"></span>
-      <a href="https://drakofit.com.ar/productos/" target="_blank" rel="noopener" style="font-weight: 600; color: #800020; text-decoration: none; margin-right: 8px">Ver todos</a>
-      <button type="button" class="dk-fl" aria-label="Productos anteriores" onClick="{{ ant }}" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #141414; background: #fff; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; opacity: {{ opAnt }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
-      <button type="button" class="dk-fl" aria-label="Más productos" onClick="{{ sig }}" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #141414; background: #fff; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; opacity: {{ opSig }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+      <a href="https://drakofit.com.ar/productos/" target="_blank" rel="noopener" class="dk-ver" style="display: inline-flex; align-items: center; gap: 6px; padding: 0 4px 3px; border-bottom: 2px solid #800020; font-weight: 600; font-size: 13.5px; color: #111; text-decoration: none">Ver todo <span aria-hidden="true">→</span></a>
+      <div style="display: flex; gap: 8px">
+        <button type="button" class="dk-fl" aria-label="Productos anteriores" onClick="{{ ant }}" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #e6e6e6; background: #fff; display: grid; place-items: center; padding: 0; cursor: pointer; opacity: {{ opAnt }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+        <button type="button" class="dk-fl" aria-label="Más productos" onClick="{{ sig }}" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #e6e6e6; background: #fff; display: grid; place-items: center; padding: 0; cursor: pointer; opacity: {{ opSig }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+      </div>
     </div>
-    <div style="overflow: hidden">
+    <div style="overflow: hidden; padding: 4px 4px 24px; margin: -4px -4px -24px">
       <div style="display: flex; gap: 20px; transform: {{ corrida }}; transition: transform .5s cubic-bezier(.2,.7,.2,1)">
         <sc-for list="{{ productos }}" as="p" hint-placeholder-count="9">
-          <article class="dk-prod" style="flex: none; width: 285px; display: flex; flex-direction: column; gap: 6px">
-            <a href="{{ p.url }}" target="_blank" rel="noopener" class="dk-foto" style="position: relative; display: block; background: #ffffff; border: 1px solid #ebe7e1; border-radius: 14px; height: 330px; overflow: hidden">
+          <article class="dk-prod" style="flex: none; width: 285px; box-sizing: border-box; display: flex; flex-direction: column; border: 1px solid #e6e6e6; background: #fff">
+            <a href="{{ p.url }}" target="_blank" rel="noopener" style="position: relative; display: block; height: 400px; background: #fff; border-bottom: 1px solid #e6e6e6; overflow: hidden">
+              <span style="position: absolute; z-index: 2; top: 10px; left: 10px; background: #800020; color: #fff; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.6px; padding: 4px 9px">{{ p.off }}</span>
               <img src="{{ p.img }}" alt="{{ p.nombre }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain">
-              <span style="position: absolute; left: 12px; top: 12px; background: #800020; color: #fff; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 6px">{{ p.off }}</span>
             </a>
-            <span style="margin-top: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #6b665f">{{ p.marca }}</span>
-            <h3 style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; min-height: 42px">{{ p.nombre }}</h3>
-            <div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 20px; font-weight: 700">{{ p.precio }}</span><s style="font-size: 13px; color: #8a847c">{{ p.lista }}</s></div>
-            <span style="font-size: 14px; color: #800020; font-weight: 600">{{ p.transf }} con transferencia</span>
-            <button type="button" class="dk-btn" style="margin-top: 8px; height: 46px; border: 1.5px solid #141414; background: #c9a227; color: #141414; border-radius: 8px; font: inherit; font-size: 16.5px; font-weight: 700; cursor: pointer">Agregar al carrito</button>
+            <div style="display: flex; flex-direction: column; flex: 1; padding: 14px 14px 16px">
+              <h3 style="margin: 0 0 10px; font-size: 13.5px; font-weight: 600; line-height: 1.3; text-transform: uppercase; letter-spacing: 0.2px; min-height: 2.6em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ p.nombre }}</h3>
+              <div style="display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; background: #eaf5ee; border-left: 3px solid #1f6f3f; padding: 9px 12px 8px; color: #1f6f3f; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1; letter-spacing: 0.2px; margin: 2px 0 8px">
+                <svg viewBox="0 0 24 24" aria-hidden="true" style="grid-row: 1 / 3; width: 22px; height: 22px; fill: none; stroke: #1f6f3f; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M4 8h15"></path><path d="M15 4l4 4-4 4"></path><path d="M20 16H5"></path><path d="M9 12l-4 4 4 4"></path></svg>
+                <span>{{ p.transf }}</span>
+                <small style="font-family: Inter, Arial, sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0; margin-top: 2px; white-space: nowrap">con Transferencia</small>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #444">
+                <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; flex: none; fill: none; stroke: #666; stroke-width: 1.7"><rect x="2" y="5" width="20" height="14" rx="2.5"></rect><path d="M2 9.5h20"></path></svg>
+                <span><b style="color: #111; font-weight: 600">3 x {{ p.cuota }}</b> sin interés</span>
+              </div>
+              <div style="height: 14px; flex: 1"></div>
+              <button type="button" class="dk-cta" style="display: flex; align-items: center; justify-content: center; width: 100%; border: 2px solid #0d0d0d; background: #0d0d0d; color: #fff; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; padding: 12px 10px; cursor: pointer">Comprar</button>
+            </div>
           </article>
         </sc-for>
       </div>
@@ -47,7 +63,7 @@ body{margin:0}
   </div>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":700}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":802}}'>
 class Component extends DCLogic {
 mover(paso) {
   const st = this.state || {};
@@ -65,15 +81,15 @@ opSig: corr < tope ? 1 : 0.35,
 ant: () => this.mover(-1),
 sig: () => this.mover(1),
 productos: [
-{ marca: 'One Fit', nombre: 'Creatina 200 g', img: '/_blob/a5093fd7535a5f32868ed3b500861300', url: 'https://drakofit.com.ar/productos/one-fit-creatina-200g-vsn6v/', precio: '$17.058', lista: '$20.069', transf: '$14.500', off: '15% OFF' },
-{ marca: 'One Fit', nombre: 'Classic Whey Protein 907 g', img: '/_blob/7e5c9fbec0279414a081cfaf6ed18d68', url: 'https://drakofit.com.ar/productos/one-fit-classic-whey-protein-907g-10qme/', precio: '$53.529', lista: '$62.975', transf: '$45.500', off: '15% OFF' },
-{ marca: 'Star Nutrition', nombre: 'Magnesio 500 g', img: '/_blob/2f2a8008fa659ff76addafa0e41bdec0', url: 'https://drakofit.com.ar/productos/star-nutrition-magnesio-500grs/', precio: '$30.470', lista: '$35.847', transf: '$25.900', off: '15% OFF' },
-{ marca: 'Star Nutrition', nombre: 'Creatina monohidratada 300 g doypack', img: '/_blob/0dbb8bd26b37ef9d7b3faa5ea590fc84', url: 'https://drakofit.com.ar/productos/star-nutrition-creatina-monohidratada-300g-doypack/', precio: '$25.882', lista: '$31.833', transf: '$22.000', off: '19% OFF' },
-{ marca: 'ENA', nombre: 'Creatina doypack 300 g', img: '/_blob/94b437a9c0f7e7db3711389ba3a1c32c', url: 'https://drakofit.com.ar/productos/ena-creatina-doypack-300g/', precio: '$31.176', lista: '$36.678', transf: '$26.500', off: '15% OFF' },
-{ marca: 'Body Advance', nombre: 'Whey Protein 2 lb', img: '/_blob/83e0f2b87622e1d203758f9757951c0f', url: 'https://drakofit.com.ar/productos/body-advance-whey-protein-2lb/', precio: '$41.176', lista: '$51.072', transf: '$35.000', off: '19% OFF' },
-{ marca: 'Star Nutrition', nombre: 'Resveratrol 60 cápsulas', img: '/_blob/99fa6dce69d4bc50bce4f26032a32bab', url: 'https://drakofit.com.ar/productos/star-nutrition-resveratrol-60-caps-8zuwt/', precio: '$21.411', lista: '$25.190', transf: '$18.200', off: '15% OFF' },
-{ marca: 'Star Nutrition', nombre: 'Creatina 1 kg', img: '/_blob/0e7921344c488989c5b240dbfb6c9476', url: 'https://drakofit.com.ar/productos/star-nutrition-creatina-1kg/', precio: '$85.294', lista: '$100.346', transf: '$72.500', off: '15% OFF' },
-{ marca: 'Star Nutrition', nombre: 'Just Plant 2 lb', img: '/_blob/7a29530a80dcb7985318f439d9e291b4', url: 'https://drakofit.com.ar/productos/star-nutrition-just-plant-2lb-f5qjc/', precio: '$47.058', lista: '$55.363', transf: '$40.000', off: '15% OFF' }
+{ nombre: 'ONE FIT - CREATINA 200G', img: '/_blob/c8f09ecef73d7e597e07c3039343c97c', url: 'https://drakofit.com.ar/productos/one-fit-creatina-200g-vsn6v/', transf: '$14.500', cuota: '$5.686', off: '15% OFF' },
+{ nombre: 'ONE FIT - CLASSIC WHEY PROTEIN 907G', img: '/_blob/cd328bbf8ac1aee48807cc10b853913d', url: 'https://drakofit.com.ar/productos/one-fit-classic-whey-protein-907g-10qme/', transf: '$45.500', cuota: '$17.843', off: '15% OFF' },
+{ nombre: 'STAR NUTRITION - MAGNESIO 500G', img: '/_blob/dda107d53ce1f66626694299a3db2b6c', url: 'https://drakofit.com.ar/productos/star-nutrition-magnesio-500grs/', transf: '$25.900', cuota: '$10.157', off: '15% OFF' },
+{ nombre: 'STAR NUTRITION - CREATINA MONOHIDRATADA 300G DOYPACK', img: '/_blob/787cf59aa3f6f82d505df53fb065f736', url: 'https://drakofit.com.ar/productos/star-nutrition-creatina-monohidratada-300g-doypack/', transf: '$22.000', cuota: '$8.627', off: '19% OFF' },
+{ nombre: 'ENA - CREATINA DOYPACK 300G', img: '/_blob/d08fbb98ee1ac57aa4e571061410b7ea', url: 'https://drakofit.com.ar/productos/ena-creatina-doypack-300g/', transf: '$26.500', cuota: '$10.392', off: '15% OFF' },
+{ nombre: 'BODY ADVANCE - WHEY PROTEIN 2LB', img: '/_blob/5b0c4946a8ea10283a6050378e63207e', url: 'https://drakofit.com.ar/productos/body-advance-whey-protein-2lb/', transf: '$35.000', cuota: '$13.725', off: '19% OFF' },
+{ nombre: 'STAR NUTRITION - RESVERATROL 60 CAPS', img: '/_blob/55ca0f338f3adc35b31f985645b3a115', url: 'https://drakofit.com.ar/productos/star-nutrition-resveratrol-60-caps-8zuwt/', transf: '$18.200', cuota: '$7.137', off: '15% OFF' },
+{ nombre: 'STAR NUTRITION - CREATINA 1KG', img: '/_blob/a52b81f6a0694e1cfdb165fb130b1c6c', url: 'https://drakofit.com.ar/productos/star-nutrition-creatina-1kg/', transf: '$72.500', cuota: '$28.431', off: '15% OFF' },
+{ nombre: 'STAR NUTRITION - JUST PLANT 2LB', img: '/_blob/00d9ac082ba9474b2a3f3697837bd991', url: 'https://drakofit.com.ar/productos/star-nutrition-just-plant-2lb-f5qjc/', transf: '$40.000', cuota: '$15.686', off: '15% OFF' }
 ]
 };
 }
