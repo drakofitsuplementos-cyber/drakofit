@@ -1,26 +1,42 @@
 # Publica las historias de Instagram todos los días, sin depender de nadie.
-# Horarios en UTC (Argentina = UTC-3). GitHub a veces arranca unos minutos tarde.
+# Horarios en UTC (Argentina = UTC-3). GitHub a veces arranca tarde o se saltea una corrida,
+# por eso hay varias por franja: el programa ("auto") se fija la hora de Argentina y
+# publica solo si en esa franja todavía no salió ninguna historia. Nunca repite.
+#   Horarios de retiro: 8:45 a 11:30 AR · Dato curioso: 12:45 a 15:30 AR · Noche: 19:45 a 22:30 AR
 name: Historias de Instagram
 
 on:
   schedule:
-    - cron: '52 11 * * *'   # 8:52 AR → horarios de retiro
-    - cron: '52 15 * * *'   # 12:52 AR → dato curioso
-    - cron: '52 22 * * *'   # 19:52 AR → noche
+    # Horarios de retiro (8:52 AR y reintentos hasta las 11:07)
+    - cron: '52 11 * * *'
+    - cron: '7,22,37,52 12 * * *'
+    - cron: '22 13 * * *'
+    - cron: '7 14 * * *'
+    # Dato curioso (12:52 AR y reintentos hasta las 15:07)
+    - cron: '52 15 * * *'
+    - cron: '7,22,37,52 16 * * *'
+    - cron: '22 17 * * *'
+    - cron: '7 18 * * *'
+    # Noche (19:52 AR y reintentos hasta las 22:07)
+    - cron: '52 22 * * *'
+    - cron: '7,22,37,52 23 * * *'
+    - cron: '22 0 * * *'
+    - cron: '7 1 * * *'
   workflow_dispatch:
     inputs:
       tipo:
-        description: 'Qué historia'
+        description: 'Qué historia (auto = la que toca ahora, si no salió)'
         type: choice
-        options: [horarios, dato, noche]
-        default: horarios
+        options: [auto, horarios, dato, noche]
+        default: auto
       probar:
         description: 'Solo probar (no publica)'
         type: boolean
         default: true
 
+# Una corrida por vez, así dos no publican al mismo tiempo
 concurrency:
-  group: historias-${{ github.event.schedule || github.event.inputs.tipo }}
+  group: historias
   cancel-in-progress: false
 
 jobs:
@@ -35,16 +51,9 @@ jobs:
       - name: Publicar
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          CRON: ${{ github.event.schedule }}
-          TIPO_MANUAL: ${{ github.event.inputs.tipo }}
+          TIPO: ${{ github.event.inputs.tipo || 'auto' }}
           PROBAR: ${{ github.event.inputs.probar }}
         run: |
-          case "$CRON" in
-            "52 11 * * *") TIPO=horarios ;;
-            "52 15 * * *") TIPO=dato ;;
-            "52 22 * * *") TIPO=noche ;;
-            *) TIPO="$TIPO_MANUAL" ;;
-          esac
           if [ "$PROBAR" = "true" ]; then
             node historias/src/publicar.js "$TIPO" --probar
           else

@@ -3,7 +3,9 @@
 // Acepta las dos clases de llave:
 //   - EAA...  (inicio de sesión con Facebook) → graph.facebook.com + cuenta de Instagram vinculada a la página
 //   - IGAA... (inicio de sesión con Instagram) → graph.instagram.com
-// Uso: IG_TOKEN=... node historias/src/publicar.js <horarios|dato|noche> [--probar]
+// Uso: IG_TOKEN=... node historias/src/publicar.js <horarios|dato|noche|auto> [--probar]
+//   auto:     elige la franja según la hora de Argentina y publica SOLO si todavía no salió una historia
+//             en esa franja (así GitHub puede correr varias veces o atrasado sin repetir).
 //   --probar: arma la historia en Instagram pero NO la publica (sirve para verificar la llave).
 const { plan } = require('./plan');
 
@@ -13,6 +15,16 @@ const API = FACEBOOK ? 'https://graph.facebook.com/v21.0' : 'https://graph.insta
 const [tipo, modo] = process.argv.slice(2);
 const probar = modo === '--probar';
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Franjas en hora de Argentina (minutos desde las 0 h): [desde, hasta)
+const FRANJAS = { horarios: [8 * 60 + 45, 11 * 60 + 30], dato: [12 * 60 + 45, 15 * 60 + 30], noche: [19 * 60 + 45, 22 * 60 + 30] };
+function ahoraAR() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(new Date()).map((x) => [x.type, x.value]));
+  return { fecha: `${p.year}-${p.month}-${p.day}`, min: +p.hour * 60 + +p.minute };
+}
+// Momento (UTC) en que arranca la franja de hoy
+const inicioFranja = (fecha, min) => new Date(`${fecha}T${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}:00-03:00`);
 
 async function api(metodo, ruta, params = {}) {
   const body = new URLSearchParams({ ...params, access_token: TOKEN });
@@ -45,10 +57,17 @@ async function cuentaInstagram() {
 
 async function main() {
   if (!TOKEN) throw new Error('Falta el secreto IG_TOKEN');
-  if (!['horarios', 'dato', 'noche'].includes(tipo)) throw new Error('Tipo inválido: ' + tipo);
+  let t = tipo, desde = null;
+  if (t === 'auto') {
+    const { fecha, min } = ahoraAR();
+    t = Object.keys(FRANJAS).find((k) => min >= FRANJAS[k][0] && min < FRANJAS[k][1]);
+    if (!t) { console.log('Fuera de horario: no toca ninguna historia ahora.'); return; }
+    desde = inicioFranja(fecha, FRANJAS[t][0]);
+  }
+  if (!FRANJAS[t]) throw new Error('Tipo inválido: ' + tipo);
 
-  const p = plan(tipo);
-  console.log(`Historia ${tipo} del ${p.fecha}: ${p.archivo}`);
+  const p = plan(t);
+  console.log(`Historia ${t} del ${p.fecha}: ${p.archivo}`);
 
   if (!FACEBOOK) {
     // Mantiene viva la llave de Instagram (cada uso la extiende 60 días)
@@ -58,6 +77,12 @@ async function main() {
   }
 
   const ig = await cuentaInstagram();
+
+  if (desde) {
+    const { data = [] } = await api('GET', `/${ig}/stories`, { fields: 'timestamp', limit: '50' });
+    const ya = data.find((h) => new Date(h.timestamp.replace(/\+0000$/, 'Z')) >= desde);
+    if (ya) { console.log(`Ya hay una historia publicada en esta franja (${ya.timestamp}). No se publica de nuevo.`); return; }
+  }
   const { id } = await api('POST', `/${ig}/media`, { media_type: 'STORIES', image_url: p.url });
   console.log('Contenedor:', id);
 
