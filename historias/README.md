@@ -22,6 +22,9 @@ Para cambiar textos: horarios y frases en `src/disenos.js`; datos en `src/datos.
 
 ## Publicación automática (GitHub Actions)
 
+> **07/12/2026: el dueño pausó la de horarios (9 h) y la de noche (20 h). Solo se publica sola el dato curioso.**
+> Para reactivarlas: agregar el tipo en `ACTIVAS` de `src/publicar.js` y sus horarios en el workflow.
+
 Desde el 05/12/2026 las historias las publica GitHub solo, sin depender de ningún chat:
 `.github/workflows/historias.yml` corre `historias/src/publicar.js auto` desde las 8:52, 12:52 y 19:52 (hora Argentina).
 

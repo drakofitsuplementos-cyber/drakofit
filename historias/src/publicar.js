@@ -18,6 +18,9 @@ const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Franjas en hora de Argentina (minutos desde las 0 h): [desde, hasta)
 const FRANJAS = { horarios: [8 * 60 + 45, 11 * 60 + 30], dato: [12 * 60 + 45, 15 * 60 + 30], noche: [19 * 60 + 45, 22 * 60 + 30] };
+// Historias que se publican solas. Pausadas a pedido del dueño (07/12/2026): horarios y noche.
+// Para reactivarlas, agregarlas acá y sumar sus horarios en .github/workflows/historias.yml.
+const ACTIVAS = ['dato'];
 function ahoraAR() {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
     .formatToParts(new Date()).map((x) => [x.type, x.value]));
@@ -60,7 +63,7 @@ async function main() {
   let t = tipo, desde = null;
   if (t === 'auto') {
     const { fecha, min } = ahoraAR();
-    t = Object.keys(FRANJAS).find((k) => min >= FRANJAS[k][0] && min < FRANJAS[k][1]);
+    t = ACTIVAS.find((k) => min >= FRANJAS[k][0] && min < FRANJAS[k][1]);
     if (!t) { console.log('Fuera de horario: no toca ninguna historia ahora.'); return; }
     desde = inicioFranja(fecha, FRANJAS[t][0]);
   }

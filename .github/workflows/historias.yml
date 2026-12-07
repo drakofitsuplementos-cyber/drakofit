@@ -7,21 +7,12 @@ name: Historias de Instagram
 
 on:
   schedule:
-    # Horarios de retiro (8:52 AR y reintentos hasta las 11:07)
-    - cron: '52 11 * * *'
-    - cron: '7,22,37,52 12 * * *'
-    - cron: '22 13 * * *'
-    - cron: '7 14 * * *'
+    # Horarios de retiro y Noche: PAUSADAS a pedido del dueño (07/12/2026). Solo sale el dato curioso.
     # Dato curioso (12:52 AR y reintentos hasta las 15:07)
     - cron: '52 15 * * *'
     - cron: '7,22,37,52 16 * * *'
     - cron: '22 17 * * *'
     - cron: '7 18 * * *'
-    # Noche (19:52 AR y reintentos hasta las 22:07)
-    - cron: '52 22 * * *'
-    - cron: '7,22,37,52 23 * * *'
-    - cron: '22 0 * * *'
-    - cron: '7 1 * * *'
   workflow_dispatch:
     inputs:
       tipo:
