@@ -11,6 +11,8 @@ body{margin:0}
 @keyframes crLatido{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.55}}
 .cr-seg{animation:crParpa 1s steps(2,start) infinite}
 .cr-punto{animation:crLatido 1.6s ease-in-out infinite}
+@keyframes crOnda{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+.cr-pulso{position:absolute;inset:0;border-radius:50%;border:2px solid #800020;animation:crOnda 1.8s ease-out infinite;pointer-events:none}
 .cr-sim{transition:background .15s,color .15s,border-color .15s}
 .cr-sim:hover{border-color:#800020}
 </style>
@@ -74,23 +76,23 @@ body{margin:0}
       <span style="display: block; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 18px; font-weight: 600; color: #800020">C · Tarjeta con los pasos</span>
       <span style="display: block; font-size: 12.5px; color: #6b665f; margin-bottom: 10px">Para el carrito o la ficha: muestra cuándo sale y cuándo llega.</span>
       <div style="background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 6px 20px rgba(0,0,0,.06)">
-        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px">
-          <span style="font-size: 13.5px; font-weight: 700; flex: 1">{{ cTitulo }}</span>
-          <span style="display: {{ verChip }}; align-items: center; gap: 3px; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 15px; font-weight: 600">
-            <span style="background: #800020; color: #fff; border-radius: 5px; padding: 2px 6px">{{ hh }}</span>:<span style="background: #800020; color: #fff; border-radius: 5px; padding: 2px 6px">{{ mm }}</span>:<span class="cr-seg" style="background: #800020; color: #fff; border-radius: 5px; padding: 2px 6px">{{ ss }}</span>
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px">
+          <span style="font-size: 12px; font-weight: 600; color: #4a4540; flex: 1">{{ cTitulo }}</span>
+          <span style="display: {{ verChip }}; align-items: center; gap: 2px; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 12.5px; font-weight: 600">
+            <span style="background: #800020; color: #fff; border-radius: 4px; padding: 1px 5px">{{ hh }}</span>:<span style="background: #800020; color: #fff; border-radius: 4px; padding: 1px 5px">{{ mm }}</span>:<span class="cr-seg" style="background: #800020; color: #fff; border-radius: 4px; padding: 1px 5px">{{ ss }}</span>
           </span>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; position: relative">
-          <div style="position: absolute; left: 16.6%; right: 16.6%; top: 15px; height: 2px; background: #ece6df"></div>
+          <div style="position: absolute; left: 16.6%; right: 16.6%; top: 13px; height: 2px; background: linear-gradient(90deg, #800020, #c9a227 50%, #ece6df 50%)"></div>
           <sc-for list="{{ pasos }}" as="p" hint-placeholder-count="3">
             <div style="position: relative; text-align: center">
-              <span style="display: grid; place-items: center; width: 32px; height: 32px; margin: 0 auto 6px; border-radius: 50%; background: {{ p.fondo }}; color: {{ p.color }}; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-weight: 600">{{ p.n }}</span>
-              <span style="display: block; font-size: 12px; color: #6b665f">{{ p.t }}</span>
-              <span style="display: block; font-size: 13.5px; font-weight: 700; color: {{ p.dColor }}">{{ p.d }}</span>
+              <span style="position: relative; display: grid; place-items: center; width: 26px; height: 26px; margin: 0 auto 7px; border-radius: 50%; background: {{ p.fondo }}; color: {{ p.color }}; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 13px; font-weight: 600; box-shadow: {{ p.anillo }}">{{ p.n }}<span class="cr-pulso" style="display: {{ p.pulso }}"></span></span>
+              <span style="display: block; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: {{ p.tColor }}; line-height: 1.15">{{ p.t }}</span>
+              <span style="display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; color: {{ p.dColor }}">{{ p.d }}</span>
             </div>
           </sc-for>
         </div>
-        <span style="display: block; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #ece6df; font-size: 12px; color: #4a4540; text-align: center">{{ cPie }}</span>
+        <span style="display: block; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #ece6df; font-size: 11px; color: #6b665f; text-align: center">{{ cPie }}</span>
       </div>
     </div>
 
@@ -119,6 +121,7 @@ const SIMS = [
   { id: 'real', t: 'Ahora (real)' },
   { id: 'a', t: 'Lunes 9:20', d: 1, h: 9, m: 20 },
   { id: 'b', t: 'Martes 10:58', d: 2, h: 10, m: 58, s: 30 },
+  { id: 'j', t: 'Jueves 10:15', d: 4, h: 10, m: 15 },
   { id: 'c', t: 'Miércoles 12:30', d: 3, h: 12, m: 30 },
   { id: 'e', t: 'Jueves 16:00', d: 4, h: 16, m: 0 },
   { id: 'f', t: 'Viernes 15:00', d: 5, h: 15, m: 0 },
@@ -164,8 +167,11 @@ const T = {
   prox:    { fA: 'Despachamos tu pedido ', fB: prox, fC: ' · pedí antes de las 11:00', fColor: '#d4af37', bT: 'Despachamos ' + prox, bR: '· pedí antes de las 11:00', bC: bordo,
              cT: 'Si comprás ahora', dA: 'Comprá ahora y ', dB: 'lo despachamos ' + prox, dC: '' }
 }[modo];
-const salida = modo === 'hoy' ? 'Hoy' : (modo === 'prox' ? (prox === 'mañana' ? 'Mañana' : 'Lunes') : (d === 5 ? 'Lunes' : 'Mañana'));
-const llega = salida === 'Hoy' ? 'Hoy (CABA)' : salida + ' (CABA)';
+const habil = x => { do { x = (x + 1) % 7; } while (x === 0 || x === 6); return x; };
+const nombre = x => { const df = (x - d + 7) % 7; return df === 0 ? 'Hoy' : df === 1 ? 'Mañana' : DIAS[x].charAt(0).toUpperCase() + DIAS[x].slice(1); };
+const diaSale = modo === 'hoy' ? d : habil(d);
+const salida = nombre(diaSale);
+const llega = salida + ' / ' + nombre(habil(diaSale)).toLowerCase();
 const dia = DIAS[d];
 return {
   sims: SIMS.map(x => {
@@ -184,11 +190,11 @@ return {
   bTitulo: T.bT, bResto: T.bR, bColor: T.bC,
   cTitulo: T.cT,
   pasos: [
-    { n: '1', t: 'Comprás', d: 'Hoy', fondo: '#141414', color: '#c9a227', dColor: '#141414' },
-    { n: '2', t: 'Despachamos', d: salida, fondo: '#800020', color: '#fff', dColor: salida === 'Hoy' ? verde : '#141414' },
-    { n: '3', t: 'Te llega', d: llega, fondo: salida === 'Hoy' ? verde : '#ede4da', color: salida === 'Hoy' ? '#fff' : '#141414', dColor: salida === 'Hoy' ? verde : '#141414' }
+    { n: '1', t: 'Comprás', d: 'Hoy', fondo: '#800020', color: '#fff', tColor: '#800020', dColor: '#800020', anillo: '0 0 0 3px #f3dde2', pulso: 'block' },
+    { n: '2', t: 'Despachamos', d: salida, fondo: '#141414', color: '#c9a227', tColor: '#141414', dColor: salida === 'Hoy' ? verde : '#6b665f', anillo: 'none', pulso: 'none' },
+    { n: '3', t: 'Te llega', d: llega, fondo: salida === 'Hoy' ? verde : '#ede4da', color: salida === 'Hoy' ? '#fff' : '#141414', tColor: '#141414', dColor: salida === 'Hoy' ? verde : '#6b665f', anillo: 'none', pulso: 'none' }
   ],
-  cPie: 'Al resto del país llega en 3 a 6 días hábiles desde el despacho',
+  cPie: 'Llegada en CABA · al resto del país, 3 a 6 días hábiles desde el despacho',
   dTxtA: T.dA, dTxtB: T.dB, dTxtC: T.dC,
   dFondo: modo === 'hoy' ? '#f3faf5' : '#fbf8f4',
   dPunto: modo === 'hoy' ? '#36d36a' : '#c9a227'
