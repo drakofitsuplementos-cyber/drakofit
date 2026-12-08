@@ -223,15 +223,6 @@
    "page": "carrito",
    "is_interactive": true
   },
-  "Barra-dragon.dc.html": {
-   "x": 1560,
-   "y": 0,
-   "w": 760,
-   "h": 780,
-   "title": "Barra del dragón · probala con el deslizador",
-   "page": "carrito",
-   "is_interactive": true
-  },
   "C-Carrito.dc.html": {
    "x": 2420,
    "y": 0,
@@ -242,11 +233,11 @@
    "is_interactive": true
   },
   "Opciones-barra.dc.html": {
-   "x": 0,
-   "y": 1040,
+   "x": 1560,
+   "y": 0,
    "w": 1280,
    "h": 780,
-   "title": "Barra de envío gratis · minimalista (dragón o dinosaurio)",
+   "title": "Barra elegida: dragón minimalista (referencia)",
    "page": "carrito",
    "is_interactive": true
   }
@@ -407,7 +398,6 @@
   "Carrito-falta.dc.html",
   "Carrito-gratis.dc.html",
   "Carrito-vacio.dc.html",
-  "Barra-dragon.dc.html",
   "C-Carrito.dc.html",
   "Opciones-barra.dc.html"
  ],

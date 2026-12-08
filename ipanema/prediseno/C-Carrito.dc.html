@@ -11,17 +11,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap">
 <style>
 body{margin:0}
-@keyframes dkVuelo{from{background-position:0 0}to{background-position:-4200px 0}}
-@keyframes dkFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes dkLlama{0%,100%{transform:scaleY(1)}35%{transform:scaleY(1.14)}70%{transform:scaleY(.94)}}
-@keyframes dkLlama2{0%,100%{transform:scaleY(.92);opacity:.55}50%{transform:scaleY(1.1);opacity:.85}}
-@keyframes dkBrillo{from{transform:translateX(-120%)}to{transform:translateX(320%)}}
-.dk-drag{animation:dkFlota 1.4s ease-in-out infinite}
-.dk-drag>span{display:block;width:100px;height:54px;background-image:url('/_blob/2b3e3e83b04b2f569e5097dea6d1f9bb');background-size:4200px 54px;background-repeat:no-repeat;animation:dkVuelo 1.4s steps(42) infinite}
-.dk-ll{position:absolute;left:0;right:0;bottom:0;height:100%;background-image:url('/_blob/161fea0b8a2c28359b69edc4d9620f51');background-size:auto 100%;background-repeat:repeat-x;transform-origin:50% 100%}
-.dk-ll.a{animation:dkLlama .9s ease-in-out infinite}
-.dk-ll.b{background-position:60px 0;animation:dkLlama2 1.3s ease-in-out infinite}
-.dk-brillo{position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:dkBrillo 2.4s ease-in-out infinite}
+@keyframes dkDrag{from{background-position:0 0}to{background-position:-567px 0}}
+@keyframes dkFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes dkBrillo{from{transform:translateX(-150%)}to{transform:translateX(650%)}}
+.dk-fig{position:absolute;right:12px;top:2px;width:63px;height:40px;background-repeat:no-repeat;background-size:567px 40px;animation:dkDrag 1.26s steps(9) infinite,dkFlota 1.26s ease-in-out infinite}
+.dk-fig.blanco{background-image:url('/_blob/f973850b8c3df2488fde8ea8754920fe')}
+.dk-fig.oro{background-image:url('/_blob/e1abbb72e3d81e27e65981c1ec56cf5e')}
+.dk-brillo{position:absolute;top:0;bottom:0;left:0;width:16%;background:linear-gradient(90deg,transparent,rgba(232,197,90,.45),transparent);animation:dkBrillo 2.4s ease-in-out infinite}
 .dk-x{transition:background .15s}
 .dk-x:hover{background:#f3eee8}
 .dk-q{transition:border-color .15s}
@@ -68,22 +64,19 @@ body{margin:0}
   <div style="display: {{ verLleno }}; flex: 1; min-height: 0; flex-direction: column">
     <div style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 14px 16px 16px">
 
-      <!-- Envío gratis + dragón -->
+      <!-- Envío gratis · barra con dragón -->
       <section style="position: relative; border: 1px solid {{ cajaBorde }}; border-radius: 14px; background: {{ cajaFondo }}; padding: 14px 16px 12px; transition: background .4s, border-color .4s">
         <div style="display: flex; align-items: flex-start; gap: 10px; min-height: 40px">
           <span style="display: {{ verCheck }}; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #1f6f3f; place-items: center; margin-top: 1px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
           <p style="margin: 0; flex: 1; font-size: 15px; font-weight: 600; line-height: 1.35">{{ msgA }}<b style="color: {{ msgColor }}; font-weight: 800">{{ msgB }}</b>{{ msgC }}</p>
           <span style="flex: none; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 15px; font-weight: 600; color: #800020">{{ pctTxt }}</span>
         </div>
-        <div style="position: relative; height: 70px; margin-top: 0">
-          <div style="position: absolute; left: 0; right: 0; bottom: 30px; height: 30px; opacity: {{ llamaOp }}; transform: scaleY({{ llamaEsc }}); transform-origin: 50% 100%; transition: opacity .5s, transform .5s; pointer-events: none">
-            <div class="dk-ll b"></div>
-            <div class="dk-ll a"></div>
+        <div style="position: relative; height: 44px; margin: 8px 0 2px; border-radius: 22px; background: #ede4da; box-shadow: inset 0 1px 3px rgba(0,0,0,.12); overflow: hidden">
+          <div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ anchoFill }}; border-radius: 22px; background: linear-gradient(90deg, #5c0017, #800020 55%, #a3122f); transition: width .7s cubic-bezier(.2,.7,.2,1); overflow: hidden">
+            <span class="dk-brillo" style="display: {{ verBrillo }}"></span>
+            <span style="display: {{ verGratisBarra }}; position: absolute; left: 18px; top: 0; line-height: 44px; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 1px; color: #fff; text-transform: uppercase; white-space: nowrap">¡Envío gratis!</span>
+            <span class="dk-fig {{ figColor }}"></span>
           </div>
-          <div style="position: absolute; left: 0; right: 0; bottom: 16px; height: 18px; box-sizing: border-box; border: 1.5px solid #800020; border-radius: 9px; background: #ffffff; overflow: hidden">
-            <div style="position: relative; height: 100%; width: {{ anchoFill }}; background: linear-gradient(90deg, #5c0017, #800020 60%, #a3122f); border-radius: 0 8px 8px 0; transition: width .7s cubic-bezier(.2,.7,.2,1); overflow: hidden"><span class="dk-brillo"></span></div>
-          </div>
-          <div class="dk-drag" style="position: absolute; top: 28px; left: {{ dragIzq }}; transition: left .7s cubic-bezier(.2,.7,.2,1); pointer-events: none"><span></span></div>
         </div>
         <div style="display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; color: #6b665f">
           <span style="flex: 1">{{ pieIzq }}</span>
@@ -204,8 +197,6 @@ const items = l.map(x => {
 const tope = TOPE[zona];
 const p = Math.min(1, tot / tope);
 const listo = p >= 1;
-const ancho = 356;
-const izq = Math.max(-16, Math.min(ancho - 92, ancho * p - 74));
 const zonaTxt = zona === 'caba' ? 'en CABA' : 'al resto del país';
 const on = { borde: '#800020', fondo: '#800020', color: '#ffffff' };
 const off = { borde: '#ddd5cc', fondo: '#ffffff', color: '#4a4540' };
@@ -233,10 +224,10 @@ return {
   pctTxt: listo ? '' : Math.round(p * 100) + '%',
   cajaFondo: listo ? '#fff8ec' : '#fbf8f4',
   cajaBorde: listo ? '#e9c98a' : '#ece6df',
-  anchoFill: (p * 100).toFixed(1) + '%',
-  dragIzq: izq + 'px',
-  llamaOp: listo ? 1 : 0,
-  llamaEsc: listo ? 1 : 0.2,
+  anchoFill: 'max(88px, ' + (p * 100).toFixed(1) + '%)',
+  figColor: listo ? 'oro' : 'blanco',
+  verBrillo: listo ? 'block' : 'none',
+  verGratisBarra: listo ? 'block' : 'none',
   pieIzq: listo ? 'Lo despachamos sin costo' : 'Llevás ' + plata(tot) + ' · gratis desde ' + plata(tope),
   aCaba: () => this.setState({ zona: 'caba' }),
   aPais: () => this.setState({ zona: 'pais' }),
