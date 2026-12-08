@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Cuenta regresiva · opciones</title><script src="./support.js"></script></head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes crParpa{50%{opacity:.35}}
+@keyframes crLatido{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.55}}
+.cr-seg{animation:crParpa 1s steps(2,start) infinite}
+.cr-punto{animation:crLatido 1.6s ease-in-out infinite}
+.cr-sim{transition:background .15s,color .15s,border-color .15s}
+.cr-sim:hover{border-color:#800020}
+</style>
+</helmet>
+<div style="width: 1280px; height: 700px; box-sizing: border-box; padding: 28px 36px; background: #f4efe9; color: #141414; font-family: Inter, Arial, sans-serif; font-size: 14px; line-height: 1.4">
+
+  <div style="display: flex; align-items: flex-end; gap: 24px; margin-bottom: 18px">
+    <div style="flex: 1">
+      <h2 style="margin: 0; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 30px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase">Cuenta regresiva de despacho · 4 opciones</h2>
+      <p style="margin: 4px 0 0; color: #4a4540">Corren con la hora real de Argentina. Tocá un horario para ver qué ve el cliente en cada momento del día.</p>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 22px">
+    <span style="font-size: 12.5px; font-weight: 700; margin-right: 4px">Simular:</span>
+    <sc-for list="{{ sims }}" as="b" hint-placeholder-count="7">
+      <button type="button" class="cr-sim" onClick="{{ b.ir }}" style="height: 32px; padding: 0 12px; border-radius: 999px; border: 1.5px solid {{ b.borde }}; background: {{ b.fondo }}; color: {{ b.color }}; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer">{{ b.t }}</button>
+    </sc-for>
+    <span style="margin-left: auto; font-size: 12.5px; color: #6b665f">Viendo: <b style="color: #141414">{{ relojTxt }}</b></span>
+  </div>
+
+  <!-- Opción B: franja superior -->
+  <div style="margin-bottom: 8px; display: flex; align-items: baseline; gap: 10px">
+    <span style="font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 18px; font-weight: 600; color: #800020">A · Franja de arriba de la página</span>
+    <span style="font-size: 12.5px; color: #6b665f">Va en la franja negra del encabezado, en todas las páginas.</span>
+  </div>
+  <div style="display: flex; align-items: center; justify-content: center; gap: 14px; height: 46px; background: #141414; border-bottom: 2px solid {{ franjaBorde }}; border-radius: 10px; color: #f2f2f2; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; text-transform: uppercase; letter-spacing: .06em; font-size: 14px; margin-bottom: 26px">
+    <span style="display: inline-flex; align-items: center; gap: 8px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2"></path><path d="M10 2h4"></path></svg>
+      <span>{{ fA }}<b style="color: {{ fColor }}">{{ fB }}</b>{{ fC }}</span>
+    </span>
+    <span style="display: {{ verReloj }}; align-items: center; gap: 5px">
+      <span style="background: #d4af37; color: #141414; font-weight: 700; font-size: 16px; padding: 3px 7px; border-radius: 5px; min-width: 26px; text-align: center">{{ hh }}</span><b style="color: #d4af37">:</b>
+      <span style="background: #d4af37; color: #141414; font-weight: 700; font-size: 16px; padding: 3px 7px; border-radius: 5px; min-width: 26px; text-align: center">{{ mm }}</span><b style="color: #d4af37">:</b>
+      <span class="cr-seg" style="background: #d4af37; color: #141414; font-weight: 700; font-size: 16px; padding: 3px 7px; border-radius: 5px; min-width: 26px; text-align: center">{{ ss }}</span>
+    </span>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px">
+
+    <!-- Opción B: fila en el carrito -->
+    <div>
+      <span style="display: block; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 18px; font-weight: 600; color: #800020">B · Fila dentro del carrito</span>
+      <span style="display: block; font-size: 12.5px; color: #6b665f; margin-bottom: 10px">La que ya está en el carrito, ahora en vivo y con barrita que se vacía.</span>
+      <div style="background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 6px 20px rgba(0,0,0,.06)">
+        <div style="padding: 11px 14px; border: 1px solid #ece6df; border-radius: 12px">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#800020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2"></path><path d="M10 2h4"></path></svg>
+            <span style="flex: 1; font-size: 13px; color: #4a4540"><b style="color: {{ bColor }}">{{ bTitulo }}</b> {{ bResto }}</span>
+            <span style="display: {{ verChip }}; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 14px; font-weight: 600; background: #141414; color: #c9a227; padding: 3px 8px; border-radius: 6px; letter-spacing: .5px">{{ hh }}:{{ mm }}:<span class="cr-seg">{{ ss }}</span></span>
+          </div>
+          <div style="display: {{ verBarrita }}; height: 4px; margin-top: 10px; border-radius: 4px; background: #ede4da; overflow: hidden">
+            <div style="height: 100%; width: {{ restaPct }}; background: linear-gradient(90deg, #800020, #c9a227); transition: width 1s linear"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Opción C: tarjeta con pasos -->
+    <div>
+      <span style="display: block; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 18px; font-weight: 600; color: #800020">C · Tarjeta con los pasos</span>
+      <span style="display: block; font-size: 12.5px; color: #6b665f; margin-bottom: 10px">Para el carrito o la ficha: muestra cuándo sale y cuándo llega.</span>
+      <div style="background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 6px 20px rgba(0,0,0,.06)">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px">
+          <span style="font-size: 13.5px; font-weight: 700; flex: 1">{{ cTitulo }}</span>
+          <span style="display: {{ verChip }}; align-items: center; gap: 3px; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 15px; font-weight: 600">
+            <span style="background: #800020; color: #fff; border-radius: 5px; padding: 2px 6px">{{ hh }}</span>:<span style="background: #800020; color: #fff; border-radius: 5px; padding: 2px 6px">{{ mm }}</span>:<span class="cr-seg" style="background: #800020; color: #fff; border-radius: 5px; padding: 2px 6px">{{ ss }}</span>
+          </span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; position: relative">
+          <div style="position: absolute; left: 16.6%; right: 16.6%; top: 15px; height: 2px; background: #ece6df"></div>
+          <sc-for list="{{ pasos }}" as="p" hint-placeholder-count="3">
+            <div style="position: relative; text-align: center">
+              <span style="display: grid; place-items: center; width: 32px; height: 32px; margin: 0 auto 6px; border-radius: 50%; background: {{ p.fondo }}; color: {{ p.color }}; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-weight: 600">{{ p.n }}</span>
+              <span style="display: block; font-size: 12px; color: #6b665f">{{ p.t }}</span>
+              <span style="display: block; font-size: 13.5px; font-weight: 700; color: {{ p.dColor }}">{{ p.d }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <span style="display: block; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #ece6df; font-size: 12px; color: #4a4540; text-align: center">{{ cPie }}</span>
+      </div>
+    </div>
+
+    <!-- Opción D: minimal -->
+    <div>
+      <span style="display: block; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 18px; font-weight: 600; color: #800020">D · Simple, sin segundos</span>
+      <span style="display: block; font-size: 12.5px; color: #6b665f; margin-bottom: 10px">Más tranquila: un punto que late y las horas y minutos.</span>
+      <div style="background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 6px 20px rgba(0,0,0,.06)">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: {{ dFondo }}">
+          <span class="cr-punto" style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: {{ dPunto }}"></span>
+          <span style="font-size: 13.5px; color: #141414">{{ dTxtA }}<b style="color: {{ bColor }}">{{ dTxtB }}</b>{{ dTxtC }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 26px; padding: 14px 18px; border-radius: 12px; background: #fff; border: 1px solid #ece6df; font-size: 13px; color: #4a4540">
+    <b style="color: #141414">Reglas (las mismas que usa hoy la tienda):</b> lunes a viernes antes de las 11:00 → cuenta regresiva "despachamos hoy". De 11 a 14 → "preparando los despachos". De 14 a 21 → "entregando en AMBA". Después de las 21, viernes después de las 11, sábado y domingo → "despachamos mañana / el lunes". Si hay que sumar feriados o cambiar la hora de corte, se ajusta acá.
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":700}}'>
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const CORTE = 11, REPARTO = 14, CIERRE = 21;
+const SIMS = [
+  { id: 'real', t: 'Ahora (real)' },
+  { id: 'a', t: 'Lunes 9:20', d: 1, h: 9, m: 20 },
+  { id: 'b', t: 'Martes 10:58', d: 2, h: 10, m: 58, s: 30 },
+  { id: 'c', t: 'Miércoles 12:30', d: 3, h: 12, m: 30 },
+  { id: 'e', t: 'Jueves 16:00', d: 4, h: 16, m: 0 },
+  { id: 'f', t: 'Viernes 15:00', d: 5, h: 15, m: 0 },
+  { id: 'g', t: 'Sábado 11:00', d: 6, h: 11, m: 0 },
+  { id: 'h', t: 'Martes 22:30', d: 2, h: 22, m: 30 }
+];
+function dd(n) { return (n < 10 ? '0' : '') + n; }
+class Component extends DCLogic {
+componentDidMount() { this.reloj = setInterval(() => this.setState({ tic: ((this.state && this.state.tic) || 0) + 1 }), 1000); }
+componentWillUnmount() { clearInterval(this.reloj); }
+ahora() {
+  const st = this.state || {};
+  const sim = SIMS.find(x => x.id === (st.sim || 'real'));
+  if (!sim || sim.id === 'real') {
+    const a = new Date(Date.now() - 3 * 3600 * 1000);
+    return { d: a.getUTCDay(), seg: a.getUTCHours() * 3600 + a.getUTCMinutes() * 60 + a.getUTCSeconds() };
+  }
+  const pas = Math.floor((Date.now() - (st.desde || Date.now())) / 1000);
+  return { d: sim.d, seg: (sim.h * 3600 + sim.m * 60 + (sim.s || 0) + pas) % 86400 };
+}
+renderVals() {
+const st = this.state || {};
+const { d, seg } = this.ahora();
+const h = Math.floor(seg / 3600);
+const finde = d === 0 || d === 6;
+let modo;
+if (!finde && seg < CORTE * 3600) modo = 'hoy';
+else if (!finde && h < REPARTO) modo = 'prep';
+else if (!finde && h < CIERRE) modo = 'reparto';
+else modo = 'prox';
+const prox = (d === 5 || d === 6 || (d === 0)) ? 'el lunes' : 'mañana';
+const sig = d === 5 ? 'el lunes' : 'mañana';
+const resta = Math.max(0, CORTE * 3600 - seg);
+const hh = dd(Math.floor(resta / 3600)), mm = dd(Math.floor(resta % 3600 / 60)), ss = dd(resta % 60);
+const verde = '#1f6f3f', bordo = '#800020';
+const T = {
+  hoy:     { fA: 'Pedí antes de las 11:00 y ', fB: 'despachamos hoy', fC: '', fColor: '#36d36a', bT: 'Despachamos hoy', bR: 'si comprás en las próximas', bC: bordo,
+             cT: 'Si comprás ahora', dA: 'Comprá en las próximas ', dB: Math.floor(resta / 3600) + ' h ' + Math.floor(resta % 3600 / 60) + ' min', dC: ' y lo despachamos hoy' },
+  prep:    { fA: '', fB: 'Preparando los despachos de hoy', fC: ' · salen desde las 14:00', fColor: '#d4af37', bT: 'Preparando los despachos de hoy', bR: '· tu compra sale ' + sig, bC: bordo,
+             cT: 'Si comprás ahora', dA: 'Estamos ', dB: 'preparando los despachos', dC: ' · tu compra sale ' + sig },
+  reparto: { fA: '', fB: 'Entregando en AMBA', fC: ' · hoy hasta las 21:00', fColor: '#36d36a', bT: 'Hoy estamos entregando', bR: '· tu compra sale ' + sig + ' a primera hora', bC: verde,
+             cT: 'Si comprás ahora', dA: 'Hoy estamos ', dB: 'entregando en AMBA', dC: ' · tu compra sale ' + sig },
+  prox:    { fA: 'Despachamos tu pedido ', fB: prox, fC: ' · pedí antes de las 11:00', fColor: '#d4af37', bT: 'Despachamos ' + prox, bR: '· pedí antes de las 11:00', bC: bordo,
+             cT: 'Si comprás ahora', dA: 'Comprá ahora y ', dB: 'lo despachamos ' + prox, dC: '' }
+}[modo];
+const salida = modo === 'hoy' ? 'Hoy' : (modo === 'prox' ? (prox === 'mañana' ? 'Mañana' : 'Lunes') : (d === 5 ? 'Lunes' : 'Mañana'));
+const llega = salida === 'Hoy' ? 'Hoy (CABA)' : salida + ' (CABA)';
+const dia = DIAS[d];
+return {
+  sims: SIMS.map(x => {
+    const on = (st.sim || 'real') === x.id;
+    return { t: x.t, borde: on ? '#800020' : '#ddd5cc', fondo: on ? '#800020' : '#fff', color: on ? '#fff' : '#141414',
+             ir: () => this.setState({ sim: x.id, desde: Date.now() }) };
+  }),
+  relojTxt: dia + ' ' + dd(h) + ':' + dd(Math.floor(seg % 3600 / 60)) + ':' + dd(seg % 60),
+  hh, mm, ss,
+  verReloj: modo === 'hoy' ? 'inline-flex' : 'none',
+  verChip: modo === 'hoy' ? 'inline-flex' : 'none',
+  verBarrita: modo === 'hoy' ? 'block' : 'none',
+  restaPct: (Math.min(1, resta / (3 * 3600)) * 100).toFixed(2) + '%',
+  franjaBorde: modo === 'prox' ? '#800020' : '#d4af37',
+  fA: T.fA, fB: T.fB, fC: T.fC, fColor: T.fColor,
+  bTitulo: T.bT, bResto: T.bR, bColor: T.bC,
+  cTitulo: T.cT,
+  pasos: [
+    { n: '1', t: 'Comprás', d: 'Hoy', fondo: '#141414', color: '#c9a227', dColor: '#141414' },
+    { n: '2', t: 'Despachamos', d: salida, fondo: '#800020', color: '#fff', dColor: salida === 'Hoy' ? verde : '#141414' },
+    { n: '3', t: 'Te llega', d: llega, fondo: salida === 'Hoy' ? verde : '#ede4da', color: salida === 'Hoy' ? '#fff' : '#141414', dColor: salida === 'Hoy' ? verde : '#141414' }
+  ],
+  cPie: 'Al resto del país llega en 3 a 6 días hábiles desde el despacho',
+  dTxtA: T.dA, dTxtB: T.dB, dTxtC: T.dC,
+  dFondo: modo === 'hoy' ? '#f3faf5' : '#fbf8f4',
+  dPunto: modo === 'hoy' ? '#36d36a' : '#c9a227'
+};
+}
+}
+</script>
+</body>
+</html>

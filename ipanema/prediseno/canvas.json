@@ -224,7 +224,7 @@
    "is_interactive": true
   },
   "C-Carrito.dc.html": {
-   "x": 2420,
+   "x": 2940,
    "y": 0,
    "w": 420,
    "h": 900,
@@ -238,6 +238,15 @@
    "w": 1280,
    "h": 780,
    "title": "Barra elegida: dragón minimalista (referencia)",
+   "page": "carrito",
+   "is_interactive": true
+  },
+  "Cuenta-regresiva.dc.html": {
+   "x": 0,
+   "y": 1040,
+   "w": 1280,
+   "h": 700,
+   "title": "Cuenta regresiva de despacho · elegí una (A, B, C o D)",
    "page": "carrito",
    "is_interactive": true
   }
@@ -399,7 +408,8 @@
   "Carrito-gratis.dc.html",
   "Carrito-vacio.dc.html",
   "C-Carrito.dc.html",
-  "Opciones-barra.dc.html"
+  "Opciones-barra.dc.html",
+  "Cuenta-regresiva.dc.html"
  ],
  "pages": [
   {
