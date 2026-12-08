@@ -1,0 +1,76 @@
+# Plan web nueva · basado en la competencia (08/12/2026)
+
+Competidores analizados: Platense Fit, Recoleta al Fallo, ProteViking (portada + una ficha de producto de cada uno).
+Orden acordado con el dueño: **1) diseño → 2) funciones → 3) legales.**
+
+## Qué hacen ellos que nosotros todavía no
+
+| Cosa | Platense | Recoleta | Viking | Drakofit hoy |
+|---|---|---|---|---|
+| Barra de anuncios arriba (envío, % transf., cuotas) | – | – | sí, rota | franja con contador |
+| "Tu zona / calculá tu envío" en el encabezado | sí | – | sí | – |
+| Nota y opiniones de compra verificada arriba | 4,9 · 41 | – | 4,9 · 62 + Google 5,0 · 480 | solo Google en el inicio |
+| Comprá por objetivo (ganar músculo, energía…) | – | – | sí | – |
+| Combos con "$X c/u" / "rinde 6 meses" | sí | sí | sí | – |
+| Ficha con pestañas (cómo tomarlo, info nutricional, preguntas, opiniones) | sí | larga | sí | pendiente |
+| Precio por medio de pago en tabla + "ahorrás $X" | sí | – | sí | parcial |
+| Comprar ahora (directo al pago) | sí | – | – | – |
+| Sin stock → "te avisamos por WhatsApp" | – | – | sí | sí (script actual) |
+| Regalo por monto / regalo en el carrito | – | regalo > $125.000 | e-books gratis | – |
+| "Agregá uno más y tenés envío gratis" en la ficha | – | sí | – | solo en carrito |
+| Suscripción / recompra con descuento | – | 15% OFF | – | – |
+| Guías / blog "aprendé a usar tus suplementos" | – | – | sí | – |
+| Bloque Instagram con reels | sí | sí | sí | – |
+| Marcas oficiales | sí (menú) | sí | sí | – |
+| Mayoristas | – | sí | sí | – |
+| Seguí tu pedido | – | sí | sí | – |
+| Sellos pago seguro / garantía en carrito | sí | – | sí | – |
+| Botón de arrepentimiento + Defensa del Consumidor | sí | – | sí | falta (legales) |
+
+Lo que ya tenemos y ellos no: barra del dragón en el carrito, voucher de despacho con hora real, cotizador + envío en el total, retiro en Caballito.
+
+## 1 · Diseño (front)
+
+Prioridad alta
+1. Ficha de producto compu (cuando el dueño diga): galería, nota + opiniones arriba, tabla de precios por medio de pago, "ahorrás $X", sabor/tamaño en botones, cotizador, voucher de despacho, íconos de confianza, pestañas, combos sugeridos, botón WhatsApp "¿Dudas? Te asesoramos".
+2. Versión celular de todo (barra fija abajo en la ficha: Agregar + WhatsApp).
+3. Barra de anuncios rotativa arriba (envío gratis · 15% transf. · 3 cuotas · despachamos hoy).
+4. "Calculá tu envío / tu zona" en el encabezado.
+5. Sellos en el carrito: pago seguro · productos originales · cambios y devoluciones.
+
+Prioridad media
+6. Comprá por objetivo (inicio).
+7. Stickers en combos: "$X c/u", "rinde X meses", "envío gratis".
+8. Franja "4,9 ★ · N opiniones" + tarjetas "Compró: producto" (usar `resenas.json`).
+9. Marcas oficiales (logos).
+10. Bloque Instagram con reels.
+11. Página 404, Seguí tu pedido, Preguntas frecuentes.
+
+Prioridad baja
+12. Guías / blog (sirve también para SEO).
+13. Mayoristas (página + formulario por WhatsApp).
+14. Mega menú con categorías + marcas.
+
+## 2 · Funciones
+
+1. Cuenta regresiva real (ya diseñada en el voucher).
+2. "Agregá $X y tenés envío gratis" también en la ficha.
+3. Regalo por monto (ej.: shaker o muestra desde cierto monto) — decide el dueño.
+4. Combos sugeridos / "llevá también" (creatina + proteína, shaker).
+5. Comprar ahora (directo al pago).
+6. "Quedan pocas unidades" solo con stock real (nada de contadores inventados).
+7. Pedido de opinión después de la compra para sumar reseñas verificadas.
+8. Precio por servicio ("$X por porción") — no lo tiene ninguno.
+9. Test "¿Qué suplemento me conviene?" que termina en WhatsApp — refuerza que asesoramos.
+10. Recompra: aviso cuando se le está por terminar el producto (evaluar app de suscripción de Tienda Nube).
+11. Captura de contacto suave (newsletter / primera compra), sin pop-ups invasivos.
+12. Checkout: colores de marca, mensaje en "compra confirmada", campos mínimos.
+
+## 3 · Legales (al final)
+- Botón de arrepentimiento, link a Defensa del Consumidor, data fiscal (QR) en el pie.
+
+## Datos de negocio para comparar (no son tareas de diseño)
+- Viking: envío gratis CABA desde $30.000 y país desde $90.000, 16% transf., 6 cuotas, llega hoy comprando antes de las 12.
+- Platense: 16% transf., envío gratis desde $130.000, 3 cuotas.
+- Recoleta: 20% efectivo/transf., envío gratis desde $149.999, 6 cuotas.
+- Drakofit: 15% transf., CABA desde $80.000, país desde $140.000, 3 cuotas.
