@@ -1,433 +1,444 @@
 {
- "v": 3,
- "attachments": {},
- "boards": {
-  "Encabezado-cel.dc.html": {
-   "h": 844,
-   "title": "Encabezado · celular",
-   "w": 390,
-   "x": 5020,
-   "y": 0,
-   "page": "anterior"
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Barra-dragon.dc.html": {
+      "h": 780,
+      "w": 760,
+      "x": 5960,
+      "y": 0
+    },
+    "C-Banner15.dc.html": {
+      "h": 200,
+      "page": "compu",
+      "title": "6 · Banner 15% OFF",
+      "w": 1280,
+      "x": 1440,
+      "y": 2945
+    },
+    "C-Beneficios.dc.html": {
+      "h": 92,
+      "page": "compu",
+      "title": "3 · Beneficios",
+      "w": 1280,
+      "x": 1440,
+      "y": 1324
+    },
+    "C-Carrito.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "carrito",
+      "title": "Pieza · panel del carrito",
+      "w": 420,
+      "x": 2940,
+      "y": 0
+    },
+    "C-Carrusel.dc.html": {
+      "h": 700,
+      "is_interactive": true,
+      "page": "carrusel",
+      "title": "Carrusel en vivo (pasa solo cada 5 s · flechas y puntitos funcionan)",
+      "w": 1580,
+      "x": 0,
+      "y": 0
+    },
+    "C-Categorias.dc.html": {
+      "h": 310,
+      "is_interactive": true,
+      "page": "compu",
+      "title": "4 · Categorías (carrusel · las flechas funcionan)",
+      "w": 1280,
+      "x": 1440,
+      "y": 1536
+    },
+    "C-Encabezado.dc.html": {
+      "h": 564,
+      "is_interactive": true,
+      "page": "compu",
+      "title": "1 · Encabezado (pasá el mouse por Categorías)",
+      "w": 1280,
+      "x": 1440,
+      "y": 0
+    },
+    "C-EncabezadoFijo.dc.html": {
+      "h": 66,
+      "page": "compu",
+      "title": "1b · Encabezado al bajar (aparece cuando scrolleás)",
+      "w": 1280,
+      "x": 1440,
+      "y": 590
+    },
+    "C-Local.dc.html": {
+      "h": 372,
+      "page": "compu",
+      "title": "8 · Visitanos en Caballito",
+      "w": 1280,
+      "x": 1440,
+      "y": 3805
+    },
+    "C-MasVendidos.dc.html": {
+      "h": 859,
+      "is_interactive": true,
+      "page": "compu",
+      "title": "5 · Tus favoritos (carrusel · las flechas funcionan)",
+      "w": 1280,
+      "x": 1440,
+      "y": 1966
+    },
+    "C-Pie.dc.html": {
+      "h": 290,
+      "page": "compu",
+      "title": "9 · Pie de página",
+      "w": 1280,
+      "x": 1440,
+      "y": 4297
+    },
+    "C-Portada.dc.html": {
+      "h": 524,
+      "page": "anterior",
+      "title": "Portada anterior (reemplazada por el carrusel)",
+      "w": 1280,
+      "x": 0,
+      "y": 3200
+    },
+    "C-Resenas.dc.html": {
+      "h": 420,
+      "is_interactive": true,
+      "page": "compu",
+      "title": "7 · Google Maps (las reseñas pasan solas hacia la derecha)",
+      "w": 1280,
+      "x": 1440,
+      "y": 3265
+    },
+    "Carrito-falta.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "carrito",
+      "title": "Carrito · te falta para el envío gratis (tocá + y − y cambiá la zona)",
+      "w": 420,
+      "x": 0,
+      "y": 0
+    },
+    "Carrito-gratis.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "carrito",
+      "title": "Carrito · envío gratis alcanzado (llamas)",
+      "w": 420,
+      "x": 520,
+      "y": 0
+    },
+    "Carrito-vacio.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "carrito",
+      "title": "Carrito · vacío",
+      "w": 420,
+      "x": 1040,
+      "y": 0
+    },
+    "Cuenta-regresiva.dc.html": {
+      "h": 700,
+      "is_interactive": true,
+      "page": "carrito",
+      "title": "Cuenta regresiva de despacho · elegí una (A, B, C o D)",
+      "w": 1280,
+      "x": 0,
+      "y": 1040
+    },
+    "Encabezado-cel.dc.html": {
+      "h": 844,
+      "page": "anterior",
+      "title": "Encabezado · celular",
+      "w": 390,
+      "x": 5020,
+      "y": 0
+    },
+    "Encabezado-compu.dc.html": {
+      "h": 560,
+      "is_interactive": true,
+      "page": "anterior",
+      "title": "Encabezado · compu (Categorías se abre al pasar el mouse)",
+      "w": 1280,
+      "x": 3660,
+      "y": 0
+    },
+    "Ficha.dc.html": {
+      "expand": "fill",
+      "h": 1600,
+      "page": "anterior",
+      "title": "Ficha de producto · compu",
+      "w": 1280,
+      "x": 1830,
+      "y": 0
+    },
+    "Inicio-cel.dc.html": {
+      "h": 2900,
+      "page": "anterior",
+      "title": "Inicio · celular",
+      "w": 390,
+      "x": 1360,
+      "y": 0
+    },
+    "Listado-cel.dc.html": {
+      "h": 1450,
+      "page": "anterior",
+      "title": "Listado · celular",
+      "w": 390,
+      "x": 3190,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 2850,
+      "page": "anterior",
+      "title": "Inicio · compu",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "Menu-cel.dc.html": {
+      "h": 844,
+      "page": "anterior",
+      "title": "Menú abierto · celular",
+      "w": 390,
+      "x": 5490,
+      "y": 0
+    },
+    "Opciones-barra.dc.html": {
+      "h": 780,
+      "is_interactive": true,
+      "page": "carrito",
+      "title": "Barra elegida: dragón minimalista (referencia)",
+      "w": 1280,
+      "x": 1560,
+      "y": 0
+    },
+    "Scroll-compu.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "compu",
+      "title": "Probá el scroll y tocá el carrito · bajá adentro de este recuadro",
+      "w": 1280,
+      "x": 3440,
+      "y": 0
+    },
+    "Slide-1.dc.html": {
+      "h": 700,
+      "page": "carrusel",
+      "title": "Imagen 1 · Despachamos hoy (caja con productos)",
+      "w": 1580,
+      "x": 0,
+      "y": 1060
+    },
+    "Slide-2.dc.html": {
+      "h": 700,
+      "page": "carrusel",
+      "title": "Imagen 2 · 15% OFF",
+      "w": 1580,
+      "x": 1660,
+      "y": 1060
+    },
+    "Slide-3.dc.html": {
+      "h": 700,
+      "page": "carrusel",
+      "title": "Imagen 3 · Te asesoramos por chat",
+      "w": 1580,
+      "x": 3320,
+      "y": 1060
+    },
+    "Todo-compu.dc.html": {
+      "h": 3380,
+      "is_interactive": true,
+      "page": "compu",
+      "title": "TODO · Inicio completo (se arma con las partes)",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    }
   },
-  "Encabezado-compu.dc.html": {
-   "h": 560,
-   "title": "Encabezado · compu (Categorías se abre al pasar el mouse)",
-   "w": 1280,
-   "x": 3660,
-   "y": 0,
-   "is_interactive": true,
-   "page": "anterior"
+  "createdOnFiles": {
+    "at": "2026-12-04T12:00:00Z",
+    "v": 1
   },
-  "Ficha.dc.html": {
-   "expand": "fill",
-   "h": 1600,
-   "title": "Ficha de producto · compu",
-   "w": 1280,
-   "x": 1830,
-   "y": 0,
-   "page": "anterior"
+  "designSystems": [],
+  "launch": {
+    "page": "compu",
+    "view": "canvas"
   },
-  "Inicio-cel.dc.html": {
-   "h": 2900,
-   "title": "Inicio · celular",
-   "w": 390,
-   "x": 1360,
-   "y": 0,
-   "page": "anterior"
+  "noteOrder": [
+    "titulo",
+    "guia",
+    "pendiente",
+    "titulo-enc",
+    "enc-idea",
+    "t-todo",
+    "t-partes",
+    "como",
+    "t-carr",
+    "t-imgs",
+    "necesito",
+    "portada-carr"
+  ],
+  "notes": {
+    "como": {
+      "fill": "teal",
+      "page": "compu",
+      "size": 24,
+      "text": "Cómo funciona:\n• A la izquierda está la página entera (TODO).\n• A la derecha, cada parte por separado, en orden.\n• Comentá o editá cualquier parte y el TODO cambia solo.\n• Cuando cerremos la compu, armamos el celular igual.",
+      "w": 560,
+      "x": 2800,
+      "y": 0
+    },
+    "enc-idea": {
+      "fill": "teal",
+      "page": "anterior",
+      "size": 24,
+      "text": "Misma estructura que la web publicada, en versión clara:\n1. Franja negra: el contador de despacho (igual que hoy).\n2. Franja blanca: logo, buscador grande, cuenta y carrito.\n3. Franja bordó: botón dorado CATEGORÍAS + las mismas páginas de hoy.\nDónde estamos e Instagram pasan a la derecha de la franja bordó (en celular, al menú) para que el encabezado ocupe menos alto.",
+      "w": 620,
+      "x": 3660,
+      "y": 680
+    },
+    "guia": {
+      "fill": "teal",
+      "page": "anterior",
+      "size": 24,
+      "text": "Idea del diseño:\n• Fondo blanco y mucho aire: los productos son los protagonistas.\n• La identidad sigue: logo con dragón bordó, bordó en botones y precios con transferencia, negro en la franja de arriba y el pie, dorado en detalles finos.\n• Mismas letras que hoy: Oswald para títulos, Inter para textos.\n• Precios y productos son reales (03/12/2026).",
+      "w": 620,
+      "x": 0,
+      "y": 2990
+    },
+    "necesito": {
+      "fill": "orange",
+      "page": "carrusel",
+      "size": 24,
+      "text": "Datos confirmados:\n• Envío gratis: CABA desde $80.000, todo el país desde $140.000.\n• 3 cuotas sin interés.\n\nPendiente (opcional):\n1. Magnesio Star sin fondo (hoy uso un recorte mío).\n2. Foto de la caja real con la que despachan.\n3. ¿Regalás algo con la compra?\n4. Números para mostrar: pedidos por mes, clientes, etc.",
+      "w": 760,
+      "x": 1660,
+      "y": 0
+    },
+    "pendiente": {
+      "fill": "orange",
+      "page": "anterior",
+      "size": 24,
+      "text": "Para decidir después:\n• Foto o video propio para la portada (hoy uso fotos de productos).\n• Qué categorías van en el menú de arriba.\n• Si sumamos el bloque de reseñas de Google y el mapa del local.",
+      "w": 580,
+      "x": 700,
+      "y": 2990
+    },
+    "portada-carr": {
+      "fill": "orange",
+      "page": "compu",
+      "size": 24,
+      "text": "2 · Portada → ahora es el CARRUSEL (3 imágenes que pasan solas).\nPara editarlo andá a la página «Portada · carrusel». Lo que cambies ahí se ve acá en el TODO.",
+      "w": 1280,
+      "x": 1440,
+      "y": 700
+    },
+    "t-carr": {
+      "kind": "title1",
+      "maxW": 3200,
+      "page": "carrusel",
+      "text": "Portada en carrusel · 1580 × 700",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t-imgs": {
+      "kind": "title1",
+      "maxW": 4900,
+      "page": "carrusel",
+      "text": "Cada imagen por separado (editá el carrusel y cambian solas)",
+      "w": 240,
+      "x": 0,
+      "y": 820
+    },
+    "t-partes": {
+      "kind": "title1",
+      "maxW": 1280,
+      "page": "compu",
+      "text": "Las partes (editá acá y el TODO se actualiza)",
+      "w": 240,
+      "x": 1440,
+      "y": -300
+    },
+    "t-todo": {
+      "kind": "title1",
+      "maxW": 1280,
+      "page": "compu",
+      "text": "Inicio · compu",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "titulo": {
+      "kind": "title1",
+      "maxW": 3580,
+      "page": "anterior",
+      "text": "Drakofit · web nueva en Ipanema (fondo blanco)",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "titulo-enc": {
+      "kind": "title1",
+      "maxW": 2220,
+      "page": "anterior",
+      "text": "Encabezado · propuesta",
+      "w": 240,
+      "x": 3660,
+      "y": -300
+    }
   },
-  "Listado-cel.dc.html": {
-   "h": 1450,
-   "title": "Listado · celular",
-   "w": 390,
-   "x": 3190,
-   "y": 0,
-   "page": "anterior"
-  },
-  "Main.dc.html": {
-   "expand": "fill",
-   "h": 2850,
-   "title": "Inicio · compu",
-   "w": 1280,
-   "x": 0,
-   "y": 0,
-   "page": "anterior"
-  },
-  "Menu-cel.dc.html": {
-   "h": 844,
-   "title": "Menú abierto · celular",
-   "w": 390,
-   "x": 5490,
-   "y": 0,
-   "page": "anterior"
-  },
-  "Todo-compu.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1280,
-   "h": 3380,
-   "title": "TODO · Inicio completo (se arma con las partes)",
-   "page": "compu",
-   "is_interactive": true
-  },
-  "C-Encabezado.dc.html": {
-   "x": 1440,
-   "y": 0,
-   "w": 1280,
-   "h": 564,
-   "title": "1 · Encabezado (pasá el mouse por Categorías)",
-   "page": "compu",
-   "is_interactive": true
-  },
-  "C-Portada.dc.html": {
-   "x": 0,
-   "y": 3200,
-   "w": 1280,
-   "h": 524,
-   "title": "Portada anterior (reemplazada por el carrusel)",
-   "page": "anterior"
-  },
-  "C-Beneficios.dc.html": {
-   "x": 1440,
-   "y": 1324,
-   "w": 1280,
-   "h": 92,
-   "title": "3 · Beneficios",
-   "page": "compu"
-  },
-  "C-Categorias.dc.html": {
-   "x": 1440,
-   "y": 1536,
-   "w": 1280,
-   "h": 310,
-   "title": "4 · Categorías (carrusel · las flechas funcionan)",
-   "page": "compu",
-   "is_interactive": true
-  },
-  "C-MasVendidos.dc.html": {
-   "x": 1440,
-   "y": 1966,
-   "w": 1280,
-   "h": 859,
-   "title": "5 · Tus favoritos (carrusel · las flechas funcionan)",
-   "page": "compu",
-   "is_interactive": true
-  },
-  "C-Banner15.dc.html": {
-   "x": 1440,
-   "y": 2945,
-   "w": 1280,
-   "h": 200,
-   "title": "6 · Banner 15% OFF",
-   "page": "compu"
-  },
-  "C-Resenas.dc.html": {
-   "x": 1440,
-   "y": 3265,
-   "w": 1280,
-   "h": 420,
-   "title": "7 · Google Maps (las reseñas pasan solas hacia la derecha)",
-   "page": "compu",
-   "is_interactive": true
-  },
-  "C-Local.dc.html": {
-   "x": 1440,
-   "y": 3805,
-   "w": 1280,
-   "h": 372,
-   "title": "8 · Visitanos en Caballito",
-   "page": "compu"
-  },
-  "C-Pie.dc.html": {
-   "x": 1440,
-   "y": 4297,
-   "w": 1280,
-   "h": 290,
-   "title": "9 · Pie de página",
-   "page": "compu"
-  },
-  "C-Carrusel.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1580,
-   "h": 700,
-   "title": "Carrusel en vivo (pasa solo cada 5 s · flechas y puntitos funcionan)",
-   "page": "carrusel",
-   "is_interactive": true
-  },
-  "Slide-1.dc.html": {
-   "x": 0,
-   "y": 1060,
-   "w": 1580,
-   "h": 700,
-   "title": "Imagen 1 · Despachamos hoy (caja con productos)",
-   "page": "carrusel"
-  },
-  "Slide-2.dc.html": {
-   "x": 1660,
-   "y": 1060,
-   "w": 1580,
-   "h": 700,
-   "title": "Imagen 2 · 15% OFF",
-   "page": "carrusel"
-  },
-  "Slide-3.dc.html": {
-   "x": 3320,
-   "y": 1060,
-   "w": 1580,
-   "h": 700,
-   "title": "Imagen 3 · Te asesoramos por chat",
-   "page": "carrusel"
-  },
-  "C-EncabezadoFijo.dc.html": {
-   "x": 1440,
-   "y": 590,
-   "w": 1280,
-   "h": 66,
-   "title": "1b · Encabezado al bajar (aparece cuando scrolleás)",
-   "page": "compu"
-  },
-  "Scroll-compu.dc.html": {
-   "x": 3440,
-   "y": 0,
-   "w": 1280,
-   "h": 900,
-   "title": "Probá el scroll y tocá el carrito · bajá adentro de este recuadro",
-   "page": "compu",
-   "is_interactive": true
-  },
-  "Carrito-falta.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 420,
-   "h": 900,
-   "title": "Carrito · te falta para el envío gratis (tocá + y − y cambiá la zona)",
-   "page": "carrito",
-   "is_interactive": true
-  },
-  "Carrito-gratis.dc.html": {
-   "x": 520,
-   "y": 0,
-   "w": 420,
-   "h": 900,
-   "title": "Carrito · envío gratis alcanzado (llamas)",
-   "page": "carrito",
-   "is_interactive": true
-  },
-  "Carrito-vacio.dc.html": {
-   "x": 1040,
-   "y": 0,
-   "w": 420,
-   "h": 900,
-   "title": "Carrito · vacío",
-   "page": "carrito",
-   "is_interactive": true
-  },
-  "C-Carrito.dc.html": {
-   "x": 2940,
-   "y": 0,
-   "w": 420,
-   "h": 900,
-   "title": "Pieza · panel del carrito",
-   "page": "carrito",
-   "is_interactive": true
-  },
-  "Opciones-barra.dc.html": {
-   "x": 1560,
-   "y": 0,
-   "w": 1280,
-   "h": 780,
-   "title": "Barra elegida: dragón minimalista (referencia)",
-   "page": "carrito",
-   "is_interactive": true
-  },
-  "Cuenta-regresiva.dc.html": {
-   "x": 0,
-   "y": 1040,
-   "w": 1280,
-   "h": 700,
-   "title": "Cuenta regresiva de despacho · elegí una (A, B, C o D)",
-   "page": "carrito",
-   "is_interactive": true
-  }
- },
- "createdOnFiles": {
-  "at": "2026-12-04T12:00:00Z",
-  "v": 1
- },
- "designSystems": [],
- "launch": {
-  "view": "canvas",
-  "page": "compu"
- },
- "noteOrder": [
-  "titulo",
-  "guia",
-  "pendiente",
-  "titulo-enc",
-  "enc-idea",
-  "t-todo",
-  "t-partes",
-  "como",
-  "t-carr",
-  "t-imgs",
-  "necesito",
-  "portada-carr"
- ],
- "notes": {
-  "enc-idea": {
-   "fill": "teal",
-   "size": 24,
-   "text": "Misma estructura que la web publicada, en versión clara:\n1. Franja negra: el contador de despacho (igual que hoy).\n2. Franja blanca: logo, buscador grande, cuenta y carrito.\n3. Franja bordó: botón dorado CATEGORÍAS + las mismas páginas de hoy.\nDónde estamos e Instagram pasan a la derecha de la franja bordó (en celular, al menú) para que el encabezado ocupe menos alto.",
-   "w": 620,
-   "x": 3660,
-   "y": 680,
-   "page": "anterior"
-  },
-  "guia": {
-   "fill": "teal",
-   "size": 24,
-   "text": "Idea del diseño:\n• Fondo blanco y mucho aire: los productos son los protagonistas.\n• La identidad sigue: logo con dragón bordó, bordó en botones y precios con transferencia, negro en la franja de arriba y el pie, dorado en detalles finos.\n• Mismas letras que hoy: Oswald para títulos, Inter para textos.\n• Precios y productos son reales (03/12/2026).",
-   "w": 620,
-   "x": 0,
-   "y": 2990,
-   "page": "anterior"
-  },
-  "pendiente": {
-   "fill": "orange",
-   "size": 24,
-   "text": "Para decidir después:\n• Foto o video propio para la portada (hoy uso fotos de productos).\n• Qué categorías van en el menú de arriba.\n• Si sumamos el bloque de reseñas de Google y el mapa del local.",
-   "w": 580,
-   "x": 700,
-   "y": 2990,
-   "page": "anterior"
-  },
-  "titulo": {
-   "kind": "title1",
-   "maxW": 3580,
-   "text": "Drakofit · web nueva en Ipanema (fondo blanco)",
-   "w": 240,
-   "x": 0,
-   "y": -300,
-   "page": "anterior"
-  },
-  "titulo-enc": {
-   "kind": "title1",
-   "maxW": 2220,
-   "text": "Encabezado · propuesta",
-   "w": 240,
-   "x": 3660,
-   "y": -300,
-   "page": "anterior"
-  },
-  "t-todo": {
-   "kind": "title1",
-   "text": "Inicio · compu",
-   "x": 0,
-   "y": -300,
-   "maxW": 1280,
-   "page": "compu"
-  },
-  "t-partes": {
-   "kind": "title1",
-   "text": "Las partes (editá acá y el TODO se actualiza)",
-   "x": 1440,
-   "y": -300,
-   "maxW": 1280,
-   "page": "compu"
-  },
-  "como": {
-   "fill": "teal",
-   "size": 24,
-   "w": 560,
-   "x": 2800,
-   "y": 0,
-   "page": "compu",
-   "text": "Cómo funciona:\n• A la izquierda está la página entera (TODO).\n• A la derecha, cada parte por separado, en orden.\n• Comentá o editá cualquier parte y el TODO cambia solo.\n• Cuando cerremos la compu, armamos el celular igual."
-  },
-  "t-carr": {
-   "kind": "title1",
-   "text": "Portada en carrusel · 1580 × 700",
-   "x": 0,
-   "y": -300,
-   "maxW": 3200,
-   "page": "carrusel"
-  },
-  "t-imgs": {
-   "kind": "title1",
-   "text": "Cada imagen por separado (editá el carrusel y cambian solas)",
-   "x": 0,
-   "y": 820,
-   "maxW": 4900,
-   "page": "carrusel"
-  },
-  "necesito": {
-   "fill": "orange",
-   "size": 24,
-   "w": 760,
-   "x": 1660,
-   "y": 0,
-   "page": "carrusel",
-   "text": "Datos confirmados:\n• Envío gratis: CABA desde $80.000, todo el país desde $140.000.\n• 3 cuotas sin interés.\n\nPendiente (opcional):\n1. Magnesio Star sin fondo (hoy uso un recorte mío).\n2. Foto de la caja real con la que despachan.\n3. ¿Regalás algo con la compra?\n4. Números para mostrar: pedidos por mes, clientes, etc."
-  },
-  "portada-carr": {
-   "fill": "orange",
-   "size": 24,
-   "w": 1280,
-   "x": 1440,
-   "y": 700,
-   "page": "compu",
-   "text": "2 · Portada → ahora es el CARRUSEL (3 imágenes que pasan solas).\nPara editarlo andá a la página «Portada · carrusel». Lo que cambies ahí se ve acá en el TODO."
-  }
- },
- "order": [
-  "Main.dc.html",
-  "Inicio-cel.dc.html",
-  "Ficha.dc.html",
-  "Listado-cel.dc.html",
-  "Encabezado-compu.dc.html",
-  "Encabezado-cel.dc.html",
-  "Menu-cel.dc.html",
-  "Todo-compu.dc.html",
-  "C-Encabezado.dc.html",
-  "C-Portada.dc.html",
-  "C-Beneficios.dc.html",
-  "C-Categorias.dc.html",
-  "C-MasVendidos.dc.html",
-  "C-Banner15.dc.html",
-  "C-Resenas.dc.html",
-  "C-Local.dc.html",
-  "C-Pie.dc.html",
-  "C-Carrusel.dc.html",
-  "Slide-1.dc.html",
-  "Slide-2.dc.html",
-  "Slide-3.dc.html",
-  "C-EncabezadoFijo.dc.html",
-  "Scroll-compu.dc.html",
-  "Carrito-falta.dc.html",
-  "Carrito-gratis.dc.html",
-  "Carrito-vacio.dc.html",
-  "C-Carrito.dc.html",
-  "Opciones-barra.dc.html",
-  "Cuenta-regresiva.dc.html"
- ],
- "pages": [
-  {
-   "id": "compu",
-   "name": "Compu"
-  },
-  {
-   "id": "carrito",
-   "name": "Carrito"
-  },
-  {
-   "id": "carrusel",
-   "name": "Portada · carrusel"
-  },
-  {
-   "id": "anterior",
-   "name": "Primer borrador"
-  }
- ],
- "title": "Drakofit web nueva · prediseño"
+  "order": [
+    "Main.dc.html",
+    "Inicio-cel.dc.html",
+    "Ficha.dc.html",
+    "Listado-cel.dc.html",
+    "Encabezado-compu.dc.html",
+    "Encabezado-cel.dc.html",
+    "Menu-cel.dc.html",
+    "Todo-compu.dc.html",
+    "C-Encabezado.dc.html",
+    "C-Portada.dc.html",
+    "C-Beneficios.dc.html",
+    "C-Categorias.dc.html",
+    "C-MasVendidos.dc.html",
+    "C-Banner15.dc.html",
+    "C-Resenas.dc.html",
+    "C-Local.dc.html",
+    "C-Pie.dc.html",
+    "C-Carrusel.dc.html",
+    "Slide-1.dc.html",
+    "Slide-2.dc.html",
+    "Slide-3.dc.html",
+    "C-EncabezadoFijo.dc.html",
+    "Scroll-compu.dc.html",
+    "Carrito-falta.dc.html",
+    "Carrito-gratis.dc.html",
+    "Carrito-vacio.dc.html",
+    "C-Carrito.dc.html",
+    "Opciones-barra.dc.html",
+    "Cuenta-regresiva.dc.html",
+    "Barra-dragon.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "compu",
+      "name": "Compu"
+    },
+    {
+      "id": "carrito",
+      "name": "Carrito"
+    },
+    {
+      "id": "carrusel",
+      "name": "Portada · carrusel"
+    },
+    {
+      "id": "anterior",
+      "name": "Primer borrador"
+    }
+  ],
+  "title": "Drakofit web nueva · prediseño"
 }
