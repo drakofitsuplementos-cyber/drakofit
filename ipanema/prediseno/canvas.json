@@ -240,6 +240,15 @@
    "title": "Pieza · panel del carrito",
    "page": "carrito",
    "is_interactive": true
+  },
+  "Opciones-barra.dc.html": {
+   "x": 0,
+   "y": 1040,
+   "w": 1280,
+   "h": 880,
+   "title": "Barra del dragón · elegí una opción (A, B, C o D)",
+   "page": "carrito",
+   "is_interactive": true
   }
  },
  "createdOnFiles": {
@@ -399,7 +408,8 @@
   "Carrito-gratis.dc.html",
   "Carrito-vacio.dc.html",
   "Barra-dragon.dc.html",
-  "C-Carrito.dc.html"
+  "C-Carrito.dc.html",
+  "Opciones-barra.dc.html"
  ],
  "pages": [
   {
