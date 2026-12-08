@@ -255,6 +255,42 @@
       "w": 1280,
       "x": 0,
       "y": 0
+    },
+    "Web-navegable.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 900,
+      "title": "1 · Navegá como cliente: bajá con la rueda adentro y tocá el carrito",
+      "page": "web",
+      "is_interactive": true
+    },
+    "Web-carrito.dc.html": {
+      "x": 0,
+      "y": 1060,
+      "w": 1420,
+      "h": 1020,
+      "title": "2 · El carrito en sus 3 estados (se puede tocar: + / −, zona, código postal)",
+      "page": "web",
+      "is_interactive": true
+    },
+    "Web-inicio.dc.html": {
+      "x": 1560,
+      "y": 0,
+      "w": 1280,
+      "h": 3380,
+      "title": "3 · El inicio entero de arriba a abajo (ideal para comentar cada parte)",
+      "page": "web",
+      "is_interactive": true
+    },
+    "C-Despacho.dc.html": {
+      "x": 3460,
+      "y": 0,
+      "w": 388,
+      "h": 150,
+      "title": "Pieza · voucher de despacho (va dentro del carrito)",
+      "page": "carrito",
+      "is_interactive": true
     }
   },
   "createdOnFiles": {
@@ -263,7 +299,7 @@
   },
   "designSystems": [],
   "launch": {
-    "page": "compu",
+    "page": "web",
     "view": "canvas"
   },
   "noteOrder": [
@@ -278,7 +314,8 @@
     "t-carr",
     "t-imgs",
     "necesito",
-    "portada-carr"
+    "portada-carr",
+    "web-guia"
   ],
   "notes": {
     "como": {
@@ -388,9 +425,21 @@
       "w": 240,
       "x": 3660,
       "y": -300
+    },
+    "web-guia": {
+      "fill": "teal",
+      "page": "web",
+      "size": 24,
+      "text": "Así va a ver la web el cliente.\n• Para comentar: elegí la herramienta de comentario y tocá cualquier parte.\n• Lo que cambiemos en las otras páginas se actualiza acá solo.\n• Falta: ficha de producto y celular (más adelante).",
+      "w": 620,
+      "x": 2980,
+      "y": 0
     }
   },
   "order": [
+    "Web-navegable.dc.html",
+    "Web-carrito.dc.html",
+    "Web-inicio.dc.html",
     "Main.dc.html",
     "Inicio-cel.dc.html",
     "Ficha.dc.html",
@@ -420,9 +469,14 @@
     "C-Carrito.dc.html",
     "Opciones-barra.dc.html",
     "Cuenta-regresiva.dc.html",
-    "Barra-dragon.dc.html"
+    "Barra-dragon.dc.html",
+    "C-Despacho.dc.html"
   ],
   "pages": [
+    {
+      "id": "web",
+      "name": "Web completa"
+    },
     {
       "id": "compu",
       "name": "Compu"

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Pieza · voucher de despacho</title><script src="./support.js"></script></head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@keyframes cdParpa{50%{opacity:.35}}
+@keyframes cdOnda{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+.cd-seg{animation:cdParpa 1s steps(2,start) infinite}
+.cd-pulso{position:absolute;inset:0;border-radius:50%;border:2px solid #c9a227;animation:cdOnda 1.8s ease-out infinite;pointer-events:none}
+</style>
+</helmet>
+<div style="box-sizing: border-box; width: 100%; padding: 14px 14px 12px; border: 1px solid #ece6df; border-radius: 12px; background: #fff; color: #141414; font-family: Inter, Arial, sans-serif; line-height: 1.4">
+  <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px">
+    <span style="font-size: 12px; font-weight: 600; color: #4a4540; flex: 1">{{ titulo }}</span>
+    <span style="display: {{ verChip }}; align-items: center; gap: 2px; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 12.5px; font-weight: 600">
+      <span style="background: #141414; color: #d4af37; border-radius: 4px; padding: 1px 5px">{{ hh }}</span>:<span style="background: #141414; color: #d4af37; border-radius: 4px; padding: 1px 5px">{{ mm }}</span>:<span class="cd-seg" style="background: #141414; color: #d4af37; border-radius: 4px; padding: 1px 5px">{{ ss }}</span>
+    </span>
+  </div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; position: relative">
+    <div style="position: absolute; left: 16.6%; right: 16.6%; top: 13px; height: 2px; background: linear-gradient(90deg, #800020, #c9a227 50%, #ece6df 50%)"></div>
+    <sc-for list="{{ pasos }}" as="p" hint-placeholder-count="3">
+      <div style="position: relative; text-align: center; font-family: Oswald, 'Arial Narrow', Arial, sans-serif">
+        <span style="position: relative; display: grid; place-items: center; width: 26px; height: 26px; margin: 0 auto 7px; border-radius: 50%; background: {{ p.fondo }}; color: #141414; font-size: 13px; font-weight: 600; box-shadow: {{ p.anillo }}">{{ p.n }}<span class="cd-pulso" style="display: {{ p.pulso }}"></span></span>
+        <span style="display: block; font-size: 14px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: #141414; line-height: 1.15">{{ p.t }}</span>
+        <span style="display: block; margin-top: 2px; font-family: Inter, Arial, sans-serif; font-size: 11.5px; font-weight: 600; color: {{ p.dColor }}">{{ p.d }}</span>
+      </div>
+    </sc-for>
+  </div>
+  <span style="display: block; margin-top: 10px; padding-top: 8px; border-top: 1px dashed #ece6df; font-size: 11px; color: #6b665f; text-align: center">Llegada en CABA · al resto del país, 3 a 6 días hábiles desde el despacho</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":388,"height":150}}'>
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const CORTE = 11;
+function dd(n) { return (n < 10 ? '0' : '') + n; }
+class Component extends DCLogic {
+componentDidMount() { this.reloj = setInterval(() => this.setState({ tic: ((this.state && this.state.tic) || 0) + 1 }), 1000); }
+componentWillUnmount() { clearInterval(this.reloj); }
+renderVals() {
+const a = new Date(Date.now() - 3 * 3600 * 1000);
+const d = a.getUTCDay();
+const seg = a.getUTCHours() * 3600 + a.getUTCMinutes() * 60 + a.getUTCSeconds();
+const hoy = d !== 0 && d !== 6 && seg < CORTE * 3600;
+const resta = Math.max(0, CORTE * 3600 - seg);
+const habil = x => { do { x = (x + 1) % 7; } while (x === 0 || x === 6); return x; };
+const nombre = x => { const df = (x - d + 7) % 7; return df === 0 ? 'Hoy' : df === 1 ? 'Mañana' : DIAS[x].charAt(0).toUpperCase() + DIAS[x].slice(1); };
+const diaSale = hoy ? d : habil(d);
+const salida = nombre(diaSale);
+const llega = salida + ' / ' + nombre(habil(diaSale)).toLowerCase();
+const gris = salida === 'Hoy' ? '#141414' : '#6b665f';
+return {
+  titulo: hoy ? 'Si comprás ahora, sale hoy' : 'Si comprás ahora',
+  verChip: hoy ? 'inline-flex' : 'none',
+  hh: dd(Math.floor(resta / 3600)), mm: dd(Math.floor(resta % 3600 / 60)), ss: dd(resta % 60),
+  pasos: [
+    { n: '1', t: 'Comprás', d: 'Hoy', fondo: '#c9a227', dColor: '#141414', anillo: '0 0 0 3px #f6ecc8', pulso: 'block' },
+    { n: '2', t: 'Despachamos', d: salida, fondo: '#e3c766', dColor: gris, anillo: 'none', pulso: 'none' },
+    { n: '3', t: 'Te llega', d: llega, fondo: '#f3e4ae', dColor: gris, anillo: 'none', pulso: 'none' }
+  ]
+};
+}
+}
+</script>
+</body>
+</html>
