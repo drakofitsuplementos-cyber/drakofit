@@ -12,7 +12,7 @@ body{margin:0}
 .cr-seg{animation:crParpa 1s steps(2,start) infinite}
 .cr-punto{animation:crLatido 1.6s ease-in-out infinite}
 @keyframes crOnda{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.9);opacity:0}}
-.cr-pulso{position:absolute;inset:0;border-radius:50%;border:2px solid #800020;animation:crOnda 1.8s ease-out infinite;pointer-events:none}
+.cr-pulso{position:absolute;inset:0;border-radius:50%;border:2px solid #c9a227;animation:crOnda 1.8s ease-out infinite;pointer-events:none}
 .cr-sim{transition:background .15s,color .15s,border-color .15s}
 .cr-sim:hover{border-color:#800020}
 </style>
@@ -79,13 +79,13 @@ body{margin:0}
         <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px">
           <span style="font-size: 12px; font-weight: 600; color: #4a4540; flex: 1">{{ cTitulo }}</span>
           <span style="display: {{ verChip }}; align-items: center; gap: 2px; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 12.5px; font-weight: 600">
-            <span style="background: #800020; color: #fff; border-radius: 4px; padding: 1px 5px">{{ hh }}</span>:<span style="background: #800020; color: #fff; border-radius: 4px; padding: 1px 5px">{{ mm }}</span>:<span class="cr-seg" style="background: #800020; color: #fff; border-radius: 4px; padding: 1px 5px">{{ ss }}</span>
+            <span style="background: #141414; color: #d4af37; border-radius: 4px; padding: 1px 5px">{{ hh }}</span>:<span style="background: #141414; color: #d4af37; border-radius: 4px; padding: 1px 5px">{{ mm }}</span>:<span class="cr-seg" style="background: #141414; color: #d4af37; border-radius: 4px; padding: 1px 5px">{{ ss }}</span>
           </span>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; position: relative">
           <div style="position: absolute; left: 16.6%; right: 16.6%; top: 13px; height: 2px; background: linear-gradient(90deg, #800020, #c9a227 50%, #ece6df 50%)"></div>
           <sc-for list="{{ pasos }}" as="p" hint-placeholder-count="3">
-            <div style="position: relative; text-align: center">
+            <div style="position: relative; text-align: center; font-size: 15px; font-family: Oswald, 'Arial Narrow', Arial, sans-serif">
               <span style="position: relative; display: grid; place-items: center; width: 26px; height: 26px; margin: 0 auto 7px; border-radius: 50%; background: {{ p.fondo }}; color: {{ p.color }}; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 13px; font-weight: 600; box-shadow: {{ p.anillo }}">{{ p.n }}<span class="cr-pulso" style="display: {{ p.pulso }}"></span></span>
               <span style="display: block; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: {{ p.tColor }}; line-height: 1.15">{{ p.t }}</span>
               <span style="display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; color: {{ p.dColor }}">{{ p.d }}</span>
@@ -190,9 +190,9 @@ return {
   bTitulo: T.bT, bResto: T.bR, bColor: T.bC,
   cTitulo: T.cT,
   pasos: [
-    { n: '1', t: 'Comprás', d: 'Hoy', fondo: '#800020', color: '#fff', tColor: '#800020', dColor: '#800020', anillo: '0 0 0 3px #f3dde2', pulso: 'block' },
-    { n: '2', t: 'Despachamos', d: salida, fondo: '#141414', color: '#c9a227', tColor: '#141414', dColor: salida === 'Hoy' ? verde : '#6b665f', anillo: 'none', pulso: 'none' },
-    { n: '3', t: 'Te llega', d: llega, fondo: salida === 'Hoy' ? verde : '#ede4da', color: salida === 'Hoy' ? '#fff' : '#141414', tColor: '#141414', dColor: salida === 'Hoy' ? verde : '#6b665f', anillo: 'none', pulso: 'none' }
+    { n: '1', t: 'Comprás', d: 'Hoy', fondo: '#c9a227', color: '#141414', tColor: '#141414', dColor: '#141414', anillo: '0 0 0 3px #f6ecc8', pulso: 'block' },
+    { n: '2', t: 'Despachamos', d: salida, fondo: '#e3c766', color: '#141414', tColor: '#141414', dColor: salida === 'Hoy' ? '#141414' : '#6b665f', anillo: 'none', pulso: 'none' },
+    { n: '3', t: 'Te llega', d: llega, fondo: '#f3e4ae', color: '#141414', tColor: '#141414', dColor: salida === 'Hoy' ? '#141414' : '#6b665f', anillo: 'none', pulso: 'none' }
   ],
   cPie: 'Llegada en CABA · al resto del país, 3 a 6 días hábiles desde el despacho',
   dTxtA: T.dA, dTxtB: T.dB, dTxtC: T.dC,
