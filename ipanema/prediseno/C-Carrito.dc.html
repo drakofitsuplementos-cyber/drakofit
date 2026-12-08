@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Carrito · panel lateral</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes dkVuelo{from{background-position:0 0}to{background-position:-4200px 0}}
+@keyframes dkFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes dkLlama{0%,100%{transform:scaleY(1)}35%{transform:scaleY(1.14)}70%{transform:scaleY(.94)}}
+@keyframes dkLlama2{0%,100%{transform:scaleY(.92);opacity:.55}50%{transform:scaleY(1.1);opacity:.85}}
+@keyframes dkBrillo{from{transform:translateX(-120%)}to{transform:translateX(320%)}}
+.dk-drag{animation:dkFlota 1.4s ease-in-out infinite}
+.dk-drag>span{display:block;width:100px;height:54px;background-image:url('/_blob/2b3e3e83b04b2f569e5097dea6d1f9bb');background-size:4200px 54px;background-repeat:no-repeat;animation:dkVuelo 1.4s steps(42) infinite}
+.dk-ll{position:absolute;left:0;right:0;bottom:0;height:100%;background-image:url('/_blob/161fea0b8a2c28359b69edc4d9620f51');background-size:auto 100%;background-repeat:repeat-x;transform-origin:50% 100%}
+.dk-ll.a{animation:dkLlama .9s ease-in-out infinite}
+.dk-ll.b{background-position:60px 0;animation:dkLlama2 1.3s ease-in-out infinite}
+.dk-brillo{position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:dkBrillo 2.4s ease-in-out infinite}
+.dk-x{transition:background .15s}
+.dk-x:hover{background:#f3eee8}
+.dk-q{transition:border-color .15s}
+.dk-q:hover{border-color:#800020}
+.dk-quitar:hover{color:#800020}
+.dk-zona{transition:background .15s,color .15s,border-color .15s}
+.dk-pagar{transition:filter .15s,transform .15s}
+.dk-pagar:hover{filter:brightness(1.08)}
+.dk-chip{transition:background .15s,color .15s}
+.dk-chip:hover{background:#800020;color:#fff}
+.dk-cup:hover{background:#faf7f3}
+</style>
+</helmet>
+<aside style="position: relative; width: 420px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; background: #ffffff; color: #141414; font-family: Inter, Arial, sans-serif; font-size: 14px; line-height: 1.4; box-shadow: -12px 0 40px rgba(0,0,0,.18); overflow: hidden">
+
+  <header style="flex: none; display: flex; align-items: center; gap: 10px; height: 62px; padding: 0 12px 0 20px; border-bottom: 1px solid #ece6df">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#800020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg>
+    <h2 style="margin: 0; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase">Tu carrito</h2>
+    <span style="display: {{ verCant }}; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 11px; background: #c9a227; color: #141414; font-size: 12px; font-weight: 700; align-items: center; justify-content: center">{{ cant }}</span>
+    <span style="flex: 1"></span>
+    <button type="button" class="dk-x" aria-label="Cerrar carrito" style="width: 38px; height: 38px; border: 0; border-radius: 50%; background: transparent; display: grid; place-items: center; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </header>
+
+  <!-- VACÍO -->
+  <div style="display: {{ verVacio }}; flex: 1; flex-direction: column; padding: 16px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid #ece6df; border-radius: 12px; background: #fbf8f4">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#800020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2"></path><path d="M10 2h4"></path></svg>
+      <span style="font-size: 13px; color: #4a4540"><b style="color: #800020">Despachamos hoy</b> si comprás antes de las 11:00 · enviamos a todo el país</span>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 56px 10px 0">
+      <div style="width: 64px; height: 64px; border-radius: 50%; background: #f6ecee; display: grid; place-items: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#800020" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg></div>
+      <h3 style="margin: 16px 0 6px; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 22px; font-weight: 600; text-transform: uppercase">Tu carrito está vacío</h3>
+      <p style="margin: 0 0 18px; color: #6b665f; font-size: 14px">¿No sabés por dónde empezar? Esto es lo más buscado:</p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 340px">
+        <sc-for list="{{ busquedas }}" as="b" hint-placeholder-count="6">
+          <a href="{{ b.url }}" target="_blank" rel="noopener" class="dk-chip" style="padding: 8px 14px; border-radius: 999px; background: #f3eee8; color: #141414; font-size: 13px; font-weight: 600; text-decoration: none">{{ b.t }}</a>
+        </sc-for>
+      </div>
+      <a href="https://drakofit.com.ar/productos/" target="_blank" rel="noopener" style="margin-top: 26px; display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 26px; border-radius: 10px; background: #c9a227; color: #141414; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 6px 16px rgba(201,162,39,.35)">Ver lo más vendido <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </div>
+  </div>
+
+  <!-- CON PRODUCTOS -->
+  <div style="display: {{ verLleno }}; flex: 1; min-height: 0; flex-direction: column">
+    <div style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 14px 16px 16px">
+
+      <!-- Envío gratis + dragón -->
+      <section style="position: relative; border: 1px solid {{ cajaBorde }}; border-radius: 14px; background: {{ cajaFondo }}; padding: 14px 16px 12px; transition: background .4s, border-color .4s">
+        <div style="display: flex; align-items: flex-start; gap: 10px; min-height: 40px">
+          <span style="display: {{ verCheck }}; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #1f6f3f; place-items: center; margin-top: 1px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+          <p style="margin: 0; flex: 1; font-size: 15px; font-weight: 600; line-height: 1.35">{{ msgA }}<b style="color: {{ msgColor }}; font-weight: 800">{{ msgB }}</b>{{ msgC }}</p>
+          <span style="flex: none; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 15px; font-weight: 600; color: #800020">{{ pctTxt }}</span>
+        </div>
+        <div style="position: relative; height: 70px; margin-top: 0">
+          <div style="position: absolute; left: 0; right: 0; bottom: 30px; height: 30px; opacity: {{ llamaOp }}; transform: scaleY({{ llamaEsc }}); transform-origin: 50% 100%; transition: opacity .5s, transform .5s; pointer-events: none">
+            <div class="dk-ll b"></div>
+            <div class="dk-ll a"></div>
+          </div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 16px; height: 18px; box-sizing: border-box; border: 1.5px solid #800020; border-radius: 9px; background: #ffffff; overflow: hidden">
+            <div style="position: relative; height: 100%; width: {{ anchoFill }}; background: linear-gradient(90deg, #5c0017, #800020 60%, #a3122f); border-radius: 0 8px 8px 0; transition: width .7s cubic-bezier(.2,.7,.2,1); overflow: hidden"><span class="dk-brillo"></span></div>
+          </div>
+          <div class="dk-drag" style="position: absolute; top: 28px; left: {{ dragIzq }}; transition: left .7s cubic-bezier(.2,.7,.2,1); pointer-events: none"><span></span></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; color: #6b665f">
+          <span style="flex: 1">{{ pieIzq }}</span>
+          <span>Envío a</span>
+          <button type="button" class="dk-zona" onClick="{{ aCaba }}" style="height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid {{ zCabaBorde }}; background: {{ zCabaFondo }}; color: {{ zCabaColor }}; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">CABA</button>
+          <button type="button" class="dk-zona" onClick="{{ aPais }}" style="height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid {{ zPaisBorde }}; background: {{ zPaisFondo }}; color: {{ zPaisColor }}; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Resto del país</button>
+        </div>
+      </section>
+
+      <!-- Despacho -->
+      <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 11px 14px; border: 1px solid #ece6df; border-radius: 12px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#800020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2"></path><path d="M10 2h4"></path></svg>
+        <span style="flex: 1; font-size: 13px; color: #4a4540"><b style="color: #800020">Despachamos hoy</b> si comprás antes de las 11:00</span>
+        <span style="font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 13px; font-weight: 600; background: #141414; color: #c9a227; padding: 3px 8px; border-radius: 6px; letter-spacing: .5px">02:37:58</span>
+      </div>
+
+      <!-- Productos -->
+      <div style="margin-top: 6px">
+        <sc-for list="{{ items }}" as="it" hint-placeholder-count="3">
+          <article style="display: grid; grid-template-columns: 76px 1fr auto; gap: 12px; padding: 14px 0; border-bottom: 1px solid #ece6df">
+            <a href="{{ it.url }}" target="_blank" rel="noopener" style="width: 76px; height: 92px; border: 1px solid #ece6df; border-radius: 10px; background: #fff; overflow: hidden; display: block"><img src="{{ it.img }}" alt="{{ it.nombre }}" style="width: 100%; height: 100%; object-fit: contain"></a>
+            <div style="min-width: 0">
+              <h4 style="margin: 0; font-size: 14px; font-weight: 600; line-height: 1.3">{{ it.nombre }}</h4>
+              <span style="display: block; margin-top: 2px; font-size: 12.5px; color: #6b665f">{{ it.variante }}</span>
+              <div style="display: flex; align-items: center; gap: 12px; margin-top: 10px">
+                <div style="display: flex; align-items: center; height: 34px; border: 1px solid #ddd5cc; border-radius: 8px">
+                  <button type="button" class="dk-q" aria-label="Restar uno" onClick="{{ it.menos }}" style="width: 32px; height: 32px; border: 0; background: transparent; font-size: 17px; cursor: pointer; color: #141414">−</button>
+                  <span style="min-width: 20px; text-align: center; font-weight: 600">{{ it.cant }}</span>
+                  <button type="button" class="dk-q" aria-label="Sumar uno" onClick="{{ it.mas }}" style="width: 32px; height: 32px; border: 0; background: transparent; font-size: 17px; cursor: pointer; color: #141414">+</button>
+                </div>
+                <button type="button" class="dk-quitar" onClick="{{ it.quitar }}" style="border: 0; background: transparent; padding: 0; font: inherit; font-size: 12.5px; color: #6b665f; text-decoration: underline; cursor: pointer">Quitar</button>
+              </div>
+            </div>
+            <div style="text-align: right">
+              <span style="display: block; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 17px; font-weight: 600">{{ it.total }}</span>
+              <span style="display: block; margin-top: 2px; font-size: 12px; color: #1f6f3f; font-weight: 600; white-space: nowrap">{{ it.totalTr }} transf.</span>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+
+      <!-- Cupón -->
+      <div style="border-bottom: 1px solid #ece6df">
+        <button type="button" class="dk-cup" onClick="{{ abrirCupon }}" style="width: 100%; display: flex; align-items: center; gap: 10px; padding: 14px 2px; border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 600; color: #141414; cursor: pointer; text-align: left">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#800020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6z"></path><path d="M14 5v14" stroke-dasharray="2 2"></path></svg>
+          <span style="flex: 1">Cupón de descuento</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{ giroCupon }}; transition: transform .2s"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+        <div style="display: {{ verCupon }}; gap: 8px; padding: 0 0 14px">
+          <input type="text" placeholder="Ingresá tu código" aria-label="Código de cupón" style="flex: 1; min-width: 0; height: 42px; box-sizing: border-box; padding: 0 12px; border: 1px solid #ddd5cc; border-radius: 8px; font: inherit; font-size: 14px">
+          <button type="button" style="height: 42px; padding: 0 18px; border: 0; border-radius: 8px; background: #141414; color: #fff; font: inherit; font-weight: 700; cursor: pointer">Aplicar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pie con totales -->
+    <footer style="flex: none; padding: 12px 16px 14px; border-top: 1px solid #ece6df; background: #ffffff; box-shadow: 0 -8px 20px rgba(0,0,0,.05)">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+        <div>
+          <span style="display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px">Tarjeta</span>
+          <a href="https://drakofit.com.ar/comprar/" target="_blank" rel="noopener" class="dk-pagar" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 50px; border-radius: 10px; background: #800020; color: #fff; text-decoration: none; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 21px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"></rect><path d="M2 9.5h20"></path></svg>{{ totTarjeta }}</a>
+          <span style="display: block; margin-top: 5px; font-size: 12px; color: #4a4540">3 x <b>{{ cuota }}</b> sin interés</span>
+        </div>
+        <div>
+          <span style="display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px">Transferencia</span>
+          <a href="https://drakofit.com.ar/comprar/" target="_blank" rel="noopener" class="dk-pagar" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 50px; border-radius: 10px; background: #1f6f3f; color: #fff; text-decoration: none; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 21px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-5 9 5"></path><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"></path><path d="M3 20h18"></path></svg>{{ totTransf }}</a>
+          <span style="display: block; margin-top: 5px; font-size: 12px; color: #1f6f3f; font-weight: 700">Ahorrás {{ ahorro }}</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":420,"height":900}}'>
+const CATALOGO = {
+  ba:  { nombre: 'Body Advance · Whey Protein 2 lb', variante: 'Sabor vainilla', img: '/_blob/5b0c4946a8ea10283a6050378e63207e', url: 'https://drakofit.com.ar/productos/body-advance-whey-protein-2lb/', precio: 41176, transf: 35000 },
+  cre: { nombre: 'One Fit · Creatina 200 g', variante: 'Sin sabor', img: '/_blob/c8f09ecef73d7e597e07c3039343c97c', url: 'https://drakofit.com.ar/productos/one-fit-creatina-200g-vsn6v/', precio: 17058, transf: 14500 },
+  mag: { nombre: 'Star Nutrition · Magnesio 500 g', variante: 'Sin sabor', img: '/_blob/dda107d53ce1f66626694299a3db2b6c', url: 'https://drakofit.com.ar/productos/star-nutrition-magnesio-500grs/', precio: 30470, transf: 25900 }
+};
+const ESCENAS = {
+  vacio: [],
+  falta: [['cre', 1], ['mag', 1]],
+  gratis: [['ba', 1], ['cre', 1], ['mag', 1]]
+};
+const TOPE = { caba: 80000, pais: 140000 };
+function plata(n) {
+  const s = String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return '$' + s;
+}
+class Component extends DCLogic {
+lista() {
+  const st = this.state || {};
+  if (st.lista) return st.lista;
+  const esc = ESCENAS[this.props.escenario] || ESCENAS.falta;
+  return esc.map(([id, c]) => ({ id, c }));
+}
+cambiar(id, d) {
+  const l = this.lista().map(x => x.id === id ? { id, c: x.c + d } : x).filter(x => x.c > 0);
+  this.setState({ lista: l });
+}
+quitar(id) {
+  this.setState({ lista: this.lista().filter(x => x.id !== id) });
+}
+renderVals() {
+const st = this.state || {};
+const zona = st.zona || 'caba';
+const l = this.lista();
+let tot = 0, totTr = 0, cant = 0;
+const items = l.map(x => {
+  const p = CATALOGO[x.id];
+  tot += p.precio * x.c; totTr += p.transf * x.c; cant += x.c;
+  return {
+    nombre: p.nombre, variante: p.variante, img: p.img, url: p.url, cant: x.c,
+    total: plata(p.precio * x.c), totalTr: plata(p.transf * x.c),
+    mas: () => this.cambiar(x.id, 1), menos: () => this.cambiar(x.id, -1), quitar: () => this.quitar(x.id)
+  };
+});
+const tope = TOPE[zona];
+const p = Math.min(1, tot / tope);
+const listo = p >= 1;
+const ancho = 356;
+const izq = Math.max(-16, Math.min(ancho - 92, ancho * p - 74));
+const zonaTxt = zona === 'caba' ? 'en CABA' : 'al resto del país';
+const on = { borde: '#800020', fondo: '#800020', color: '#ffffff' };
+const off = { borde: '#ddd5cc', fondo: '#ffffff', color: '#4a4540' };
+const zc = zona === 'caba' ? on : off, zp = zona === 'caba' ? off : on;
+const cupon = !!st.cupon;
+return {
+  verVacio: l.length ? 'none' : 'flex',
+  verLleno: l.length ? 'flex' : 'none',
+  verCant: cant ? 'inline-flex' : 'none',
+  cant: String(cant),
+  items,
+  busquedas: [
+    { t: 'Creatina', url: 'https://drakofit.com.ar/search/?q=creatina' },
+    { t: 'Proteína', url: 'https://drakofit.com.ar/search/?q=proteina' },
+    { t: 'Pre-entreno', url: 'https://drakofit.com.ar/search/?q=pre+entreno' },
+    { t: 'Magnesio', url: 'https://drakofit.com.ar/search/?q=magnesio' },
+    { t: 'Colágeno', url: 'https://drakofit.com.ar/search/?q=colageno' },
+    { t: 'Combos', url: 'https://drakofit.com.ar/combos-y-promos/' }
+  ],
+  msgA: listo ? '¡Tu envío es ' : 'Te faltan ',
+  msgB: listo ? 'gratis' : plata(tope - tot),
+  msgC: listo ? '!' : ' para el envío gratis ' + zonaTxt,
+  msgColor: listo ? '#1f6f3f' : '#800020',
+  verCheck: listo ? 'grid' : 'none',
+  pctTxt: listo ? '' : Math.round(p * 100) + '%',
+  cajaFondo: listo ? '#fff8ec' : '#fbf8f4',
+  cajaBorde: listo ? '#e9c98a' : '#ece6df',
+  anchoFill: (p * 100).toFixed(1) + '%',
+  dragIzq: izq + 'px',
+  llamaOp: listo ? 1 : 0,
+  llamaEsc: listo ? 1 : 0.2,
+  pieIzq: listo ? 'Lo despachamos sin costo' : 'Llevás ' + plata(tot) + ' · gratis desde ' + plata(tope),
+  aCaba: () => this.setState({ zona: 'caba' }),
+  aPais: () => this.setState({ zona: 'pais' }),
+  zCabaBorde: zc.borde, zCabaFondo: zc.fondo, zCabaColor: zc.color,
+  zPaisBorde: zp.borde, zPaisFondo: zp.fondo, zPaisColor: zp.color,
+  abrirCupon: () => this.setState({ cupon: !cupon }),
+  verCupon: cupon ? 'flex' : 'none',
+  giroCupon: cupon ? 'rotate(180deg)' : 'none',
+  totTarjeta: plata(tot),
+  cuota: plata(tot / 3),
+  totTransf: plata(totTr),
+  ahorro: plata(tot - totTr)
+};
+}
+}
+</script>
+</body>
+</html>

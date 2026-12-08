@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Barra del dragón · envío gratis</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes dkgVuelo{from{background-position:0 0}to{background-position:-6720px 0}}
+@keyframes dkgFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes dkgLlama{0%,100%{transform:scaleY(1)}35%{transform:scaleY(1.14)}70%{transform:scaleY(.94)}}
+@keyframes dkgLlamaB{0%,100%{transform:scaleY(.92);opacity:.55}50%{transform:scaleY(1.1);opacity:.85}}
+.dkg-drag{animation:dkgFlota 1.4s ease-in-out infinite}
+.dkg-drag>span{display:block;width:160px;height:87px;background-image:url('/_blob/2b3e3e83b04b2f569e5097dea6d1f9bb');background-size:6720px 87px;background-repeat:no-repeat;animation:dkgVuelo 1.4s steps(42) infinite}
+.dkg-ll{position:absolute;left:0;right:0;bottom:0;height:100%;background-image:url('/_blob/161fea0b8a2c28359b69edc4d9620f51');background-size:auto 100%;background-repeat:repeat-x;transform-origin:50% 100%}
+.dkg-ll.a{animation:dkgLlama .9s ease-in-out infinite}
+.dkg-ll.b{background-position:80px 0;animation:dkgLlamaB 1.3s ease-in-out infinite}
+input[type=range]{accent-color:#800020}
+</style>
+</helmet>
+<section style="width: 760px; box-sizing: border-box; padding: 36px 48px 40px; background: #ffffff; font-family: Inter, Arial, sans-serif; color: #141414">
+  <h2 style="margin: 0; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 30px; font-weight: 700; text-transform: uppercase">Barra de envío gratis · dragón</h2>
+  <p style="margin: 6px 0 8px; color: #6b665f; font-size: 14px">El dragón vuela en bucle y empuja la barra. Al llegar al 100 % se prenden las llamas.</p>
+  <sc-for list="{{ barras }}" as="b" hint-placeholder-count="4">
+    <div style="margin-top: 22px">
+      <span style="font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-weight: 600; color: #800020; font-size: 15px">{{ b.t }}</span>
+      <div style="position: relative; height: 108px">
+        <div style="position: absolute; left: 0; right: 0; bottom: 62px; height: 52px; opacity: {{ b.llOp }}; pointer-events: none"><div class="dkg-ll b"></div><div class="dkg-ll a"></div></div>
+        <div style="position: absolute; left: 0; right: 0; bottom: 36px; height: 30px; box-sizing: border-box; border: 2px solid #800020; border-radius: 15px; background: #fff; overflow: hidden">
+          <div style="height: 100%; width: {{ b.ancho }}; background: linear-gradient(90deg, #5c0017, #800020 60%, #a3122f); transition: width .7s cubic-bezier(.2,.7,.2,1)"></div>
+        </div>
+        <div class="dkg-drag" style="position: absolute; top: 26px; left: {{ b.izq }}; transition: left .7s cubic-bezier(.2,.7,.2,1); pointer-events: none"><span></span></div>
+      </div>
+    </div>
+  </sc-for>
+  <label style="display: flex; align-items: center; gap: 14px; margin-top: 26px; padding: 14px 16px; border: 1px dashed #d9cfc4; border-radius: 12px; font-size: 14px; font-weight: 600">Probalo
+    <input type="range" min="0" max="100" value="{{ prueba }}" onInput="{{ mover }}" style="flex: 1">
+    <span style="width: 44px; text-align: right; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; color: #800020">{{ prueba }}%</span>
+  </label>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":760,"height":780}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const prueba = st.prueba === undefined ? 55 : st.prueba;
+const W = 664;
+const barra = (pct, t) => ({
+  t, ancho: pct + '%', llOp: pct >= 100 ? 1 : 0,
+  izq: Math.max(-26, Math.min(W - 122, W * pct / 100 - 118)) + 'px'
+});
+return {
+  prueba: String(prueba),
+  mover: (e) => { const v = Number((e && (e.currentTarget || e.target) || {}).value); if (!isNaN(v)) this.setState({ prueba: v }); },
+  barras: [barra(8, 'Recién empieza · 8 %'), barra(45, 'A mitad de camino · 45 %'), barra(prueba, 'Probalo vos · ' + prueba + ' %'), barra(100, '¡Envío gratis! · 100 %')]
+};
+}
+}
+</script>
+</body>
+</html>

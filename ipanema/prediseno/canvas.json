@@ -191,9 +191,54 @@
    "x": 3440,
    "y": 0,
    "w": 1280,
-   "h": 820,
-   "title": "Probá el scroll · bajá adentro de este recuadro",
+   "h": 900,
+   "title": "Probá el scroll y tocá el carrito · bajá adentro de este recuadro",
    "page": "compu",
+   "is_interactive": true
+  },
+  "Carrito-falta.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 420,
+   "h": 900,
+   "title": "Carrito · te falta para el envío gratis (tocá + y − y cambiá la zona)",
+   "page": "carrito",
+   "is_interactive": true
+  },
+  "Carrito-gratis.dc.html": {
+   "x": 520,
+   "y": 0,
+   "w": 420,
+   "h": 900,
+   "title": "Carrito · envío gratis alcanzado (llamas)",
+   "page": "carrito",
+   "is_interactive": true
+  },
+  "Carrito-vacio.dc.html": {
+   "x": 1040,
+   "y": 0,
+   "w": 420,
+   "h": 900,
+   "title": "Carrito · vacío",
+   "page": "carrito",
+   "is_interactive": true
+  },
+  "Barra-dragon.dc.html": {
+   "x": 1560,
+   "y": 0,
+   "w": 760,
+   "h": 780,
+   "title": "Barra del dragón · probala con el deslizador",
+   "page": "carrito",
+   "is_interactive": true
+  },
+  "C-Carrito.dc.html": {
+   "x": 2420,
+   "y": 0,
+   "w": 420,
+   "h": 900,
+   "title": "Pieza · panel del carrito",
+   "page": "carrito",
    "is_interactive": true
   }
  },
@@ -349,12 +394,21 @@
   "Slide-2.dc.html",
   "Slide-3.dc.html",
   "C-EncabezadoFijo.dc.html",
-  "Scroll-compu.dc.html"
+  "Scroll-compu.dc.html",
+  "Carrito-falta.dc.html",
+  "Carrito-gratis.dc.html",
+  "Carrito-vacio.dc.html",
+  "Barra-dragon.dc.html",
+  "C-Carrito.dc.html"
  ],
  "pages": [
   {
    "id": "compu",
    "name": "Compu"
+  },
+  {
+   "id": "carrito",
+   "name": "Carrito"
   },
   {
    "id": "carrusel",

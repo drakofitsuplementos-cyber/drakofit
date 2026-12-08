@@ -8,22 +8,40 @@
 <body>
 <x-dc>
 <helmet>
-<style>body{margin:0}.dk-scroll{scrollbar-width:none}.dk-scroll::-webkit-scrollbar{display:none}</style>
+<style>body{margin:0}.dk-scroll{scrollbar-width:none}.dk-scroll::-webkit-scrollbar{display:none}.dk-velo{transition:opacity .3s}.dk-cajon{transition:transform .45s cubic-bezier(.2,.7,.2,1)}</style>
 </helmet>
-<div style="position: relative; width: 1280px; height: 820px; overflow: hidden; background: #ffffff">
+<div onClick="{{ alClic }}" style="position: relative; width: 1280px; height: 900px; overflow: hidden; background: #ffffff">
   <div class="dk-scroll" onScroll="{{ alScroll }}" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden">
-    <dc-import name="Todo-compu" hint-size="1280px,3113px"></dc-import>
+    <dc-import name="Todo-compu" hint-size="1280px,3380px"></dc-import>
   </div>
   <div aria-hidden="{{ oculto }}" style="position: absolute; left: 0; right: 0; top: 0; z-index: 40; transform: {{ bajada }}; transition: transform 0.35s cubic-bezier(.2,.7,.2,1); pointer-events: {{ toques }}">
     <dc-import name="C-EncabezadoFijo" hint-size="100%,66px"></dc-import>
   </div>
+  <div class="dk-velo" data-cerrar="1" style="position: absolute; inset: 0; z-index: 60; background: rgba(15,10,10,.5); opacity: {{ veloOp }}; pointer-events: {{ veloToques }}; cursor: pointer"></div>
+  <div class="dk-cajon" aria-hidden="{{ cajonOculto }}" style="position: absolute; top: 0; right: 0; z-index: 61; width: 420px; height: 900px; transform: {{ cajonPos }}">
+    <dc-import name="C-Carrito" escenario="{{ 'falta' }}" hint-size="420px,900px"></dc-import>
+  </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
 class Component extends DCLogic {
 renderVals() {
 const fijo = !!(this.state && this.state.fijo);
+const abierto = !!(this.state && this.state.carrito);
 return {
+veloOp: abierto ? 1 : 0,
+veloToques: abierto ? 'auto' : 'none',
+cajonPos: abierto ? 'translateX(0)' : 'translateX(110%)',
+cajonOculto: abierto ? 'false' : 'true',
+alClic: (e) => {
+  let el = e && e.target;
+  for (; el; el = el.parentNode || el.host) {
+    if (!el.getAttribute) continue;
+    const et = el.getAttribute('aria-label') || '';
+    if (et.indexOf('Carrito') === 0) { e.preventDefault(); this.setState({ carrito: true }); return; }
+    if (et === 'Cerrar carrito' || el.getAttribute('data-cerrar')) { this.setState({ carrito: false }); return; }
+  }
+},
 bajada: fijo ? 'translateY(0)' : 'translateY(-110%)',
 toques: fijo ? 'auto' : 'none',
 oculto: fijo ? 'false' : 'true',
