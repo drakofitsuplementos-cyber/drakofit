@@ -29,6 +29,10 @@ body{margin:0}
 .dk-chip{transition:background .15s,color .15s}
 .dk-chip:hover{background:#800020;color:#fff}
 .dk-cup:hover{background:#faf7f3}
+.dk-calc:hover{background:#800020}
+.dk-seguir:hover{color:#800020}
+.dk-opc{transition:border-color .15s}
+.dk-opc:hover{border-color:#800020}
 </style>
 </helmet>
 <aside style="position: relative; width: 420px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; background: #ffffff; color: #141414; font-family: Inter, Arial, sans-serif; font-size: 14px; line-height: 1.4; box-shadow: -12px 0 40px rgba(0,0,0,.18); overflow: hidden">
@@ -118,6 +122,36 @@ body{margin:0}
         </sc-for>
       </div>
 
+      <!-- Calcular envío -->
+      <section aria-label="Calcular envío" style="margin-top: 14px; padding: 14px; border: 1px solid #ece6df; border-radius: 12px; background: #fbf8f4">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#800020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13v10H1z"></path><path d="M14 9h4l3 3v4h-7"></path><circle cx="5.5" cy="17.5" r="1.8"></circle><circle cx="17.5" cy="17.5" r="1.8"></circle></svg>
+          <span style="flex: 1; font-size: 14px; font-weight: 700">Calculá tu envío</span>
+          <a href="https://www.correoargentino.com.ar/formularios/cpa" target="_blank" rel="noopener" style="font-size: 12px; color: #6b665f">No sé mi código postal</a>
+        </div>
+        <div style="display: {{ verCpForm }}; gap: 8px">
+          <input type="text" inputmode="numeric" maxlength="8" placeholder="Tu código postal" aria-label="Código postal" value="{{ cpVal }}" onInput="{{ alEscribirCp }}" onKeyDown="{{ alTeclaCp }}" style="flex: 1; min-width: 0; height: 42px; box-sizing: border-box; padding: 0 12px; border: 1px solid {{ cpBorde }}; border-radius: 8px; font: inherit; font-size: 14px; background: #fff">
+          <button type="button" class="dk-calc" onClick="{{ calcularCp }}" style="height: 42px; padding: 0 16px; border: 0; border-radius: 8px; background: #141414; color: #fff; font: inherit; font-weight: 700; cursor: pointer">Calcular</button>
+        </div>
+        <span style="display: {{ verCpErr }}; margin-top: 6px; font-size: 12px; color: #b3261e">Ingresá un código postal válido (4 números, ej: 1405)</span>
+        <div style="display: {{ verCpRes }}; flex-direction: column; gap: 8px">
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #4a4540">
+            <span>Envíos a <b>CP {{ cpVal }}</b> · {{ cpZona }}</span>
+            <button type="button" onClick="{{ cambiarCp }}" style="margin-left: auto; border: 0; background: transparent; padding: 0; font: inherit; font-size: 12.5px; color: #800020; font-weight: 600; text-decoration: underline; cursor: pointer">Cambiar</button>
+          </div>
+          <sc-for list="{{ opciones }}" as="o" hint-placeholder-count="3">
+            <button type="button" class="dk-opc" onClick="{{ o.elegir }}" style="display: grid; grid-template-columns: 18px 1fr auto; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border: 1.5px solid {{ o.borde }}; border-radius: 10px; background: #fff; font: inherit; text-align: left; cursor: pointer">
+              <span style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; border: 2px solid {{ o.borde }}; display: grid; place-items: center"><span style="width: 8px; height: 8px; border-radius: 50%; background: #800020; display: {{ o.punto }}"></span></span>
+              <span style="min-width: 0">
+                <span style="display: block; font-size: 13.5px; font-weight: 600; color: #141414">{{ o.nombre }}</span>
+                <span style="display: block; margin-top: 1px; font-size: 12px; color: #6b665f">{{ o.detalle }}</span>
+              </span>
+              <span style="font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 15px; font-weight: 600; color: {{ o.precioColor }}; white-space: nowrap">{{ o.precio }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+
       <!-- Cupón -->
       <div style="border-bottom: 1px solid #ece6df">
         <button type="button" class="dk-cup" onClick="{{ abrirCupon }}" style="width: 100%; display: flex; align-items: center; gap: 10px; padding: 14px 2px; border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 600; color: #141414; cursor: pointer; text-align: left">
@@ -133,7 +167,11 @@ body{margin:0}
     </div>
 
     <!-- Pie con totales -->
-    <footer style="flex: none; padding: 12px 16px 14px; border-top: 1px solid #ece6df; background: #ffffff; box-shadow: 0 -8px 20px rgba(0,0,0,.05)">
+    <footer style="flex: none; padding: 12px 16px 12px; border-top: 1px solid #ece6df; background: #ffffff; box-shadow: 0 -8px 20px rgba(0,0,0,.05)">
+      <div style="display: {{ verEnvioPie }}; justify-content: space-between; gap: 10px; margin-bottom: 8px; font-size: 12.5px; color: #4a4540">
+        <span>{{ envioNombre }}</span>
+        <b style="color: {{ envioColor }}">{{ envioPrecio }}</b>
+      </div>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
         <div>
           <span style="display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px">Tarjeta</span>
@@ -146,6 +184,7 @@ body{margin:0}
           <span style="display: block; margin-top: 5px; font-size: 12px; color: #1f6f3f; font-weight: 700">Ahorrás {{ ahorro }}</span>
         </div>
       </div>
+      <button type="button" data-cerrar="1" class="dk-seguir" style="display: block; width: 100%; margin-top: 8px; padding: 4px 0 0; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: #141414; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Seguir comprando</button>
     </footer>
   </div>
 </aside>
@@ -162,6 +201,18 @@ const ESCENAS = {
   gratis: [['ba', 1], ['cre', 1], ['mag', 1]]
 };
 const TOPE = { caba: 80000, pais: 140000 };
+// Precios de ejemplo: en la tienda real los calcula Tienda Nube según el código postal.
+const ENVIOS = {
+  caba: [
+    { id: 'moto', nombre: 'Envío a domicilio en CABA', detalle: 'Llega hoy o mañana', precio: 4500, gratisDesde: 80000 },
+    { id: 'retiro', nombre: 'Retiro en nuestro depósito', detalle: 'Caballito · lunes a sábado de 9 a 18', precio: 0 }
+  ],
+  pais: [
+    { id: 'dom', nombre: 'Envío a domicilio', detalle: 'Llega en 3 a 6 días hábiles', precio: 7900, gratisDesde: 140000 },
+    { id: 'suc', nombre: 'Envío a sucursal', detalle: 'Retirás en la sucursal más cercana · 3 a 6 días hábiles', precio: 5900, gratisDesde: 140000 },
+    { id: 'retiro', nombre: 'Retiro en nuestro depósito', detalle: 'Caballito, CABA · lunes a sábado de 9 a 18', precio: 0 }
+  ]
+};
 function plata(n) {
   const s = String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   return '$' + s;
@@ -179,6 +230,13 @@ cambiar(id, d) {
 }
 quitar(id) {
   this.setState({ lista: this.lista().filter(x => x.id !== id) });
+}
+calcular() {
+  const d = String(this._cp != null ? this._cp : ((this.state || {}).cp || '')).replace(/\D/g, '');
+  if (d.length !== 4 || d === '0000') { this.setState({ cpErr: true, cp: '' }); return; }
+  const n = parseInt(d, 10);
+  const zona = (n >= 1000 && n <= 1499) ? 'caba' : 'pais';
+  this.setState({ cp: d, cpErr: false, zona, envio: ENVIOS[zona][0].id });
 }
 renderVals() {
 const st = this.state || {};
@@ -202,6 +260,11 @@ const on = { borde: '#800020', fondo: '#800020', color: '#ffffff' };
 const off = { borde: '#ddd5cc', fondo: '#ffffff', color: '#4a4540' };
 const zc = zona === 'caba' ? on : off, zp = zona === 'caba' ? off : on;
 const cupon = !!st.cupon;
+let envCosto = 0, envSel = null;
+if (st.cp) {
+  envSel = ENVIOS[zona].find(o => o.id === (st.envio || ENVIOS[zona][0].id)) || ENVIOS[zona][0];
+  envCosto = (envSel.precio === 0 || (envSel.gratisDesde && tot >= envSel.gratisDesde)) ? 0 : envSel.precio;
+}
 return {
   verVacio: l.length ? 'none' : 'flex',
   verLleno: l.length ? 'flex' : 'none',
@@ -233,12 +296,38 @@ return {
   aPais: () => this.setState({ zona: 'pais' }),
   zCabaBorde: zc.borde, zCabaFondo: zc.fondo, zCabaColor: zc.color,
   zPaisBorde: zp.borde, zPaisFondo: zp.fondo, zPaisColor: zp.color,
+  verCpForm: st.cp ? 'none' : 'flex',
+  verCpErr: st.cpErr ? 'block' : 'none',
+  verCpRes: st.cp ? 'flex' : 'none',
+  cpBorde: st.cpErr ? '#b3261e' : '#ddd5cc',
+  cpVal: st.cp || '',
+  cpZona: zona === 'caba' ? 'Ciudad de Buenos Aires' : 'Resto del país',
+  alEscribirCp: (e) => { this._cp = e && e.target ? e.target.value : ''; },
+  alTeclaCp: (e) => { if (e && e.key === 'Enter') this.calcular(); },
+  calcularCp: () => this.calcular(),
+  cambiarCp: () => { this._cp = ''; this.setState({ cp: '', cpErr: false }); },
+  opciones: (ENVIOS[zona] || []).map(o => {
+    const gratis = o.precio === 0 || (o.gratisDesde && tot >= o.gratisDesde);
+    const sel = (st.envio || ENVIOS[zona][0].id) === o.id;
+    return {
+      nombre: o.nombre, detalle: o.detalle,
+      precio: gratis ? 'Gratis' : plata(o.precio),
+      precioColor: gratis ? '#1f6f3f' : '#141414',
+      borde: sel ? '#800020' : '#ddd5cc',
+      punto: sel ? 'block' : 'none',
+      elegir: () => this.setState({ envio: o.id })
+    };
+  }),
   abrirCupon: () => this.setState({ cupon: !cupon }),
   verCupon: cupon ? 'flex' : 'none',
   giroCupon: cupon ? 'rotate(180deg)' : 'none',
-  totTarjeta: plata(tot),
-  cuota: plata(tot / 3),
-  totTransf: plata(totTr),
+  verEnvioPie: envSel ? 'flex' : 'none',
+  envioNombre: envSel ? envSel.nombre : '',
+  envioPrecio: envCosto ? plata(envCosto) : 'Gratis',
+  envioColor: envCosto ? '#141414' : '#1f6f3f',
+  totTarjeta: plata(tot + envCosto),
+  cuota: plata((tot + envCosto) / 3),
+  totTransf: plata(totTr + envCosto),
   ahorro: plata(tot - totTr)
 };
 }
