@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Plan de acción</title><script src="./support.js"></script></head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 40px 44px 48px; background: #f4efe9; color: #141414; font-family: Inter, Arial, sans-serif; font-size: 14px; line-height: 1.45">
+
+  <div style="display: flex; align-items: flex-end; gap: 24px; margin-bottom: 8px">
+    <div style="flex: 1">
+      <h1 style="margin: 0; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 40px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase">Plan de acción · web nueva Drakofit</h1>
+      <p style="margin: 4px 0 0; color: #4a4540; font-size: 15px">Orden acordado: <b>diseño → funciones → legales</b>. Comentá cualquier tarjeta para sumar, sacar o cambiar algo.</p>
+    </div>
+    <div style="display: flex; gap: 14px; font-size: 12.5px; color: #4a4540">
+      <sc-for list="{{ leyenda }}" as="l" hint-placeholder-count="4">
+        <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: {{ l.c }}"></span>{{ l.t }}</span>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 10px; margin: 18px 0 26px">
+    <sc-for list="{{ resumen }}" as="r" hint-placeholder-count="8">
+      <div style="flex: 1; padding: 10px 12px; border-radius: 10px; background: {{ r.fondo }}; color: {{ r.color }}">
+        <span style="display: block; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase">{{ r.n }}</span>
+        <span style="display: block; font-size: 12px; opacity: .85">{{ r.t }}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 22px">
+    <sc-for list="{{ etapas }}" as="e" hint-placeholder-count="8">
+      <section style="background: #fff; border-radius: 16px; padding: 20px 22px; box-shadow: 0 6px 20px rgba(0,0,0,.05); border-top: 5px solid {{ e.color }}">
+        <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px">
+          <span style="font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .5px; color: #fff; background: {{ e.color }}; border-radius: 6px; padding: 2px 8px">{{ e.n }}</span>
+          <h2 style="margin: 0; flex: 1; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 22px; font-weight: 600; text-transform: uppercase; letter-spacing: .3px">{{ e.t }}</h2>
+          <span style="font-size: 12px; font-weight: 700; color: {{ e.color }}">{{ e.estado }}</span>
+        </div>
+        <p style="margin: 0 0 12px; font-size: 13px; color: #6b665f">{{ e.d }}</p>
+        <sc-for list="{{ e.items }}" as="i" hint-placeholder-count="5">
+          <div style="display: grid; grid-template-columns: 20px 1fr auto; gap: 10px; align-items: start; padding: 9px 0; border-top: 1px solid #f0ebe5">
+            <span style="width: 16px; height: 16px; margin-top: 2px; box-sizing: border-box; border-radius: 4px; border: 2px solid {{ i.caja }}; background: {{ i.cajaFondo }}; color: #fff; font-size: 11px; line-height: 12px; text-align: center; font-weight: 700">{{ i.tilde }}</span>
+            <div>
+              <span style="display: block; font-weight: 600; font-size: 14px">{{ i.t }}</span>
+              <span style="display: {{ i.verD }}; font-size: 12.5px; color: #6b665f; margin-top: 1px">{{ i.d }}</span>
+            </div>
+            <span style="font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; white-space: nowrap; padding: 3px 7px; border-radius: 999px; background: {{ i.tagFondo }}; color: {{ i.tagColor }}">{{ i.tag }}</span>
+          </div>
+        </sc-for>
+      </section>
+    </sc-for>
+  </div>
+
+  <div style="margin-top: 24px; padding: 16px 20px; border-radius: 14px; background: #141414; color: #e8e2d8; font-size: 13.5px">
+    <b style="color: #d4af37; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; letter-spacing: .5px; text-transform: uppercase">Reglas que siguen valiendo:</b>
+    probamos todo antes de publicar · respaldo antes de cada cambio en la tienda · el tema nuevo lo publicás vos · nunca nombramos proveedores de pago o envío en los textos · nada de contadores o urgencias inventadas.
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
+const TAG = {
+  'Lo pediste':  ['#800020', '#fff'],
+  'Competencia': ['#141414', '#d4af37'],
+  'Propuesta':   ['#f3e4ae', '#141414'],
+  'Hecho':       ['#e3f1e7', '#1f6f3f']
+};
+const H = 'hecho', A = 'ahora', P = 'pend';
+const ETAPAS = [
+  { n: 'ETAPA 0', t: 'Lo que ya está', color: '#1f6f3f', estado: 'Listo', d: 'Diseñado y en el lienzo (página "Web completa").', items: [
+    [H, 'Inicio compu completo', 'Encabezado, carrusel, categorías, favoritos, 15% OFF, reseñas, local y pie.', 'Hecho'],
+    [H, 'Carrito con barra del dragón', 'Envío gratis CABA $80.000 / país $140.000, + y −, cupón, tarjeta y transferencia.', 'Hecho'],
+    [H, 'Calculá tu envío en el carrito', 'Código postal, opciones y el envío sumado al total.', 'Hecho'],
+    [H, 'Voucher de despacho con hora real', 'Comprás → Despachamos → Te llega, corte 11:00.', 'Hecho'],
+    [H, 'Pestaña "Web completa" para revisar y comentar', '', 'Hecho']
+  ]},
+  { n: 'ETAPA 1', t: 'Cerrar el inicio y el carrito', color: '#c9a227', estado: 'Ahora', d: 'Cosas rápidas que completan lo que ya diseñamos.', items: [
+    [A, 'Franja de anuncios que rota arriba', 'Envío gratis · 15% transferencia · 3 cuotas · despachamos hoy.', 'Competencia'],
+    [A, '"Calculá tu envío" en el encabezado', 'Botón al lado del logo, como Platense y Viking.', 'Competencia'],
+    [A, 'Sellos de confianza en el carrito', 'Pago seguro · productos originales · cambios y devoluciones.', 'Competencia'],
+    [A, 'Comprá por objetivo', 'Ganar músculo · energía · recuperación · bajar de peso · salud.', 'Competencia'],
+    [A, 'Carteles en combos', '"$X c/u", "rinde X meses", "envío gratis".', 'Competencia'],
+    [A, 'Franja "4,9 ★ · N opiniones" + tarjetas "Compró: producto"', 'Con las reseñas por producto que ya tenemos.', 'Competencia'],
+    [A, 'Marcas oficiales + bloque de Instagram con reels', '', 'Competencia'],
+    [A, 'Página 404 ("esta página no existe")', 'Con buscador, categorías y más vendidos.', 'Propuesta']
+  ]},
+  { n: 'ETAPA 2', t: 'Ficha de producto', color: '#800020', estado: 'Cuando avises', d: 'La página más importante para vender. Va en compu y celular.', items: [
+    [P, 'Solicitar stock por WhatsApp, versión mejorada', 'Si el sabor está agotado: botón verde "Solicitar stock" con mensaje armado (producto, sabor, tamaño, cantidad y link). Además muestra "Este sabor se agotó, hay: Vainilla, Chocolate" y el cartel también en los listados.', 'Lo pediste'],
+    [P, 'Combos con sabor de cada producto', 'Dos selectores con foto: "Proteína: Chocolate" y "Creatina: Limón". Si una combinación no hay, se ofrece Solicitar stock.', 'Lo pediste'],
+    [P, 'Estrellas y opiniones arriba del título', '', 'Competencia'],
+    [P, 'Tabla de precios por forma de pago + "ahorrás $X"', '', 'Competencia'],
+    [P, 'Sabores y tamaños en botones', '', 'Competencia'],
+    [P, 'Cotizador de envío + voucher de despacho', '', 'Propuesta'],
+    [P, 'Pestañas: cómo tomarlo · info nutricional · preguntas · opiniones', '', 'Competencia'],
+    [P, 'Botón "Comprar ahora" (directo al pago)', '', 'Competencia'],
+    [P, '"Llevá también" (creatina con proteína, shaker)', '', 'Competencia'],
+    [P, 'Precio por porción', 'Ninguno de los 3 lo tiene.', 'Propuesta'],
+    [P, '"¿Dudas? Te asesoramos" por WhatsApp', '', 'Competencia']
+  ]},
+  { n: 'ETAPA 3', t: 'Versión celular', color: '#800020', estado: 'Cuando avises', d: 'Inicio, carrito, ficha y listados en 390 px.', items: [
+    [P, 'Inicio celular con el estilo nuevo', '', 'Propuesta'],
+    [P, 'Carrito celular (dragón, código postal, voucher)', '', 'Propuesta'],
+    [P, 'Barra fija abajo en la ficha: Agregar + WhatsApp', 'Si no hay stock, la barra cambia a Solicitar stock.', 'Competencia'],
+    [P, 'Menú con categorías y marcas', '', 'Competencia']
+  ]},
+  { n: 'ETAPA 4', t: 'Otras páginas', color: '#6b665f', estado: 'Después', d: 'Lo que completa la tienda.', items: [
+    [P, 'Listado de categoría y búsqueda', 'Filtros, ordenar por precio, "Inicio > Proteínas".', 'Propuesta'],
+    [P, 'Seguí tu pedido', '', 'Competencia'],
+    [P, 'Preguntas frecuentes', '', 'Competencia'],
+    [P, 'Mayoristas (página + WhatsApp)', '', 'Competencia'],
+    [P, 'Guías: "Aprendé a usar tus suplementos"', 'También ayuda a aparecer en Google.', 'Competencia'],
+    [P, 'Test "¿Qué suplemento me conviene?" → WhatsApp', 'Refuerza que asesoramos.', 'Propuesta']
+  ]},
+  { n: 'ETAPA 5', t: 'Funciones (armado en Ipanema)', color: '#141414', estado: 'Después del diseño', d: 'Pasar lo aprobado al tema borrador y hacerlo funcionar con datos reales.', items: [
+    [P, 'Solicitar stock funcionando en el tema nuevo', 'Se reescribe para Ipanema; el de la tienda actual sigue andando igual.', 'Lo pediste'],
+    [P, 'Combos con variantes en Tienda Nube', 'Cada combo con 2 tipos de variante (sabor proteína + sabor creatina). Antes: respaldo, lista de combos y tu OK.', 'Lo pediste'],
+    [P, 'Cuenta regresiva, barra del dragón y cotizador reales', '', 'Propuesta'],
+    [P, '"Agregá $X y tenés envío gratis" también en la ficha', '', 'Competencia'],
+    [P, 'Regalo desde cierto monto', 'Vos decidís qué y desde cuánto.', 'Competencia'],
+    [P, '"Quedan pocas unidades" solo con stock real', '', 'Competencia'],
+    [P, 'Pedido de opinión después de cada compra', 'Para sumar reseñas verificadas.', 'Competencia'],
+    [P, 'Aviso de recompra cuando se le termina el producto', 'Evaluar app de suscripción de Tienda Nube.', 'Competencia'],
+    [P, 'Checkout: colores de marca, mensaje de compra confirmada, menos campos', '', 'Propuesta'],
+    [P, 'Horario real en el punto de retiro de Tienda Nube', 'Lo cambiás vos en el admin.', 'Propuesta']
+  ]},
+  { n: 'ETAPA 6', t: 'Legales', color: '#6b665f', estado: 'Al final', d: 'Obligatorio en Argentina; Platense y Viking ya lo tienen.', items: [
+    [P, 'Botón de arrepentimiento', '', 'Competencia'],
+    [P, 'Link a Defensa del Consumidor', '', 'Competencia'],
+    [P, 'Data fiscal (QR) en el pie', '', 'Propuesta']
+  ]},
+  { n: 'ETAPA 7', t: 'Prueba y publicación', color: '#1f6f3f', estado: 'Último paso', d: 'Nada se publica sin que lo veas.', items: [
+    [P, 'Vista previa del tema borrador en compu y celular', '', 'Propuesta'],
+    [P, 'Revisión final: precios, stock, envíos, WhatsApp, velocidad', '', 'Propuesta'],
+    [P, 'Vos publicás el tema desde el admin', 'El tema actual queda guardado por si hay que volver.', 'Propuesta']
+  ]}
+];
+class Component extends DCLogic {
+renderVals() {
+const etapas = ETAPAS.map(e => ({
+  n: e.n, t: e.t, color: e.color, estado: e.estado, d: e.d,
+  items: e.items.map(([s, t, d, tag]) => ({
+    t, d, verD: d ? 'block' : 'none', tag,
+    tagFondo: TAG[tag][0], tagColor: TAG[tag][1],
+    caja: s === H ? '#1f6f3f' : s === A ? '#c9a227' : '#cfc6bb',
+    cajaFondo: s === H ? '#1f6f3f' : s === A ? '#fbf3d9' : '#fff',
+    tilde: s === H ? '✓' : ''
+  }))
+}));
+return {
+  etapas,
+  resumen: ETAPAS.map(e => ({ n: e.n + ' · ' + e.items.length, t: e.t, fondo: e.color, color: e.color === '#c9a227' ? '#141414' : '#fff' })),
+  leyenda: Object.keys(TAG).map(k => ({ t: k, c: TAG[k][0] }))
+};
+}
+}
+</script>
+</body>
+</html>

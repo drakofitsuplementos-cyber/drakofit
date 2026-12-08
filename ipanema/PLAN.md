@@ -1,5 +1,20 @@
 # Plan web nueva · basado en la competencia (08/12/2026)
 
+Versión visual con etapas: pestaña **"Plan de acción"** del tablero (`prediseno/Plan-accion.dc.html`).
+
+## Pedidos del dueño (prioridad alta, van en la ficha y en el armado)
+1. **Solicitar stock por WhatsApp** en la web nueva (hoy funciona en `drakofit.js`: si el sabor está agotado,
+   el botón "Sin stock" pasa a ser un botón verde "Solicitar stock" que abre WhatsApp con
+   "Hola! Queria consultar stock del producto: <nombre> / Sabor: <sabor>"). En Ipanema, mejorarlo:
+   mensaje con producto, todas las variantes elegidas, cantidad y link; mostrar los sabores que sí hay;
+   cartel también en listados y en la barra fija del celular. Se escribe en `ipanema/drakofit.js`
+   (el script de la tienda actual no se toca).
+2. **Combos con variante de cada producto**: elegir sabor de la proteína y sabor de la creatina por separado.
+   En Tienda Nube: cada combo con 2 tipos de variante (ej. "Sabor proteína" + "Sabor creatina"; Tienda Nube
+   permite hasta 3), con stock por combinación. Así lo hace Recoleta al Fallo. Antes de tocar productos:
+   lista de combos, respaldo en `respaldos/tienda/` y OK del dueño. En la ficha: dos selectores con foto;
+   si una combinación no tiene stock → Solicitar stock.
+
 Competidores analizados: Platense Fit, Recoleta al Fallo, ProteViking (portada + una ficha de producto de cada uno).
 Orden acordado con el dueño: **1) diseño → 2) funciones → 3) legales.**
 

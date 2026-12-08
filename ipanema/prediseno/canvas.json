@@ -291,6 +291,14 @@
       "title": "Pieza · voucher de despacho (va dentro del carrito)",
       "page": "carrito",
       "is_interactive": true
+    },
+    "Plan-accion.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 2600,
+      "title": "Plan de acción (comentá cualquier tarjeta para sumar o sacar cosas)",
+      "page": "plan"
     }
   },
   "createdOnFiles": {
@@ -440,6 +448,7 @@
     "Web-navegable.dc.html",
     "Web-carrito.dc.html",
     "Web-inicio.dc.html",
+    "Plan-accion.dc.html",
     "Main.dc.html",
     "Inicio-cel.dc.html",
     "Ficha.dc.html",
@@ -476,6 +485,10 @@
     {
       "id": "web",
       "name": "Web completa"
+    },
+    {
+      "id": "plan",
+      "name": "Plan de acción"
     },
     {
       "id": "compu",

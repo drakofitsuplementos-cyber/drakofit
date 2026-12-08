@@ -47,7 +47,7 @@ Orden acordado con el dueño (08/12/2026): **1) diseño → 2) funciones → 3) 
 
 ### Diseño (ahora)
 - Cuenta regresiva: elegida la tarjeta de pasos (voucher, dorados y negro), ya va dentro del carrito (`C-Despacho`).
-- Plan completo por prioridad (diseño / funciones / legales), basado en 3 competidores: `PLAN.md`.
+- Plan completo por etapas: `PLAN.md` y pestaña "Plan de acción" del tablero. Incluye los 2 pedidos del dueño: Solicitar stock por WhatsApp mejorado y combos con sabor de cada producto.
 - Más adelante (el dueño avisa): ficha de producto, versión celular, checkout.
 - Página de error 404 ("esta página no existe") con buscador y accesos a categorías.
 
