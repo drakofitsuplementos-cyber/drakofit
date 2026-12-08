@@ -46,14 +46,15 @@ Así el script de la tienda publicada nunca se ve afectado.
 Orden acordado con el dueño (08/12/2026): **1) diseño → 2) funciones → 3) detalles legales.**
 
 ### Diseño (ahora)
-- Cuenta regresiva de despacho: 4 opciones en el tablero (página Carrito), esperando que el dueño elija.
+- Cuenta regresiva: elegida la tarjeta de pasos (voucher, dorados y negro), ya va dentro del carrito (`C-Despacho`).
+- Plan completo por prioridad (diseño / funciones / legales), basado en 3 competidores: `PLAN.md`.
 - Más adelante (el dueño avisa): ficha de producto, versión celular, checkout.
 - Página de error 404 ("esta página no existe") con buscador y accesos a categorías.
 
 ### Funciones (cuando se arme en Ipanema)
 - Cuenta regresiva real (hora Argentina, corte 11:00, mismas reglas que `drakofit.js`).
 - Cotizador de envío del carrito: los precios del diseño son de ejemplo; en la tienda los calcula Tienda Nube.
-- Envío gratis CABA desde $80.000: verificar en el admin que esté configurado (ver nota abajo).
+- Envío gratis CABA desde $80.000: confirmado por el dueño que está configurado (08/12/2026).
 - Horario del punto de retiro "Deposito" en Tienda Nube dice lun a sáb 9 a 18: cambiarlo al real.
 - Reseñas reales de Google (hoy `resenas-google.json` a mano; conexión automática cuando Google habilite la API).
 - Botón flotante de WhatsApp (ya lo tiene la tienda; mantenerlo al publicar).
