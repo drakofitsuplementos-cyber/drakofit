@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Arma ipanema/drakofit.js (script del borrador Ipanema) a partir de:
+   - ipanema/bloques/*.html  -> secciones del inicio (portada, objetivos, reseñas, retiro)
+   - ipanema/src/funciones.js -> carteles de combos, reloj, barra del dragón, solicitar stock
+   En el tema, cada sección del inicio es un bloque de código con <div data-drk="NOMBRE"></div>,
+   y el pie carga este archivo desde jsDelivr fijado a un commit."""
+import json, os, re
+R = os.path.join(os.path.dirname(__file__), '..', 'ipanema')
+bloques = {}
+for f in sorted(os.listdir(os.path.join(R, 'bloques'))):
+    if f.endswith('.html'):
+        h = open(os.path.join(R, 'bloques', f), encoding='utf-8').read()
+        h = re.sub(r'^<!--.*?-->\s*', '', h, flags=re.S)
+        bloques[f[:-5]] = h
+filler = r'''
+(function () {
+  var B = __BLOQUES__;
+  function llenar() {
+    document.querySelectorAll('[data-drk]').forEach(function (slot) {
+      if (slot.dataset.drkOk) return; var h = B[slot.getAttribute('data-drk')]; if (!h) return;
+      slot.dataset.drkOk = 1; slot.style.minHeight = '';
+      var t = document.createElement('div'); t.innerHTML = h;
+      var sc = [].slice.call(t.querySelectorAll('script')); sc.forEach(function (s) { s.remove(); });
+      while (t.firstChild) slot.appendChild(t.firstChild);
+      sc.forEach(function (s) { var n = document.createElement('script'); n.textContent = s.textContent; slot.appendChild(n); });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', llenar); else llenar();
+})();
+'''.replace('__BLOQUES__', json.dumps(bloques, ensure_ascii=False))
+fun = open(os.path.join(R, 'src', 'funciones.js'), encoding='utf-8').read()
+out = '/* ARCHIVO ARMADO con herramientas/armar-ipanema.py: no editar a mano (editar ipanema/bloques y ipanema/src). */\n' + filler + '\n' + fun
+open(os.path.join(R, 'drakofit.js'), 'w', encoding='utf-8').write(out)
+print('ok', len(out), 'bytes,', ', '.join(bloques))

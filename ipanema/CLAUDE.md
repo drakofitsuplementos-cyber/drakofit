@@ -25,11 +25,19 @@ Flujo para cada cambio:
 
 ## Script propio de Ipanema
 
-El `drakofit.js` de la raíz está hecho para el HTML de Toluca (clases como `js-addtocart`,
-`#quickshop-form`, etc.) y **no** se carga en este borrador. Cuando haga falta una función del script en
-Ipanema, se adapta en `ipanema/drakofit.js` y se carga desde un bloque `code` del borrador con
-`https://drakofitsuplementos-cyber.github.io/drakofit/ipanema/drakofit.js`.
-Así el script de la tienda publicada nunca se ve afectado.
+El `drakofit.js` de la raíz está hecho para el HTML de Toluca y **no** se carga en este borrador.
+Lo de Ipanema vive en:
+- `ipanema/bloques/*.html`: secciones nuevas del inicio (portada rotativa, objetivos, reseñas de Google, retiro).
+- `ipanema/src/funciones.js`: carteles de combos, reloj de despacho en la franja, barra del dragón en el carrito, Solicitar stock.
+- `herramientas/armar-ipanema.py` junta todo en `ipanema/drakofit.js` (no editarlo a mano).
+
+En el tema: cada sección nueva del inicio es un bloque `code` con `<div data-drk="portada"></div>` (etc.) y el pie
+(`templates/layout/footer.json`, sección `drk_script`) carga
+`https://cdn.jsdelivr.net/gh/drakofitsuplementos-cyber/drakofit@<commit>/ipanema/drakofit.js`.
+Después de cambiar algo: armar, commit, push, y actualizar `<commit>` en el pie del borrador.
+(GitHub Pages solo publica `main`, por eso se usa jsDelivr fijado a un commit de esta rama.)
+Las fotos recortadas se sirven igual, desde `ipanema/prediseno/recortes/` y `ipanema/prediseno/assets/`.
+Antes de publicar el tema conviene llevar esta rama a `main` para que los commits no se pierdan.
 
 ## Prediseño (fondo blanco, opción B elegida por el dueño el 04/12/2026)
 
