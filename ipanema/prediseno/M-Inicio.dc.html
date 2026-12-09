@@ -114,7 +114,7 @@ body{margin:0}
   </div>
 
   <!-- Combos (antes que los individuales, para subir el ticket) -->
-  <div class="mi-x" style="margin-top: 24px">
+  <div class="mi-x" style="margin-top: 30px">
     <sc-for list="{{ combos }}" as="k" hint-placeholder-count="4">
       <article class="mi-car">
         <a href="{{ k.url }}" style="position: relative; display: block; aspect-ratio: 2 / 3; background: #fff; border-bottom: 1px solid #e6e6e6; overflow: hidden">
@@ -140,7 +140,7 @@ body{margin:0}
   </div>
 
   <!-- Categorías -->
-  <div class="mi-x" style="margin-top: 4px; padding-top: 26px">
+  <div class="mi-x" style="margin-top: 16px; padding-top: 26px">
     <sc-for list="{{ categorias }}" as="c" hint-placeholder-count="8">
       <a href="{{ c.url }}" style="flex: none; position: relative; width: 112px; height: 132px; display: block; color: #fff; text-decoration: none">
         <img src="{{ c.img }}" alt="" style="position: absolute; z-index: 2; left: 50%; bottom: 34px; height: 104px; width: auto; transform: translateX(-50%); filter: drop-shadow(0 5px 6px rgba(0,0,0,.35))">
@@ -150,7 +150,7 @@ body{margin:0}
   </div>
 
   <!-- Productos individuales -->
-  <div class="mi-x" style="margin-top: 22px">
+  <div class="mi-x" style="margin-top: 32px">
     <sc-for list="{{ productos }}" as="p" hint-placeholder-count="4">
       <article class="mi-car">
         <a href="{{ p.url }}" style="position: relative; display: block; aspect-ratio: 2 / 3; background: #fff; border-bottom: 1px solid #e6e6e6; overflow: hidden">
@@ -176,7 +176,7 @@ body{margin:0}
   </div>
 
   <!-- Comprá por objetivo -->
-  <div style="padding: 30px 16px 12px; text-align: center; display: flex; flex-direction: column; gap: 4px; align-items: center">
+  <div style="padding: 38px 16px 12px; text-align: center; display: flex; flex-direction: column; gap: 4px; align-items: center">
     <span style="display: flex; align-items: center; gap: 10px; font-family: Oswald, sans-serif; font-weight: 600; font-size: 11.5px; letter-spacing: .24em; color: #a8861c; text-transform: uppercase"><span style="width: 20px; height: 2px; background: #c9a227"></span>¿Qué querés lograr?<span style="width: 20px; height: 2px; background: #c9a227"></span></span>
     <h2 class="mi-h2">Comprá por objetivo</h2>
   </div>
@@ -236,7 +236,7 @@ body{margin:0}
   </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3200}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3240}}'>
 class Component extends DCLogic {
 componentDidMount() {
   this.n = 0;
