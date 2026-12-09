@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Parte 4b · Combos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.dk-prod{transition:box-shadow .2s,border-color .2s}
+.dk-prod:hover{border-color:#cfcfcf;box-shadow:0 10px 28px rgba(0,0,0,.09)}
+.dk-cta{transition:background .15s}
+.dk-cta:hover{background:#800020}
+.dk-ver:hover{color:#800020}
+.dk-fl{transition:border-color .15s,opacity .2s}
+.dk-fl:hover{border-color:#111}
+</style>
+</helmet>
+<section style="width: 100%; background: #ffffff; color: #111; font-family: Inter, Arial, sans-serif; font-size: 14px; line-height: 1.45">
+  <div style="max-width: 1280px; box-sizing: border-box; margin: 0 auto; padding: 48px 20px 52px">
+    <div style="display: flex; align-items: flex-end; gap: 16px; margin-bottom: 24px; border-bottom: 1px solid #e6e6e6; padding-bottom: 16px">
+      <div style="position: relative">
+        <h2 style="margin: 0; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-weight: 700; font-size: 46px; line-height: 1; letter-spacing: 0.5px; text-transform: uppercase">Combos</h2>
+        <span style="position: absolute; left: 0; bottom: -17px; width: 72px; height: 4px; background: #800020"></span>
+      </div>
+      <span style="flex: 1"></span>
+      <a href="https://drakofit.com.ar/combos-y-promos/" target="_blank" rel="noopener" class="dk-ver" style="display: inline-flex; align-items: center; gap: 6px; padding: 0 4px 3px; border-bottom: 2px solid #800020; font-weight: 600; font-size: 13.5px; color: #111; text-decoration: none">Ver todos <span aria-hidden="true">→</span></a>
+      <div style="display: flex; gap: 8px">
+        <button type="button" class="dk-fl" aria-label="Combos anteriores" onClick="{{ ant }}" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #e6e6e6; background: #fff; display: grid; place-items: center; padding: 0; cursor: pointer; opacity: {{ opAnt }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+        <button type="button" class="dk-fl" aria-label="Más combos" onClick="{{ sig }}" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #e6e6e6; background: #fff; display: grid; place-items: center; padding: 0; cursor: pointer; opacity: {{ opSig }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+      </div>
+    </div>
+    <div style="overflow: hidden; padding: 4px 4px 24px; margin: -4px -4px -24px">
+      <div style="display: flex; gap: 16px; transform: {{ corrida }}; transition: transform .5s cubic-bezier(.2,.7,.2,1)">
+        <sc-for list="{{ productos }}" as="p" hint-placeholder-count="9">
+          <article class="dk-prod" style="flex: none; width: 298px; box-sizing: border-box; display: flex; flex-direction: column; border: 1px solid #e6e6e6; background: #fff">
+            <a href="{{ p.url }}" target="_blank" rel="noopener" style="position: relative; display: block; height: 437px; background: #fff; border-bottom: 1px solid #e6e6e6; overflow: hidden">
+              <span style="position: absolute; z-index: 2; top: 10px; left: 10px; background: #800020; color: #fff; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.6px; padding: 4px 9px">{{ p.off }}</span>
+              <img src="{{ p.img }}" alt="{{ p.nombre }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain">
+              <span style="display: {{ p.verEnv }}; position: absolute; z-index: 2; left: 0; right: 0; bottom: 34px; background: #1f6f3f; color: #fff; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .6px; text-transform: uppercase; text-align: center; padding: 4px 6px 3px">Envío gratis CABA</span>
+              <span style="display: {{ p.verAh }}; position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; background: #141414; color: #e3c562; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-weight: 600; font-size: 16px; letter-spacing: .6px; text-transform: uppercase; text-align: center; padding: 6px 6px 5px">Ahorrás {{ p.ahorro }}</span>
+            </a>
+            <div style="display: flex; flex-direction: column; flex: 1; padding: 14px 14px 16px">
+              <h3 style="margin: 0 0 10px; font-size: 15px; font-weight: 600; line-height: 1.3; text-transform: uppercase; letter-spacing: 0.2px; min-height: 2.6em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ p.nombre }}</h3>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: -2px 0 10px">
+                <span style="font-size: 12px; font-weight: 600; line-height: 1; padding: 5px 9px; border-radius: 999px; white-space: nowrap; background: #f6f4f1; color: #4a4540; border: 1px solid #e6e1da">{{ p.rinde }}</span>
+                <span style="display: {{ p.verCu }}; font-size: 12px; font-weight: 600; line-height: 1; padding: 5px 9px; border-radius: 999px; white-space: nowrap; background: #f6f4f1; color: #4a4540; border: 1px solid #e6e1da">{{ p.cu }} c/u</span>
+              </div>
+              <div style="display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; background: #eaf5ee; border-left: 3px solid #1f6f3f; padding: 9px 12px 8px; color: #1f6f3f; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-weight: 700; font-size: 27px; line-height: 1.1; letter-spacing: 0.2px; margin: 2px 0 8px">
+                <svg viewBox="0 0 24 24" aria-hidden="true" style="grid-row: 1 / 3; width: 24px; height: 24px; fill: none; stroke: #1f6f3f; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M4 8h15"></path><path d="M15 4l4 4-4 4"></path><path d="M20 16H5"></path><path d="M9 12l-4 4 4 4"></path></svg>
+                <span>{{ p.transf }}</span>
+                <small style="font-family: Inter, Arial, sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: 0; margin-top: 2px; white-space: nowrap">con Transferencia</small>
+              </div>
+              <div style="display: flex; align-items: center; gap: 7px; font-size: 14px; color: #444; margin: 0 0 10px">
+                <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; flex: none; fill: none; stroke: #666; stroke-width: 1.7"><rect x="2" y="5" width="20" height="14" rx="2.5"></rect><path d="M2 9.5h20"></path></svg>
+                <span><b style="color: #111; font-weight: 600">3 x {{ p.cuota }}</b> sin interés</span>
+              </div>
+              <div style="height: 14px; flex: 1"></div>
+              <button type="button" class="dk-cta" style="display: flex; align-items: center; justify-content: center; width: 100%; border: 2px solid #0d0d0d; background: #0d0d0d; color: #fff; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; padding: 12px 10px; cursor: pointer" aria-label="Agregar al carrito: {{ p.nombre }}">Agregar al carrito</button>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":889}}'>
+class Component extends DCLogic {
+mover(paso) {
+  const st = this.state || {};
+  this.setState({ pos: Math.max(0, Math.min(2, (st.pos || 0) + paso)) });
+}
+renderVals() {
+const st = this.state || {};
+const pos = st.pos || 0;
+const tope = 6 * 314 - 16 - 1240;
+const corr = Math.min(pos * 314, tope);
+return {
+corrida: 'translateX(-' + corr + 'px)',
+opAnt: pos > 0 ? 1 : 0.35,
+opSig: corr < tope ? 1 : 0.35,
+ant: () => this.mover(-1),
+sig: () => this.mover(1),
+// Precios reales con transferencia (09/12/2026). Ahorrás = sueltos − combo; Rinde = una toma por día.
+productos: [
+{ nombre: 'One Fit - Proteina + Creatina 200g', img: '/_blob/72ac8901964a84535e538d7b557c6ede', url: 'https://drakofit.com.ar/productos/of-prot-crea/', transf: '$57.200', cuota: '$22.431', off: '15% OFF', ahorro: '$2.800', verAh: 'block', rinde: 'Rinde 1 mes', cu: '', verCu: 'none', verEnv: 'none' },
+{ nombre: 'Proteína Body Advance + Creatina One Fit 200g', img: '/_blob/bca335dff3da86ea0d736cc66e9f7a6e', url: 'https://drakofit.com.ar/productos/combo-body-advance-creatina-one-fit/', transf: '$47.900', cuota: '$18.784', off: '15% OFF', ahorro: '$1.600', verAh: 'block', rinde: 'Rinde 1 mes', cu: '', verCu: 'none', verEnv: 'none' },
+{ nombre: 'One Fit - Proteina + 2 Creatinas 200g', img: '/_blob/76cd384c3adb49fdcce8c9310f29f4f2', url: 'https://drakofit.com.ar/productos/of-prot-2crea/', transf: '$70.700', cuota: '$27.725', off: '15% OFF', ahorro: '$3.800', verAh: 'block', rinde: 'Creatina para 2½ meses', cu: '', verCu: 'none', verEnv: 'none' },
+{ nombre: 'Combo 2x Creatina ENA Monohidrato 300g', img: '/_blob/b902685dcd9e2d17051d68a767ee9720', url: 'https://drakofit.com.ar/productos/combo-2x-creatina-ena-monohidrato-300g/', transf: '$51.900', cuota: '$20.353', off: '15% OFF', ahorro: '$1.100', verAh: 'block', rinde: 'Rinde 4 meses', cu: '$25.950', verCu: 'inline-block', verEnv: 'none' },
+{ nombre: 'One Fit - 2x Proteina', img: '/_blob/346f50f15de0b866308a152926a8fedf', url: 'https://drakofit.com.ar/productos/of-2xprot/', transf: '$87.100', cuota: '$34.157', off: '15% OFF', ahorro: '$3.900', verAh: 'block', rinde: 'Rinde 2 meses', cu: '$43.550', verCu: 'inline-block', verEnv: 'block' },
+{ nombre: 'Proteína Vegana Star + Creatina One Fit 200g', img: '/_blob/3add01fd1a5ec651a734310152d08a9d', url: 'https://drakofit.com.ar/productos/combo-proteina-vegana-creatina/', transf: '$54.100', cuota: '$21.216', off: '15% OFF', ahorro: '', verAh: 'none', rinde: 'Rinde 1 mes', cu: '', verCu: 'none', verEnv: 'none' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

@@ -60,6 +60,8 @@ body{margin:0}
 
   <nav aria-label="Principal" style="height: 46px; box-sizing: border-box; background: #5c0017; border-top: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; gap: 30px; padding: 0 40px; font-family: Oswald, sans-serif; font-size: 14px; letter-spacing: 0.05em; text-transform: uppercase">
     <button type="button" aria-expanded="{{ abierto }}" aria-haspopup="true" onMouseEnter="{{ abrir }}" onFocus="{{ abrir }}" style="display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: #e3c562; font: inherit; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer">Categorías<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true" style="transform: {{ giro }}; transition: transform 0.2s"><path d="M6 9l6 6 6-6"></path></svg></button>
+    <button type="button" aria-expanded="{{ abMar }}" aria-haspopup="true" onMouseEnter="{{ abrirMar }}" onFocus="{{ abrirMar }}" style="display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: #e3c562; font: inherit; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer">Marcas<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true" style="transform: {{ giroMar }}; transition: transform 0.2s"><path d="M6 9l6 6 6-6"></path></svg></button>
+    <button type="button" aria-expanded="{{ abObj }}" aria-haspopup="true" onMouseEnter="{{ abrirObj }}" onFocus="{{ abrirObj }}" style="display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: #e3c562; font: inherit; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer">Objetivos<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true" style="transform: {{ giroObj }}; transition: transform 0.2s"><path d="M6 9l6 6 6-6"></path></svg></button>
     <a href="#" onMouseEnter="{{ cerrar }}" style="color: #fff; text-decoration: none; border-bottom: 2px solid #e3c562; padding: 3px 0">Inicio</a>
     <a href="#" onMouseEnter="{{ cerrar }}" style="color: #fff; text-decoration: none">Productos</a>
     <a href="#" onMouseEnter="{{ cerrar }}" style="color: #fff; text-decoration: none">Combos</a>
@@ -124,6 +126,24 @@ body{margin:0}
       </div>
       <a href="#" style="position: relative; background: #800020; color: #fff; font-weight: 700; font-size: 15px; padding: 10px 34px; border-radius: 8px; text-decoration: none">Ver</a>
     </div>
+  </div>
+  </sc-if>
+
+  <!-- Marcas: lista limpia con los nombres, igual que en el celular -->
+  <sc-if value="{{ abMar }}" hint-placeholder-val="{{ false }}">
+  <div onMouseLeave="{{ cerrar }}" style="position: absolute; top: 184px; background: #fff; color: #141414; border-radius: 0 0 14px 14px; box-shadow: 0 18px 40px rgba(20,20,20,0.14); border: 1px solid #ebe7e1; border-top: 3px solid #c9a227; left: 260px; width: 640px; padding: 22px 28px 24px; box-sizing: border-box; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 32px">
+    <sc-for list="{{ marcas }}" as="m" hint-placeholder-count="8">
+      <a href="{{ m.url }}" style="display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #f0ece6; font-size: 15px; font-weight: 500; color: #141414; text-decoration: none; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 16px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase">{{ m.n }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b5aea5" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+    </sc-for>
+  </div>
+  </sc-if>
+
+  <!-- Objetivos: los mismos 6 del celular y de "Comprá por objetivo" -->
+  <sc-if value="{{ abObj }}" hint-placeholder-val="{{ false }}">
+  <div onMouseLeave="{{ cerrar }}" style="position: absolute; top: 184px; background: #fff; color: #141414; border-radius: 0 0 14px 14px; box-shadow: 0 18px 40px rgba(20,20,20,0.14); border: 1px solid #ebe7e1; border-top: 3px solid #c9a227; left: 380px; width: 640px; padding: 22px 28px 24px; box-sizing: border-box; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 32px">
+    <sc-for list="{{ objetivos }}" as="o" hint-placeholder-count="6">
+      <a href="{{ o.url }}" style="display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #f0ece6; font-size: 15px; font-weight: 500; color: #141414; text-decoration: none"><span style="display: flex; align-items: baseline; gap: 12px"><b style="font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-size: 15px; font-weight: 600; color: #c9a227">{{ o.k }}</b>{{ o.n }}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b5aea5" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+    </sc-for>
   </div>
   </sc-if>
 </div>
@@ -192,7 +212,14 @@ const vouchers = zona === 'caba' ? [
 ] : [];
 return {
 abierto: abierto, giro: abierto ? 'rotate(180deg)' : 'none',
-abrir: () => this.setState({ abierto: true, zonaAbierta: false }), cerrar: () => this.setState({ abierto: false }),
+abMar: !!st.abMar, giroMar: st.abMar ? 'rotate(180deg)' : 'none',
+abObj: !!st.abObj, giroObj: st.abObj ? 'rotate(180deg)' : 'none',
+abrir: () => this.setState({ abierto: true, abMar: false, abObj: false, zonaAbierta: false }),
+abrirMar: () => this.setState({ abMar: true, abierto: false, abObj: false, zonaAbierta: false }),
+abrirObj: () => this.setState({ abObj: true, abierto: false, abMar: false, zonaAbierta: false }),
+cerrar: () => this.setState({ abierto: false, abMar: false, abObj: false }),
+marcas: [['ENA', 'ENA'], ['Star Nutrition', 'Star Nutrition'], ['Gold Nutrition', 'Gold Nutrition'], ['One Fit', 'One Fit'], ['Body Advance', 'Body Advance'], ['Gentech', 'Gentech'], ['Optimum Nutrition', 'Optimum'], ['BSN', 'BSN']].map(([n, q]) => ({ n, url: 'https://drakofit.com.ar/search/?q=' + encodeURIComponent(q) })),
+objetivos: [['01', 'Ganar músculo', 'proteinas'], ['02', 'Fuerza y rendimiento', 'creatinas'], ['03', 'Energía para entrenar', 'pre-entrenos'], ['04', 'Recuperarte mejor', 'aminoacidos'], ['05', 'Subir de peso', 'ganadores-de-peso'], ['06', 'Bienestar diario', 'vitaminas-y-minerales']].map(([k, n, u]) => ({ k, n, url: 'https://drakofit.com.ar/' + u + '/' })),
 saltoA: 'translateY(' + a + 'px)', saltoB: 'translateY(' + b + 'px)',
 sombraA: 'scaleX(' + (1 + a / 40) + ')', sombraB: 'scaleX(' + (1 + b / 40) + ')',
 anunK: 'a' + k, anunIco: an.i, anunA: an.a, anunB: an.b, anunColor: an.c,
@@ -201,7 +228,7 @@ hh: dos(Math.floor(falta / 3600)), mm: dos(Math.floor(falta % 3600 / 60)), ss: d
 puntos: anuncios.map((x, j) => ({ w: j === k ? '18px' : '6px', c: j === k ? '#e3c562' : 'rgba(255,255,255,.3)' })),
 barra: Math.round(((f % TICKS) + 1) / TICKS * 100) + '%',
 zonaAbierta: zonaAbierta,
-toggleZona: () => this.setState({ zonaAbierta: !zonaAbierta, abierto: false }),
+toggleZona: () => this.setState({ zonaAbierta: !zonaAbierta, abierto: false, abMar: false, abObj: false }),
 cerrarZona: () => this.setState({ zonaAbierta: false }),
 zonaBorde: zona ? '#c9a227' : 'rgba(255,255,255,0.35)',
 zonaT1: zona ? 'Envío a CP ' + st.cp : 'Calculá tu envío',

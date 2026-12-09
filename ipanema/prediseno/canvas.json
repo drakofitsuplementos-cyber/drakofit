@@ -376,7 +376,7 @@
       "y": 1060
     },
     "Todo-compu.dc.html": {
-      "h": 4360,
+      "h": 5250,
       "is_interactive": true,
       "page": "compu",
       "title": "TODO · Inicio completo (se arma con las partes)",
@@ -403,7 +403,7 @@
       "y": 2160
     },
     "Web-inicio.dc.html": {
-      "h": 4360,
+      "h": 5250,
       "is_interactive": true,
       "page": "web",
       "title": "3 · El inicio entero de arriba a abajo (ideal para comentar cada parte)",
@@ -443,6 +443,15 @@
       "w": 390,
       "x": 8210,
       "y": 0
+    },
+    "C-Combos.dc.html": {
+      "h": 889,
+      "page": "compu",
+      "title": "4b · Combos (nuevo · va después de Beneficios · las flechas funcionan)",
+      "w": 1280,
+      "x": 2800,
+      "y": 1324,
+      "is_interactive": true
     }
   },
   "createdOnFiles": {
@@ -606,6 +615,7 @@
     "C-Encabezado.dc.html",
     "C-Portada.dc.html",
     "C-Beneficios.dc.html",
+    "C-Combos.dc.html",
     "C-Categorias.dc.html",
     "C-MasVendidos.dc.html",
     "C-Banner15.dc.html",
