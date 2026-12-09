@@ -207,7 +207,7 @@
       "y": 0
     },
     "Cel-largo.dc.html": {
-      "h": 3366,
+      "h": 3416,
       "page": "cel",
       "title": "Inicio celular entero (para comentar cada parte)",
       "w": 390,
@@ -419,6 +419,30 @@
       "w": 1280,
       "x": 0,
       "y": 0
+    },
+    "Cel-pantalla.dc.html": {
+      "h": 844,
+      "w": 390,
+      "x": 6800,
+      "y": 0
+    },
+    "M-Ficha.dc.html": {
+      "h": 2300,
+      "w": 390,
+      "x": 7740,
+      "y": 0
+    },
+    "M-Encabezado.dc.html": {
+      "h": 844,
+      "w": 390,
+      "x": 7270,
+      "y": 0
+    },
+    "M-Inicio.dc.html": {
+      "h": 3290,
+      "w": 390,
+      "x": 8210,
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -613,7 +637,11 @@
     "Cel-carrito.dc.html",
     "Cel-largo.dc.html",
     "Checkout-blanco.dc.html",
-    "Checkout-compu.dc.html"
+    "Checkout-compu.dc.html",
+    "Cel-pantalla.dc.html",
+    "M-Encabezado.dc.html",
+    "M-Ficha.dc.html",
+    "M-Inicio.dc.html"
   ],
   "pages": [
     {

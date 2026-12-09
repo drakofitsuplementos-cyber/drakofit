@@ -120,9 +120,15 @@ body{margin:0}
         <a href="{{ k.url }}" style="position: relative; display: block; aspect-ratio: 2 / 3; background: #fff; border-bottom: 1px solid #e6e6e6; overflow: hidden">
           <span style="position: absolute; z-index: 2; top: 8px; left: 8px; background: #800020; color: #fff; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-weight: 600; font-size: 11.5px; letter-spacing: .5px; padding: 3px 7px">{{ k.off }}</span>
           <img src="{{ k.img }}" alt="{{ k.n }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain">
+          <span style="display: {{ k.verAh }}; position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; background: #141414; color: #e3c562; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-weight: 600; font-size: 12.5px; letter-spacing: .5px; text-transform: uppercase; text-align: center; padding: 5px 4px 4px">Ahorrás {{ k.ahorro }}</span>
+          <span style="display: {{ k.verEnv }}; position: absolute; z-index: 2; left: 0; right: 0; bottom: 26px; background: #1f6f3f; color: #fff; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-weight: 600; font-size: 11px; letter-spacing: .5px; text-transform: uppercase; text-align: center; padding: 3px 4px 2px">Envío gratis CABA</span>
         </a>
         <div style="display: flex; flex-direction: column; flex: 1; padding: 10px 9px 10px">
           <a href="{{ k.url }}" style="margin: 0 0 8px; font-size: 11.5px; font-weight: 600; line-height: 1.3; text-transform: uppercase; letter-spacing: .2px; min-height: 2.6em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: #141414; text-decoration: none">{{ k.n }}</a>
+          <div style="display: flex; flex-wrap: wrap; gap: 4px; margin: -2px 0 8px">
+            <span style="font-size: 10px; font-weight: 600; line-height: 1; padding: 4px 6px; border-radius: 999px; white-space: nowrap; background: #f6f4f1; color: #4a4540; border: 1px solid #e6e1da">{{ k.rinde }}</span>
+            <span style="display: {{ k.verCu }}; font-size: 10px; font-weight: 600; line-height: 1; padding: 4px 6px; border-radius: 999px; white-space: nowrap; background: #f6f4f1; color: #4a4540; border: 1px solid #e6e1da">{{ k.cu }} c/u</span>
+          </div>
           <div style="display: grid; grid-template-columns: auto 1fr; column-gap: 6px; align-items: center; background: #eaf5ee; border-left: 3px solid #1f6f3f; padding: 6px 8px 5px; color: #1f6f3f; font-family: Oswald, 'Arial Narrow', Arial, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.1; margin: 0 0 7px">
             <svg viewBox="0 0 24 24" aria-hidden="true" style="grid-row: 1 / 3; width: 18px; height: 18px; fill: none; stroke: #1f6f3f; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M4 8h15"></path><path d="M15 4l4 4-4 4"></path><path d="M20 16H5"></path><path d="M9 12l-4 4 4 4"></path></svg>
             <span>{{ k.transf }}</span>
@@ -236,7 +242,7 @@ body{margin:0}
   </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3240}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3290}}'>
 class Component extends DCLogic {
 componentDidMount() {
   this.n = 0;
@@ -259,6 +265,7 @@ const falta = antes ? 11 * 3600 - (h * 3600 + ar.getUTCMinutes() * 60 + ar.getUT
 const dos = x => String(x).padStart(2, '0');
 const B = '/_blob/';
 const P = (n, b, u, t, c, o) => ({ n, img: B + b, url: 'https://drakofit.com.ar/productos/' + u + '/', transf: t, cuota: c, off: o });
+const C = (n, b, u, t, c, o, ahorro, rinde, cu, env) => Object.assign(P(n, b, u, t, c, o), { ahorro, verAh: ahorro ? 'block' : 'none', rinde, cu, verCu: cu ? 'inline-block' : 'none', verEnv: env ? 'inline-block' : 'none' });
 const vis = i => i === sl;
 const fase = (this.n || 0) % 6;
 const pasoAct = (this.n || 0) % 3;
@@ -293,13 +300,15 @@ return {
     ['Ganadores', 'ganadores-de-peso', 'a26a92f2ee45f6878ca347d2ee4a084f'], ['Colágenos', 'colagenos', 'c9edad97c21f4cf41fe7c32b3a232601'],
     ['Vitaminas', 'vitaminas-y-minerales', '46ed54974fef393eac73e3effc6b6291'], ['Combos', 'combos-y-promos', '05eda2b2b8829f8082b5f358be675141']
   ].map(([n, u, b]) => ({ n, url: 'https://drakofit.com.ar/' + u + '/', img: '/_blob/' + b })),
+  // Carteles de combos con precios reales de la tienda (09/12/2026, precio con transferencia).
+  // ahorro = suma de los productos sueltos − combo · rinde = tomas diarias · c/u = combos de 2 iguales.
   combos: [
-    P('One Fit - Proteina + Creatina 200g', '72ac8901964a84535e538d7b557c6ede', 'of-prot-crea', '$57.200', '$22.431', '15% OFF'),
-    P('Proteína Body Advance + Creatina One Fit 200g', 'bca335dff3da86ea0d736cc66e9f7a6e', 'combo-body-advance-creatina-one-fit', '$47.900', '$18.784', '15% OFF'),
-    P('One Fit - Proteina + 2 Creatinas 200g', '76cd384c3adb49fdcce8c9310f29f4f2', 'of-prot-2crea', '$70.700', '$27.725', '15% OFF'),
-    P('Combo 2x Creatina ENA Monohidrato 300g', 'b902685dcd9e2d17051d68a767ee9720', 'combo-2x-creatina-ena-monohidrato-300g', '$51.900', '$20.353', '15% OFF'),
-    P('One Fit - 2x Proteina', '346f50f15de0b866308a152926a8fedf', 'of-2xprot', '$87.100', '$34.157', '15% OFF'),
-    P('Proteína Vegana Star + Creatina One Fit 200g', '3add01fd1a5ec651a734310152d08a9d', 'combo-proteina-vegana-creatina', '$54.100', '$21.216', '15% OFF')
+    C('One Fit - Proteina + Creatina 200g', '72ac8901964a84535e538d7b557c6ede', 'of-prot-crea', '$57.200', '$22.431', '15% OFF', '$2.800', 'Rinde 1 mes', '', false),
+    C('Proteína Body Advance + Creatina One Fit 200g', 'bca335dff3da86ea0d736cc66e9f7a6e', 'combo-body-advance-creatina-one-fit', '$47.900', '$18.784', '15% OFF', '$1.600', 'Rinde 1 mes', '', false),
+    C('One Fit - Proteina + 2 Creatinas 200g', '76cd384c3adb49fdcce8c9310f29f4f2', 'of-prot-2crea', '$70.700', '$27.725', '15% OFF', '$3.800', 'Creatina para 2½ meses', '', false),
+    C('Combo 2x Creatina ENA Monohidrato 300g', 'b902685dcd9e2d17051d68a767ee9720', 'combo-2x-creatina-ena-monohidrato-300g', '$51.900', '$20.353', '15% OFF', '$1.100', 'Rinde 4 meses', '$25.950', false),
+    C('One Fit - 2x Proteina', '346f50f15de0b866308a152926a8fedf', 'of-2xprot', '$87.100', '$34.157', '15% OFF', '$3.900', 'Rinde 2 meses', '$43.550', true),
+    C('Proteína Vegana Star + Creatina One Fit 200g', '3add01fd1a5ec651a734310152d08a9d', 'combo-proteina-vegana-creatina', '$54.100', '$21.216', '15% OFF', '', 'Rinde 1 mes', '', false)
   ],
   productos: [
     P('ONE FIT - CREATINA 200G', 'c8f09ecef73d7e597e07c3039343c97c', 'one-fit-creatina-200g-vsn6v', '$14.500', '$5.686', '15% OFF'),
