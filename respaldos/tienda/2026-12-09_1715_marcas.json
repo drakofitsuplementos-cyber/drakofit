@@ -1,0 +1,139 @@
+{
+  "fecha": "2026-12-09",
+  "motivo": "Completar campo Marca en productos de una sola marca (los combos de varias marcas quedan sin marca)",
+  "campo": "brand",
+  "productos": [
+    {
+      "id": "359801897",
+      "nombre": "2x Colágeno Star",
+      "marca_antes": null,
+      "marca_nueva": "Star Nutrition"
+    },
+    {
+      "id": "357209807",
+      "nombre": "2x Pancakes Granger",
+      "marca_antes": null,
+      "marca_nueva": "Granger"
+    },
+    {
+      "id": "357209819",
+      "nombre": "2x Proteína Body Advance",
+      "marca_antes": null,
+      "marca_nueva": "Body Advance"
+    },
+    {
+      "id": "359801893",
+      "nombre": "2x Proteína ENA",
+      "marca_antes": null,
+      "marca_nueva": "ENA"
+    },
+    {
+      "id": "357209837",
+      "nombre": "3x Creatina One Fit 200g",
+      "marca_antes": null,
+      "marca_nueva": "One Fit"
+    },
+    {
+      "id": "357209839",
+      "nombre": "3x Creatina Star 300g",
+      "marca_antes": null,
+      "marca_nueva": "Star Nutrition"
+    },
+    {
+      "id": "369192024",
+      "nombre": "BODY ADVANCE - WHEY PROTEIN 2LB DOYPACK",
+      "marca_antes": null,
+      "marca_nueva": "Body Advance"
+    },
+    {
+      "id": "359801909",
+      "nombre": "Colágeno Plus Star + Vitamina C Star",
+      "marca_antes": null,
+      "marca_nueva": "Star Nutrition"
+    },
+    {
+      "id": "359801905",
+      "nombre": "Colágeno Sport Star + Vitamina C Star",
+      "marca_antes": null,
+      "marca_nueva": "Star Nutrition"
+    },
+    {
+      "id": "359801900",
+      "nombre": "Colágeno Star + Vitamina C Star",
+      "marca_antes": null,
+      "marca_nueva": "Star Nutrition"
+    },
+    {
+      "id": "365361510",
+      "nombre": "One Fit - 2x Proteina",
+      "marca_antes": null,
+      "marca_nueva": "One Fit"
+    },
+    {
+      "id": "365361513",
+      "nombre": "One Fit - 2x Proteina + 2x Creatina 200g",
+      "marca_antes": null,
+      "marca_nueva": "One Fit"
+    },
+    {
+      "id": "365361526",
+      "nombre": "One Fit - Creatina 200g + Magnesio 150g",
+      "marca_antes": null,
+      "marca_nueva": "One Fit"
+    },
+    {
+      "id": "365361527",
+      "nombre": "One Fit - Proteina + 2 Creatinas 200g",
+      "marca_antes": null,
+      "marca_nueva": "One Fit"
+    },
+    {
+      "id": "365361520",
+      "nombre": "One Fit - Proteina + Creatina + Magnesio",
+      "marca_antes": null,
+      "marca_nueva": "One Fit"
+    },
+    {
+      "id": "365361503",
+      "nombre": "One Fit - Proteina + Creatina 200g",
+      "marca_antes": null,
+      "marca_nueva": "One Fit"
+    },
+    {
+      "id": "365361497",
+      "nombre": "One Fit - Proteina + Magnesio 150g",
+      "marca_antes": null,
+      "marca_nueva": "One Fit"
+    },
+    {
+      "id": "359801914",
+      "nombre": "Proteína ENA + Creatina ENA 300g",
+      "marca_antes": null,
+      "marca_nueva": "ENA"
+    },
+    {
+      "id": "359801916",
+      "nombre": "Shaker Gold + Proteína Gold",
+      "marca_antes": null,
+      "marca_nueva": "Gold Nutrition"
+    },
+    {
+      "id": "364184314",
+      "nombre": "STAR NUTRITION - CREATINA + PROTEINA DOYPACK",
+      "marca_antes": null,
+      "marca_nueva": "Star Nutrition"
+    },
+    {
+      "id": "365958980",
+      "nombre": "STAR NUTRITION - PROTEINA + CREATINA DOYPACK",
+      "marca_antes": null,
+      "marca_nueva": "Star Nutrition"
+    },
+    {
+      "id": "360791451",
+      "nombre": "STAR NUTRITION - WHEY PROTEIN ISOLATE 2LB",
+      "marca_antes": "STAR NUTRITION",
+      "marca_nueva": "Star Nutrition"
+    }
+  ]
+}
