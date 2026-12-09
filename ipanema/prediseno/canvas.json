@@ -112,11 +112,11 @@
     "C-Opiniones.dc.html": {
       "h": 440,
       "is_interactive": true,
-      "page": "compu",
-      "title": "Nuevo · Opiniones 5 estrellas (las flechas funcionan)",
+      "page": "anterior",
+      "title": "Opiniones 5 estrellas (sacada del inicio, a pedido)",
       "w": 1280,
-      "x": 1440,
-      "y": 5240
+      "x": 0,
+      "y": 4000
     },
     "C-Pie.dc.html": {
       "h": 290,
@@ -376,7 +376,7 @@
       "y": 1060
     },
     "Todo-compu.dc.html": {
-      "h": 5250,
+      "h": 4810,
       "is_interactive": true,
       "page": "compu",
       "title": "TODO · Inicio completo (se arma con las partes)",
@@ -403,7 +403,7 @@
       "y": 2160
     },
     "Web-inicio.dc.html": {
-      "h": 5250,
+      "h": 4810,
       "is_interactive": true,
       "page": "web",
       "title": "3 · El inicio entero de arriba a abajo (ideal para comentar cada parte)",
