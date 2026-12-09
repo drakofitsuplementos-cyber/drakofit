@@ -1,0 +1,181 @@
+<!-- Portada rotativa (3 imágenes) · bloque de código del borrador Ipanema. Fuente del diseño: prediseno/C-Carrusel.dc.html -->
+<style>
+#dkh{--dkh-b:#800020;--dkh-o:#c9a227;--dkh-o2:#e3c562;position:relative;overflow:hidden;width:100%;height:600px;font-family:Inter,system-ui,sans-serif;color:#141414;background:#141414;touch-action:pan-y}
+#dkh *{box-sizing:border-box}
+#dkh .dkh-s{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+#dkh .dkh-s.on{opacity:1;visibility:visible}
+#dkh .dkh-tx{position:absolute;left:7%;top:0;bottom:0;width:48%;display:flex;flex-direction:column;justify-content:center;gap:22px;z-index:2}
+#dkh .dkh-pill{align-self:flex-start;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px}
+#dkh h2{margin:0;font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:clamp(44px,6.4vw,96px);line-height:.95;text-transform:uppercase;letter-spacing:-.01em}
+#dkh h2 .dkh-tag{display:inline-block;padding:0 .25em .06em;border-radius:.2em;transform:rotate(-2deg);margin-top:.1em}
+#dkh p{margin:0;font-size:clamp(16px,1.6vw,22px);line-height:1.4;max-width:600px}
+#dkh .dkh-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:clamp(16px,1.4vw,20px);padding:17px 30px;border-radius:999px;transition:transform .15s,box-shadow .15s}
+#dkh .dkh-btn:hover{transform:translateY(-2px)}
+#dkh .dkh-fila{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+#dkh .dkh-reloj{display:flex;align-items:center;gap:6px;font-family:Oswald,sans-serif;font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+#dkh .dkh-reloj small{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:#5e5a55;line-height:1.2;margin-right:4px}
+#dkh .dkh-reloj b{background:#141414;color:var(--dkh-o2);border-radius:10px;padding:3px 11px}
+#dkh .dkh-art{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:42%;max-width:600px;aspect-ratio:1;z-index:1}
+#dkh .dkh-art img{position:absolute;filter:drop-shadow(0 14px 12px rgba(40,20,0,.32))}
+#dkh .dkh-flota{animation:dkhFlota 4s ease-in-out infinite}
+#dkh .dkh-flota.b{animation-delay:-1.3s}#dkh .dkh-flota.c{animation-delay:-2.6s}
+@keyframes dkhFlota{0%,100%{translate:0 0}50%{translate:0 -10px}}
+#dkh .dkh-card{position:absolute;display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:12px 20px 12px 12px;box-shadow:0 16px 40px rgba(20,20,20,.16);color:#141414}
+#dkh .dkh-card i{width:46px;height:46px;border-radius:50%;background:var(--dkh-b);display:flex;align-items:center;justify-content:center;flex:none}
+#dkh .dkh-card span{display:flex;flex-direction:column;line-height:1.25;font-size:14px;color:#5e5a55}
+#dkh .dkh-card b{color:#141414}
+#dkh .dkh-card span>b:first-child{font-size:18px}
+#dkh .dkh-sello{position:absolute;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;line-height:1.02;text-align:center}
+#dkh .dkh-pasos{display:flex;align-items:flex-start}
+#dkh .dkh-paso{width:130px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-weight:700;font-size:15px;line-height:1.25;opacity:.55;transition:opacity .3s}
+#dkh .dkh-paso i{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-style:normal;font-family:Oswald,sans-serif;font-size:24px;display:flex;align-items:center;justify-content:center;transition:all .3s}
+#dkh .dkh-paso.on{opacity:1}
+#dkh .dkh-paso.on i{background:var(--dkh-o2);color:#141414;box-shadow:0 0 0 8px rgba(227,197,98,.25)}
+#dkh .dkh-linea{width:34px;height:3px;background:rgba(227,197,98,.5);margin-top:25px}
+#dkh .dkh-chat{position:absolute;right:7%;top:50%;width:min(470px,36%);background:#f6f4f1;border-radius:28px;box-shadow:0 40px 90px rgba(0,0,0,.5);overflow:hidden;color:#141414;transform:translateY(-50%) rotate(-2deg);z-index:1}
+#dkh .dkh-chat header{height:70px;background:var(--dkh-b);display:flex;align-items:center;gap:12px;padding:0 20px;color:#fff}
+#dkh .dkh-chat header img{width:46px;height:46px;border-radius:50%;background:#000;object-fit:cover}
+#dkh .dkh-msgs{padding:20px;display:flex;flex-direction:column;gap:12px;min-height:330px}
+#dkh .dkh-m{max-width:80%;border-radius:18px;padding:11px 15px;font-size:16px;line-height:1.4;opacity:0;transform:translateY(12px);transition:all .35s}
+#dkh .dkh-m.yo{align-self:flex-end;background:var(--dkh-o2);border-bottom-right-radius:4px}
+#dkh .dkh-m.el{align-self:flex-start;background:#fff;border-bottom-left-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+#dkh .dkh-m.ver{opacity:1;transform:none}
+#dkh .dkh-flecha{position:absolute;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 6px 18px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5}
+#dkh .dkh-flecha.izq{left:20px}#dkh .dkh-flecha.der{right:20px}
+#dkh .dkh-puntos{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:10px;z-index:5}
+#dkh .dkh-puntos button{width:10px;height:10px;border-radius:5px;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer;transition:width .3s}
+#dkh .dkh-puntos button.on{width:34px;background:#fff}
+#dkh.claro .dkh-puntos button{background:rgba(20,20,20,.3)}#dkh.claro .dkh-puntos button.on{background:#141414}
+@media (max-width:767px){
+  #dkh{height:auto;min-height:640px}
+  #dkh .dkh-s{display:flex;flex-direction:column}
+  #dkh .dkh-tx{position:relative;left:auto;width:auto;padding:34px 20px 0;gap:14px;align-items:flex-start}
+  #dkh h2{font-size:46px}
+  #dkh p{font-size:16px}
+  #dkh .dkh-btn{padding:14px 24px;font-size:16px}
+  #dkh .dkh-reloj{font-size:22px}
+  #dkh .dkh-art{position:relative;right:auto;top:auto;transform:none;width:300px;max-width:88%;margin:6px auto 0}
+  #dkh .dkh-card.env{display:none}
+  #dkh .dkh-paso{width:96px;font-size:13px}
+  #dkh .dkh-linea{width:14px}
+  #dkh .dkh-chat{position:relative;right:auto;top:auto;width:auto;margin:22px 20px 60px;transform:rotate(-1deg)}
+  #dkh .dkh-msgs{min-height:0;padding:14px;gap:9px}
+  #dkh .dkh-m{font-size:14px}
+  #dkh .dkh-flecha{display:none}
+  #dkh .dkh-s{position:absolute}
+  #dkh .dkh-s.on{position:relative}
+}
+@media (prefers-reduced-motion:reduce){#dkh .dkh-flota{animation:none}#dkh .dkh-s{transition:none}}
+</style>
+<section id="dkh" class="claro" aria-roledescription="carrusel" aria-label="Novedades de Drakofit">
+  <!-- 1 · Despacho -->
+  <div class="dkh-s on" style="background:radial-gradient(ellipse 70% 90% at 72% 55%,#fffaf0 0%,#f6e7bd 55%,#ecd391 100%)" aria-label="1 de 3">
+    <div class="dkh-tx">
+      <span class="dkh-pill" style="background:rgba(128,0,32,.1);color:#800020"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>CABA y alrededores</span>
+      <h2 class="dkh-desp-tit">Despachamos<br><span class="dkh-tag" style="background:#800020;color:#fff">hoy mismo</span></h2>
+      <p style="color:#3b3732" class="dkh-desp-txt">Pedí antes de las <b>11:00</b> (días hábiles) y tu pedido sale hoy. En CABA llega en 24 hs con moto propia.</p>
+      <div class="dkh-fila">
+        <a class="dkh-btn" href="/productos/" style="background:#141414;color:#fff;box-shadow:0 10px 24px rgba(20,20,20,.25)">Comprar ahora <span aria-hidden="true">→</span></a>
+        <span class="dkh-reloj" aria-live="off"><small>CIERRA<br>EN</small><b data-dkh="hh">00</b>:<b data-dkh="mm">00</b>:<b data-dkh="ss">00</b></span>
+      </div>
+    </div>
+    <div class="dkh-art" aria-hidden="true">
+      <span style="position:absolute;inset:6%;border-radius:50%;border:3px solid #c9a227;opacity:.45"></span>
+      <img class="dkh-flota" src="https://cdn.jsdelivr.net/gh/drakofitsuplementos-cyber/drakofit@9bc59c0de3b7d33a3cdcecc6d8c11acac94dbae4/ipanema/prediseno/recortes/body-whey.webp" alt="" style="left:6%;bottom:14%;height:52%;rotate:-7deg">
+      <img class="dkh-flota b" src="https://cdn.jsdelivr.net/gh/drakofitsuplementos-cyber/drakofit@9bc59c0de3b7d33a3cdcecc6d8c11acac94dbae4/ipanema/prediseno/recortes/star-creatina-1kg.webp" alt="" style="right:4%;bottom:14%;height:46%;rotate:7deg">
+      <img class="dkh-flota c" src="https://cdn.jsdelivr.net/gh/drakofitsuplementos-cyber/drakofit@9bc59c0de3b7d33a3cdcecc6d8c11acac94dbae4/ipanema/prediseno/recortes/onefit-whey.webp" alt="" style="left:28%;bottom:10%;height:60%">
+      <img class="dkh-flota b" src="https://cdn.jsdelivr.net/gh/drakofitsuplementos-cyber/drakofit@9bc59c0de3b7d33a3cdcecc6d8c11acac94dbae4/ipanema/prediseno/recortes/star-creatina-300.webp" alt="" style="right:20%;bottom:6%;height:30%;rotate:10deg">
+      <span class="dkh-sello dkh-sello-hoy" style="right:-2%;bottom:30%;width:104px;height:104px;border:4px solid #800020;color:#800020;background:rgba(255,250,240,.7);rotate:-14deg"><span style="font-size:14px;letter-spacing:.12em">Sale</span><span style="font-size:30px" class="dkh-sale">HOY</span><span style="font-size:11px;letter-spacing:.12em">Drakofit</span></span>
+    </div>
+    <div class="dkh-card env" style="right:4%;top:8%;z-index:3"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></i><span><b>Envío gratis</b>CABA desde <b>$80.000</b> · todo el país desde <b>$140.000</b></span></div>
+  </div>
+  <!-- 2 · 15% OFF -->
+  <div class="dkh-s" style="background:radial-gradient(ellipse 80% 100% at 75% 50%,#a3122f 0%,#800020 45%,#4a0013 100%);color:#fff" aria-label="2 de 3">
+    <div class="dkh-tx">
+      <h2 style="display:flex;align-items:center;gap:18px;line-height:.85"><span style="font-size:clamp(110px,15vw,210px);color:#e3c562;letter-spacing:-.03em">15%</span><span style="display:flex;flex-direction:column;align-items:flex-start;gap:12px"><span class="dkh-tag" style="background:#fff;color:#800020;font-size:.9em;transform:rotate(-3deg)">OFF</span><span style="font-size:.38em;line-height:1.05">con transferencia<br><span style="color:#e3c562">&amp; efectivo</span></span></span></h2>
+      <div class="dkh-pasos">
+        <div class="dkh-paso on"><i>1</i>Elegí tus productos</div><span class="dkh-linea"></span>
+        <div class="dkh-paso"><i>2</i>Pagá con transferencia o efectivo</div><span class="dkh-linea"></span>
+        <div class="dkh-paso"><i>3</i>Ahorrás 15% al instante</div>
+      </div>
+      <a class="dkh-btn" href="/productos/" style="background:#c9a227;color:#141414;box-shadow:0 10px 24px rgba(0,0,0,.3)">Ver productos <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="dkh-art" aria-hidden="true">
+      <span style="position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff 0%,#f6f1ea 70%);box-shadow:0 30px 80px rgba(0,0,0,.35)"></span>
+      <img class="dkh-flota" src="https://cdn.jsdelivr.net/gh/drakofitsuplementos-cyber/drakofit@9bc59c0de3b7d33a3cdcecc6d8c11acac94dbae4/ipanema/prediseno/recortes/star-creatina-1kg.webp" alt="" style="left:16%;bottom:24%;height:44%">
+      <img class="dkh-flota b" src="https://cdn.jsdelivr.net/gh/drakofitsuplementos-cyber/drakofit@9bc59c0de3b7d33a3cdcecc6d8c11acac94dbae4/ipanema/prediseno/recortes/star-whey-2lb.webp" alt="" style="right:14%;bottom:22%;height:60%">
+      <span class="dkh-sello" style="right:0;top:2%;width:130px;height:130px;background:#141414;color:#e3c562;box-shadow:0 10px 30px rgba(0,0,0,.35);rotate:8deg"><span style="font-size:16px;letter-spacing:.1em">Ahorrás</span><span style="font-size:46px">15%</span></span>
+    </div>
+  </div>
+  <!-- 3 · Asesoramiento -->
+  <div class="dkh-s" style="background:radial-gradient(ellipse 55% 80% at 74% 50%,#4a0013 0%,#1d1010 55%,#141414 100%);color:#fff" aria-label="3 de 3">
+    <div class="dkh-tx">
+      <span class="dkh-pill" style="background:rgba(255,255,255,.1)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#e3c562" stroke-width="2.2" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>Tienda online · envíos a todo el país</span>
+      <h2>Te asesoramos<br><span class="dkh-tag" style="background:#c9a227;color:#141414">por chat</span></h2>
+      <p style="color:#d6cfc4">¿No sabés qué tomar? Escribinos y te recomendamos lo ideal para tu objetivo. De persona a persona, sin vueltas.</p>
+      <a class="dkh-btn" href="https://wa.me/5491176387287?text=Hola!%20Quiero%20que%20me%20asesoren" target="_blank" rel="noopener" style="background:#c9a227;color:#141414">Escribinos por WhatsApp <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="dkh-chat" aria-hidden="true">
+      <header><img src="https://cdn.jsdelivr.net/gh/drakofitsuplementos-cyber/drakofit@9bc59c0de3b7d33a3cdcecc6d8c11acac94dbae4/ipanema/prediseno/recortes/logo-wsp.webp" alt=""><span style="display:flex;flex-direction:column;line-height:1.2"><b style="font-size:17px">Drakofit</b><span style="font-size:13px;color:#f1d9de">● en línea</span></span></header>
+      <div class="dkh-msgs">
+        <div class="dkh-m yo">¡Hola! Quiero ganar masa muscular, ¿qué me recomiendan?</div>
+        <div class="dkh-m el">¡Hola! Para arrancar te recomendamos proteína + creatina. Mirá esta opción:</div>
+        <div class="dkh-m el" style="display:flex;align-items:center;gap:12px"><span style="width:76px;height:76px;border-radius:12px;background:#f6f4f1;display:flex;align-items:center;justify-content:center;flex:none"><img src="https://cdn.jsdelivr.net/gh/drakofitsuplementos-cyber/drakofit@9bc59c0de3b7d33a3cdcecc6d8c11acac94dbae4/ipanema/prediseno/recortes/star-whey-2lb.webp" alt="" style="height:62px"></span><span><b>Whey Protein + Creatina</b><br><span style="display:inline-block;margin-top:6px;background:#800020;color:#fff;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px">Ver productos</span></span></div>
+        <div class="dkh-m yo">¡Genial, me lo llevo!</div>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="dkh-flecha izq" aria-label="Imagen anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.4" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button type="button" class="dkh-flecha der" aria-label="Imagen siguiente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.4" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  <div class="dkh-puntos"><button type="button" class="on" aria-label="Ir a la imagen 1"></button><button type="button" aria-label="Ir a la imagen 2"></button><button type="button" aria-label="Ir a la imagen 3"></button></div>
+</section>
+<script>
+(function(){
+  var r=document.getElementById('dkh'); if(!r||r.dataset.ok) return; r.dataset.ok=1;
+  var S=r.querySelectorAll('.dkh-s'), P=r.querySelectorAll('.dkh-puntos button'), idx=0, t=0, pausa=false;
+  function ir(i){ idx=(i+S.length)%S.length; t=0;
+    S.forEach(function(s,k){s.classList.toggle('on',k===idx);});
+    P.forEach(function(p,k){p.classList.toggle('on',k===idx);});
+    r.classList.toggle('claro',idx===0);
+    if(idx===2) chat(); }
+  P.forEach(function(p,k){p.addEventListener('click',function(){ir(k);});});
+  r.querySelector('.izq').addEventListener('click',function(){ir(idx-1);});
+  r.querySelector('.der').addEventListener('click',function(){ir(idx+1);});
+  r.addEventListener('mouseenter',function(){pausa=true;}); r.addEventListener('mouseleave',function(){pausa=false;});
+  var x0=null; r.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  r.addEventListener('touchend',function(e){ if(x0===null) return; var d=e.changedTouches[0].clientX-x0; if(Math.abs(d)>45) ir(idx+(d<0?1:-1)); x0=null; });
+  var M=r.querySelectorAll('.dkh-m'), tc=[];
+  function chat(){ tc.forEach(clearTimeout); M.forEach(function(m){m.classList.remove('ver');});
+    [300,1300,2100,3000].forEach(function(ms,k){ tc.push(setTimeout(function(){M[k].classList.add('ver');},ms)); }); }
+  // pasos del 15%
+  var PS=r.querySelectorAll('.dkh-paso'), ps=0;
+  // reloj de despacho: hora Argentina, corte 11:00 de lunes a viernes
+  function ar(){ return new Date(new Date().toLocaleString('en-US',{timeZone:'America/Argentina/Buenos_Aires'})); }
+  function dd(n){return (n<10?'0':'')+n;}
+  var tit=r.querySelector('.dkh-desp-tit'), txt=r.querySelector('.dkh-desp-txt'), reloj=r.querySelector('.dkh-reloj'), sale=r.querySelector('.dkh-sale');
+  function despacho(){
+    var a=ar(), d=a.getDay(), h=a.getHours();
+    var habil=d>=1&&d<=5;
+    if(habil&&h<11){
+      var rest=(11-h)*3600-a.getMinutes()*60-a.getSeconds();
+      r.querySelector('[data-dkh=hh]').textContent=dd(Math.floor(rest/3600));
+      r.querySelector('[data-dkh=mm]').textContent=dd(Math.floor(rest%3600/60));
+      r.querySelector('[data-dkh=ss]').textContent=dd(rest%60);
+      if(reloj.style.display) { reloj.style.display=''; }
+      if(tit.dataset.m!=='hoy'){ tit.dataset.m='hoy'; tit.innerHTML='Despachamos<br><span class="dkh-tag" style="background:#800020;color:#fff">hoy mismo</span>'; sale.textContent='HOY'; }
+    } else {
+      var prox=(d===5||d===6||(d===0))?'el lunes':'mañana';
+      reloj.style.display='none';
+      if(tit.dataset.m!==prox){ tit.dataset.m=prox; tit.innerHTML='Pedí hoy,<br><span class="dkh-tag" style="background:#800020;color:#fff">sale '+prox+'</span>';
+        txt.innerHTML='Despachamos de lunes a viernes: pedí antes de las <b>11:00</b> y sale el mismo día. En CABA llega en 24 hs con moto propia.';
+        sale.textContent=prox==='mañana'?'MAÑANA':'LUNES'; sale.style.fontSize=prox==='mañana'?'20px':'26px'; }
+    }
+  }
+  despacho();
+  setInterval(function(){
+    despacho();
+    ps=(ps+1)%3; PS.forEach(function(p,k){p.classList.toggle('on',k===ps);});
+    if(!pausa){ t++; if(t>=7) ir(idx+1); }
+  },1000);
+})();
+</script>

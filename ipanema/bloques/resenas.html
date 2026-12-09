@@ -1,0 +1,62 @@
+<!-- Reseñas de Google Maps · bloque de código del borrador Ipanema. Fuente: prediseno/C-Resenas.dc.html.
+     Lee resenas-google.json del repo (rama main); si no carga, muestra las de abajo (copiadas textuales). -->
+<style>
+#dkr{font-family:Inter,system-ui,sans-serif;color:#141414;background:#f6f4f1}
+#dkr *{box-sizing:border-box}
+#dkr .dkr-cab{max-width:1280px;margin:0 auto;padding:48px 24px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+#dkr .dkr-tit{display:flex;align-items:center;gap:14px}
+#dkr .dkr-ico{width:52px;height:52px;border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(20,20,20,.08);display:flex;align-items:center;justify-content:center}
+#dkr h2{margin:0;font-family:Oswald,sans-serif;font-weight:600;font-size:30px;line-height:1.1;text-transform:uppercase}
+#dkr .dkr-nota{display:flex;align-items:center;gap:8px;color:#4f4a44}
+#dkr .dkr-nota b{color:#141414;font-size:17px}
+#dkr .dkr-st{color:#f4b400;letter-spacing:2px}
+#dkr .dkr-bt{display:flex;gap:10px;flex-wrap:wrap}
+#dkr .dkr-bt a{height:42px;padding:0 18px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;display:flex;align-items:center}
+#dkr .dkr-vent{overflow:hidden;padding:0 0 52px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+#dkr .dkr-cinta{display:flex;gap:16px;width:max-content;padding:4px 0 8px;animation:dkrCinta 70s linear infinite}
+#dkr .dkr-cinta:hover{animation-play-state:paused}
+@keyframes dkrCinta{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+#dkr figure{flex:none;width:320px;margin:0;background:#fff;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 10px rgba(20,20,20,.05)}
+#dkr .dkr-quien{display:flex;align-items:center;gap:10px}
+#dkr .dkr-av{width:38px;height:38px;border-radius:50%;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+#dkr .dkr-quien span{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+#dkr .dkr-quien b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dkr .dkr-quien small{font-size:12px;color:#8a847c}
+#dkr blockquote{margin:0;font-size:15px;line-height:1.45}
+@media (max-width:767px){#dkr .dkr-cab{padding:36px 16px 18px}#dkr h2{font-size:26px}#dkr figure{width:270px}}
+@media (prefers-reduced-motion:reduce){#dkr .dkr-cinta{animation:none}#dkr .dkr-vent{overflow-x:auto}}
+</style>
+<section id="dkr" aria-labelledby="dkr-t">
+  <div class="dkr-cab">
+    <div class="dkr-tit">
+      <span class="dkr-ico"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7.9 2 4.5 5.4 4.5 9.5c0 5 7.5 12.5 7.5 12.5s7.5-7.5 7.5-12.5C19.5 5.4 16.1 2 12 2z" fill="#EA4335"/><circle cx="12" cy="9.5" r="3" fill="#fff"/></svg></span>
+      <div><h2 id="dkr-t">Google Maps</h2><span class="dkr-nota"><b data-dkr="prom">5,0</b><span class="dkr-st" aria-hidden="true">★★★★★</span><span data-dkr="tot">42 reseñas</span></span></div>
+    </div>
+    <div class="dkr-bt">
+      <a href="https://g.page/r/CfDn_0LoaXYvEBM/review" target="_blank" rel="noopener" style="border:1.5px solid #141414;color:#141414">Dejá tu reseña</a>
+      <a href="https://maps.google.com/?cid=3420037413311866864" target="_blank" rel="noopener" style="background:#800020;color:#fff">Ver en Google Maps</a>
+    </div>
+  </div>
+  <div class="dkr-vent"><div class="dkr-cinta" role="list"></div></div>
+</section>
+<script>
+(function(){
+  var r=document.getElementById('dkr'); if(!r||r.dataset.ok) return; r.dataset.ok=1;
+  var BASE=[{"n": "Carlos Luis", "t": "Excelente precio y calidad", "s": 5}, {"n": "Milagros Zaira", "t": "Buenisima la atencion y los precios!! Superrr recomendable 😊", "s": 5}, {"n": "Sebastian Guzzo", "t": "Buena calidad de productos", "s": 5}, {"n": "Freyder González Orellana", "t": "Excelente vendedor y producto", "s": 5}, {"n": "Matias Loprieno", "t": "Le compré un producto para fitness,o sea creatina es muy buen producto y aún precio,súper accesible, recomendable y muy buen trato!!!!", "s": 5}, {"n": "Sofia Macri", "t": "Productos de calidad y los mejores precios. La atención de los chicos impecable, pude comprar y retirar en el día", "s": 4}, {"n": "lucas silva", "t": "Genial 👌 Puntualidad Precio producto 🙌", "s": 5}, {"n": "Leonardo Podworny", "t": "Buenos precios, excelente atencion y disponibilidad!", "s": 5}, {"n": "Vailife Wellness TV", "t": "Buen precio, responsable y amable!!! Lo recomiendo!!!", "s": 5}, {"n": "Emiliano Lescano", "t": "Excelente producto y atención. Muy recomendable 💯", "s": 5}, {"n": "Federico Guzmán", "t": "Exelente puntual .", "s": 5}, {"n": "Tu Óptica", "t": "Unos capos , buenos precios , excelente atención y rapidez", "s": 5}];
+  var C=['#800020','#c9a227','#141414','#4285F4','#34A853','#5c0017'];
+  function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+  function pintar(lista){
+    var h=lista.map(function(x,k){var s=Math.max(1,Math.min(5,x.s||5));
+      return '<figure role="listitem"><div class="dkr-quien"><span class="dkr-av" style="background:'+C[k%C.length]+'">'+esc((x.n||'?').trim().charAt(0).toUpperCase())+'</span><span><b>'+esc(x.n)+'</b><small>Reseña en Google Maps</small></span></div><span class="dkr-st" aria-label="'+s+' estrellas">'+'★★★★★'.slice(0,s)+'</span><blockquote>“'+esc(x.t)+'”</blockquote></figure>';}).join('');
+    r.querySelector('.dkr-cinta').innerHTML=h+h.replace(/role="listitem"/g,'aria-hidden="true"');
+  }
+  pintar(BASE);
+  fetch('https://raw.githubusercontent.com/drakofitsuplementos-cyber/drakofit/main/resenas-google.json',{cache:'no-store'})
+    .then(function(x){return x.json();}).then(function(d){
+      var l=(d.reviews||[]).filter(function(x){return x.t;}).slice(0,12);
+      if(l.length>=4) pintar(l);
+      if(d.promedio) r.querySelector('[data-dkr=prom]').textContent=String(d.promedio.toFixed(1)).replace('.',',');
+      if(d.total) r.querySelector('[data-dkr=tot]').textContent=d.total+' reseñas';
+    }).catch(function(){});
+})();
+</script>
