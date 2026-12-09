@@ -75,39 +75,23 @@ body{margin:0}
       </sc-for>
     </div>
     <div class="me-scroll" style="flex: 1; overflow-y: auto">
-      <!-- Categorías · Opción A: lista limpia, sin imágenes -->
-      <div style="display: {{ verCatA }}; flex-direction: column; padding: 4px 0 10px">
+      <!-- Categorías: lista limpia, sin imágenes -->
+      <div style="display: {{ verCat }}; flex-direction: column; padding: 4px 0 10px">
         <sc-for list="{{ categorias }}" as="c" hint-placeholder-count="8">
           <a href="{{ c.url }}" class="me-fila" style="display: flex; align-items: center; justify-content: space-between; margin: 0 18px; padding: 15px 2px; border-bottom: 1px solid #efe9e2; color: #141414; text-decoration: none; font-family: Oswald, sans-serif; font-weight: 600; font-size: 17px; letter-spacing: .04em; text-transform: uppercase">{{ c.n }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#800020" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
         </sc-for>
       </div>
-      <!-- Categorías · Opción B: nombre + qué vas a encontrar, con filete dorado -->
-      <div style="display: {{ verCatB }}; flex-direction: column; gap: 8px; padding: 12px 16px">
-        <sc-for list="{{ categorias }}" as="c" hint-placeholder-count="8">
-          <a href="{{ c.url }}" class="me-fila" style="display: flex; align-items: center; gap: 12px; padding: 11px 14px 11px 12px; border-radius: 12px; background: #f6f4f1; border-left: 3px solid #c9a227; color: #141414; text-decoration: none">
-            <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><b style="font-size: 15px">{{ c.n }}</b><span style="font-size: 12px; color: #6b665f">{{ c.d }}</span></span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#800020" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
-          </a>
-        </sc-for>
-      </div>
-      <!-- Categorías · Opción C: mosaico de 2 columnas, solo texto (colores de las tarjetas de compu) -->
-      <div style="display: {{ verCatC }}; flex-direction: column; padding: 14px 16px">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
-          <sc-for list="{{ categorias }}" as="c" hint-placeholder-count="8">
-            <a href="{{ c.url }}" style="grid-column: {{ c.col }}; height: 64px; border-radius: 12px; background: {{ c.fondo }}; color: {{ c.tinta }}; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 14px; text-decoration: none; font-family: Oswald, sans-serif; font-weight: 600; font-size: 15px; line-height: 1.1; letter-spacing: .04em; text-transform: uppercase">{{ c.n }}<span aria-hidden="true" style="font-family: Inter, sans-serif; color: {{ c.flecha }}">→</span></a>
-          </sc-for>
-        </div>
-      </div>
-      <div style="display: {{ verMar }}; flex-direction: column; gap: 10px; padding: 14px 16px">
+      <!-- Marcas: logos oficiales recortados, en mosaico damero (claro / oscuro según el logo) -->
+      <div style="display: {{ verMar }}; flex-direction: column; gap: 12px; padding: 14px 16px 18px">
         <span style="font-size: 12.5px; color: #6b665f">Marcas originales, compradas directo al distribuidor.</span>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
           <sc-for list="{{ marcas }}" as="m" hint-placeholder-count="8">
-            <a href="{{ m.url }}" style="height: 70px; border-radius: 14px; background: {{ m.fondo }}; color: {{ m.color }}; border: 1px solid {{ m.borde }}; display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; gap: 2px">
-              <b style="font-family: Oswald, sans-serif; font-weight: 600; font-size: {{ m.tam }}; letter-spacing: .06em; text-transform: uppercase; line-height: 1">{{ m.n }}</b>
-              <span style="font-size: 10.5px; opacity: .7">{{ m.d }}</span>
+            <a href="{{ m.url }}" class="me-marca" aria-label="{{ m.n }}" style="height: 84px; border-radius: 12px; background: {{ m.fondo }}; border: 1px solid {{ m.borde }}; display: flex; align-items: center; justify-content: center; padding: 0 9px; text-decoration: none">
+              <img src="{{ m.logo }}" alt="{{ m.n }}" style="max-width: 100%; max-height: {{ m.alto }}; width: auto; height: auto; object-fit: contain; display: block">
             </a>
           </sc-for>
         </div>
+        <a href="https://drakofit.com.ar/productos/" style="align-self: center; margin-top: 4px; font-family: Oswald, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #800020; text-decoration: none">Ver todos los productos →</a>
       </div>
       <div style="display: {{ verObj }}; flex-direction: column; gap: 8px; padding: 14px 16px">
         <sc-for list="{{ objetivos }}" as="o" hint-placeholder-count="6">
@@ -203,18 +187,17 @@ const k = Math.floor(f / 28) % anuncios.length, an = anuncios[k];
 const menuInicial = this.props.menu === 'abierto' && st.menu === undefined;
 const menu = menuInicial || !!st.menu;
 const hoja = !!st.hoja;
-const est = this.props.estilo || 'a';
 const tab = st.tab || (this.props.menu === 'abierto' && this.props.tab ? this.props.tab : 'cat');
 const salida = antes ? 'Sale hoy si comprás antes de las 11' : 'Sale ' + proxTxt;
 const MARCAS = [
-  { n: 'ENA', d: 'Sport Nutrition', tam: '26px', fondo: '#141414', color: '#fff', borde: '#141414' },
-  { n: 'Star', d: 'Nutrition', tam: '24px', fondo: '#141414', color: '#e3c562', borde: '#141414' },
-  { n: 'Gold', d: 'Nutrition', tam: '24px', fondo: '#c9a227', color: '#141414', borde: '#c9a227' },
-  { n: 'One Fit', d: 'Nutrition', tam: '20px', fondo: '#800020', color: '#fff', borde: '#800020' },
-  { n: 'Body Advance', d: 'Proteínas', tam: '15px', fondo: '#fff', color: '#141414', borde: '#e2dbd1' },
-  { n: 'Gentech', d: 'Suplementos', tam: '17px', fondo: '#fff', color: '#141414', borde: '#e2dbd1' },
-  { n: 'Optimum', d: 'Nutrition', tam: '17px', fondo: '#fff', color: '#141414', borde: '#e2dbd1' },
-  { n: 'BSN', d: 'Suplementos', tam: '20px', fondo: '#fff', color: '#141414', borde: '#e2dbd1' }
+  { n: 'ENA', q: 'ENA', logo: '/_blob/88dbe7aff0ea0ae88bdb8543fa825607', alto: '46px', fondo: '#fff', borde: '#e6e1da' },
+  { n: 'Gold Nutrition', q: 'Gold Nutrition', logo: '/_blob/1759f419cfed7552c894d77e96a0b290', alto: '50px', fondo: '#141414', borde: '#141414' },
+  { n: 'Optimum Nutrition', q: 'Optimum', logo: '/_blob/da7f351e82ac0e1f54533cc25aac2f8c', alto: '34px', fondo: '#141414', borde: '#141414' },
+  { n: 'Star Nutrition', q: 'Star Nutrition', logo: '/_blob/1953a045d71cb236e1b03da1eff6fe02', alto: '44px', fondo: '#fff', borde: '#e6e1da' },
+  { n: 'Gentech', q: 'Gentech', logo: '/_blob/aa276e8031c3565ab7b96f9234487f8f', alto: '30px', fondo: '#fff', borde: '#e6e1da' },
+  { n: 'One Fit', q: 'One Fit', logo: '/_blob/6a424994b06ec16e2516cdc5bc1227a1', alto: '50px', fondo: '#141414', borde: '#141414' },
+  { n: 'Body Advance', q: 'Body Advance', logo: '/_blob/ac1ad2c3609334a289594849337a9d97', alto: '28px', fondo: '#141414', borde: '#141414' },
+  { n: 'BSN', q: 'BSN', logo: '/_blob/8e938924713ebabee21df0eca07c7bcb', alto: '56px', fondo: '#fff', borde: '#e6e1da' }
 ];
 return {
   anunK: 'a' + k, anunA: an.a, anunB: an.b, anunColor: an.c, verReloj: an.reloj ? 'flex' : 'none',
@@ -227,17 +210,14 @@ return {
   abrirZona: () => this.setState({ hoja: true, menu: false }),
   cerrarTodo: () => this.setState({ menu: false, hoja: false }),
   tabs: [['cat', 'Categorías'], ['mar', 'Marcas'], ['obj', 'Objetivos']].map(([id, n]) => ({ n, sel: tab === id ? 'true' : 'false', linea: tab === id ? '#c9a227' : 'transparent', color: tab === id ? '#141414' : '#8a847c', elegir: () => this.setState({ tab: id }) })),
-  verCatA: tab === 'cat' && est === 'a' ? 'flex' : 'none', verCatB: tab === 'cat' && est === 'b' ? 'flex' : 'none', verCatC: tab === 'cat' && est === 'c' ? 'flex' : 'none', verMar: tab === 'mar' ? 'flex' : 'none', verObj: tab === 'obj' ? 'flex' : 'none',
+  verCat: tab === 'cat' ? 'flex' : 'none', verMar: tab === 'mar' ? 'flex' : 'none', verObj: tab === 'obj' ? 'flex' : 'none',
   categorias: [
-    ['Proteínas', 'proteinas', 'Whey, isolate y veganas'], ['Creatinas', 'creatinas', 'Monohidrato y micronizada'],
-    ['Pre-entrenos', 'pre-entrenos', 'Energía y foco para entrenar'], ['Aminoácidos', 'aminoacidos', 'BCAA, glutamina y beta alanina'],
-    ['Ganadores de peso', 'ganadores-de-peso', 'Para sumar calorías y masa'], ['Colágenos', 'colagenos', 'Articulaciones, piel y pelo'],
-    ['Vitaminas y minerales', 'vitaminas-y-minerales', 'Magnesio, vitamina C y más'], ['Combos y promos', 'combos-y-promos', 'Llevá más, pagá menos']
-  ].map(([n, u, d], i) => ({ n, d, url: 'https://drakofit.com.ar/' + u + '/',
-    col: i >= 6 ? '1 / 3' : 'auto',
-    fondo: i === 7 ? '#c9a227' : 'radial-gradient(120% 140% at 85% 20%, #3a000f 0%, #1c1c1c 55%, #0d0d0d 100%)',
-    tinta: i === 7 ? '#141414' : '#fff', flecha: i === 7 ? '#141414' : '#e3c562' })),
-  marcas: MARCAS.map(m => Object.assign({ url: 'https://drakofit.com.ar/search/?q=' + encodeURIComponent(m.n) }, m)),
+    ['Proteínas', 'proteinas'], ['Creatinas', 'creatinas'],
+    ['Pre-entrenos', 'pre-entrenos'], ['Aminoácidos', 'aminoacidos'],
+    ['Ganadores de peso', 'ganadores-de-peso'], ['Colágenos', 'colagenos'],
+    ['Vitaminas y minerales', 'vitaminas-y-minerales'], ['Combos y promos', 'combos-y-promos']
+  ].map(([n, u]) => ({ n, url: 'https://drakofit.com.ar/' + u + '/' })),
+  marcas: MARCAS.map(m => Object.assign({ url: 'https://drakofit.com.ar/search/?q=' + encodeURIComponent(m.q) }, m)),
   objetivos: [['01', 'Ganar músculo', 'proteinas'], ['02', 'Fuerza y rendimiento', 'creatinas'], ['03', 'Energía para entrenar', 'pre-entrenos'], ['04', 'Recuperarte mejor', 'aminoacidos'], ['05', 'Subir de peso', 'ganadores-de-peso'], ['06', 'Bienestar diario', 'vitaminas-y-minerales']].map(([k, n, u]) => ({ k, n, url: 'https://drakofit.com.ar/' + u + '/' })),
   zonaT1: zona ? 'Envío a CP ' + st.cp : 'Calculá tu envío',
   zonaT2: zona === 'caba' ? '· hoy / mañana' : zona === 'pais' ? '· 3 a 6 días' : '· ingresá tu CP',
