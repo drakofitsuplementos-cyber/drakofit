@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Celular · ficha de producto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.mf-h{margin:0;font-family:Oswald,sans-serif;font-weight:600;font-size:19px;letter-spacing:.03em;text-transform:uppercase}
+@keyframes mfIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.mf-in{animation:mfIn .3s ease-out}
+.mf-paso button{color:#fff}
+@media (prefers-reduced-motion:reduce){.mf-in{animation:none}}
+</style>
+</helmet>
+<main style="position: relative; width: 100%; background: #fff; color: #141414; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+  <div style="padding: 10px 16px 0">
+    <nav aria-label="Estás en" style="font-size: 12px; color: #8a847c; margin-bottom: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Inicio / Proteínas / <span style="color: #141414">Body Advance · Whey Protein 2 lb</span></nav>
+
+    <div style="position: relative; height: 330px; border-radius: 18px; background: #f6f4f1; display: flex; align-items: center; justify-content: center; overflow: hidden">
+      <span style="position: absolute; left: 12px; top: 12px; background: #800020; color: #fff; font-family: Oswald, sans-serif; font-weight: 600; font-size: 13px; padding: 2px 9px; border-radius: 6px">19% OFF</span>
+      <span style="position: absolute; right: 12px; top: 12px; display: flex; align-items: center; gap: 6px; background: #fff; border: 1px solid #ebe5dc; border-radius: 999px; padding: 4px 10px 4px 6px; font-size: 12px; font-weight: 600"><i style="width: 13px; height: 13px; border-radius: 50%; background: {{ sabColor }}"></i>{{ sabor }}</span>
+      <img src="/_blob/5b0c4946a8ea10283a6050378e63207e" alt="Body Advance Whey Protein 2 lb" style="height: 270px; width: auto; mix-blend-mode: multiply">
+      <span style="position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 11px; color: #6b665f">✓ 100% original · ✓ Sellado de fábrica · ✓ Vencimiento vigente</span>
+    </div>
+
+    <div style="margin-top: 14px">
+      <span style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .18em; color: #a8861c">BODY ADVANCE</span>
+      <h1 style="margin: 0 0 4px; font-family: Oswald, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.05; text-transform: uppercase">Whey Protein 2 lb</h1>
+      <a href="#mf-opiniones" style="display: inline-flex; gap: 6px; font-size: 12.5px; color: #8a847c; text-decoration: none"><span style="color: #c9a227; letter-spacing: 1px">★★★★★</span>5,0 · <span style="text-decoration: underline">20 opiniones</span></a>
+    </div>
+
+    <div style="margin-top: 12px; padding-bottom: 14px; border-bottom: 1px solid #ece6df; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap"><b style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 38px; line-height: 1; color: #800020">{{ pTransf }}</b><span style="font-size: 13px; font-weight: 600; color: #1f6f3f">con transferencia</span><s style="font-size: 13px; color: #a39d94">{{ pLista }}</s></div>
+      <div style="border: 1px solid #ece6df; border-radius: 12px; overflow: hidden; font-size: 12.5px">
+        <div style="padding: 8px 12px; background: #f3f8f4; display: flex; justify-content: space-between"><span style="color: #1f6f3f; font-weight: 700">Transferencia · 15% OFF</span><span><b>{{ pTransf }}</b> · ahorrás {{ pAhorro }}</span></div>
+        <div style="padding: 8px 12px; display: flex; justify-content: space-between; border-top: 1px solid #ece6df"><span style="color: #800020; font-weight: 700">Tarjeta</span><span><b>{{ pTarjeta }}</b> · 3 x {{ pCuota }}</span></div>
+      </div>
+      <span style="font-size: 12.5px; color: #4a4540">🥄 Te sale <b style="color: #141414">{{ pPorcion }} por porción</b> · 30 porciones de 30 g</span>
+    </div>
+
+    <div style="margin-top: 14px">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px"><span>Sabor: <b>{{ sabor }}</b></span><span style="color: {{ stockColor }}; font-weight: 600">{{ stockTxt }}</span></div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+        <sc-for list="{{ sabores }}" as="s" hint-placeholder-count="4">
+          <button type="button" onClick="{{ s.elegir }}" aria-pressed="{{ s.sel }}" style="display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 10px; border-radius: 12px; border: 1.5px solid {{ s.borde }}; background: {{ s.fondo }}; color: {{ s.texto }}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-align: left">
+            <i style="flex: none; width: 18px; height: 18px; border-radius: 50%; background: {{ s.color }}; border: 1px solid rgba(0,0,0,.12); opacity: {{ s.op }}"></i>
+            <span style="flex: 1; text-decoration: {{ s.tachado }}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ s.n }}</span>
+            <span style="display: {{ s.verAgot }}; font-size: 9.5px; font-weight: 700; color: {{ s.avisa }}; text-transform: uppercase">Avisame</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <sc-if value="{{ hayStock }}" hint-placeholder-val="{{ true }}">
+    <div class="mf-in" style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; gap: 8px">
+        <div class="mf-paso" style="display: flex; align-items: center; height: 52px; border-radius: 12px; background: #141414; color: #fff">
+          <button type="button" onClick="{{ menos }}" aria-label="Uno menos" style="width: 40px; height: 100%; border: 0; background: none; font-size: 20px">−</button><b style="width: 22px; text-align: center">{{ cant }}</b><button type="button" onClick="{{ mas }}" aria-label="Uno más" style="width: 40px; height: 100%; border: 0; background: none; font-size: 20px">+</button>
+        </div>
+        <a href="#" aria-label="Carrito, agregar" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 12px; background: #800020; color: #fff; text-decoration: none; font-family: Oswald, sans-serif; font-weight: 600; font-size: 17px; letter-spacing: .04em; text-transform: uppercase">Agregar al carrito</a>
+      </div>
+      <a href="https://drakofit.com.ar/checkout/" style="display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px; border-radius: 12px; background: #c9a227; color: #141414; text-decoration: none">
+        <span style="width: 30px; height: 30px; border-radius: 50%; background: #141414; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="#e3c562" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></span>
+        <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.15"><b style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 16px; letter-spacing: .04em; text-transform: uppercase">Comprar ahora</b><span style="font-size: 11px; color: #3a3226">Directo al pago, sin pasar por el carrito</span></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ agotado }}" hint-placeholder-val="{{ false }}">
+    <div class="mf-in" style="margin-top: 14px; border-radius: 16px; border: 1.5px solid #c9a227; background: #fffdf6; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; gap: 10px; align-items: flex-start">
+        <span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #141414; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e3c562" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 003.4 0"></path></svg></span>
+        <span style="display: flex; flex-direction: column; line-height: 1.3"><b style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 17px; text-transform: uppercase">{{ sabor }} está agotado</b><span style="font-size: 12.5px; color: #4a4540">Pedilo por WhatsApp: te avisamos apenas entre y te lo separamos.</span></span>
+      </div>
+      <span style="font-size: 12px; color: #6b665f">El botón de abajo ya arma el mensaje con producto, sabor, cantidad y link.</span>
+      <span style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: #4a4540">Hay stock de:
+        <sc-for list="{{ alternativas }}" as="a" hint-placeholder-count="3"><button type="button" onClick="{{ a.elegir }}" style="display: flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px 0 5px; border-radius: 999px; border: 1px solid #d9d2c8; background: #fff; font: inherit; font-size: 11.5px; font-weight: 600"><i style="width: 12px; height: 12px; border-radius: 50%; background: {{ a.color }}"></i>{{ a.n }}</button></sc-for>
+      </span>
+    </div>
+    </sc-if>
+
+    <div style="margin-top: 14px; border: 1px solid #ece6df; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; align-items: center"><b style="font-size: 13.5px">🚚 {{ envTitulo }}</b><button type="button" onClick="{{ cambiar }}" style="display: {{ verCambiar }}; border: 0; background: none; padding: 0; font: inherit; font-size: 12px; font-weight: 600; color: #800020; text-decoration: underline">Cambiar</button></div>
+      <div style="display: {{ verForm }}; gap: 8px">
+        <input id="mf-cp" inputmode="numeric" maxlength="8" placeholder="Tu código postal" aria-label="Código postal" onInput="{{ cpInput }}" onKeyDown="{{ cpKey }}" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; border: 1.5px solid #d9d2c8; border-radius: 10px; padding: 0 12px; font: inherit; font-size: 16px; outline: 0">
+        <button type="button" onClick="{{ calcular }}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #141414; color: #fff; font: inherit; font-weight: 700">Calcular</button>
+      </div>
+      <span style="display: {{ verErr }}; font-size: 12px; color: #800020">Ingresá un código postal de 4 números.</span>
+      <div style="display: {{ verRes }}; flex-direction: column; gap: 8px">
+        <sc-if value="{{ esCaba }}" hint-placeholder-val="{{ false }}"><dc-import name="C-Despacho" hint-size="100%,150px"></dc-import></sc-if>
+        <sc-for list="{{ opciones }}" as="o" hint-placeholder-count="2">
+          <div style="display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 1px solid #ece6df; border-radius: 10px"><span style="display: flex; flex-direction: column; line-height: 1.3"><b style="font-size: 13px">{{ o.nombre }}</b><span style="font-size: 11.5px; color: #6b665f">{{ o.detalle }}</span></span><b style="font-size: 13px; color: {{ o.color }}; white-space: nowrap">{{ o.precio }}</b></div>
+        </sc-for>
+      </div>
+    </div>
+
+    <a href="{{ wspDudas }}" target="_blank" rel="noopener" style="margin-top: 10px; display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 14px; background: #f6f4f1; color: #141414; text-decoration: none">
+      <span style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #1f6f3f; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2z"></path></svg></span>
+      <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.3"><b style="font-size: 13.5px">¿Dudas? Te asesoramos</b><span style="font-size: 12px; color: #6b665f">Sabor, cómo tomarlo o qué combinar.</span></span>›
+    </a>
+
+    <div style="margin-top: 22px; border: 1.5px solid #ece6df; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+      <span style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .18em; color: #a8861c; text-transform: uppercase">— Llevá también</span>
+      <div style="display: grid; grid-template-columns: 70px 1fr; gap: 12px; align-items: center">
+        <span style="width: 70px; height: 70px; border-radius: 12px; background: #f6f4f1; display: flex; align-items: center; justify-content: center"><img src="/_blob/787cf59aa3f6f82d505df53fb065f736" alt="" style="height: 60px; width: auto; mix-blend-mode: multiply"></span>
+        <span style="display: flex; flex-direction: column; line-height: 1.3"><b style="font-size: 13.5px">Star Nutrition · Creatina 300 g</b><span style="font-size: 12px; color: #6b665f">Más fuerza en cada serie.</span><span style="font-size: 12.5px"><b style="color: #800020">$22.000</b> <span style="color: #1f6f3f">transf.</span></span></span>
+      </div>
+      <button type="button" onClick="{{ sumarLleva }}" style="height: 42px; border-radius: 10px; border: 1.5px solid {{ llevaBorde }}; background: {{ llevaFondo }}; color: {{ llevaTexto }}; font: inherit; font-weight: 700">{{ llevaTxt }}</button>
+      <span style="font-size: 12px; color: #4a4540">Juntos: <b>{{ juntos }}</b> con transferencia · {{ faltaGratis }}</span>
+    </div>
+
+    <div id="mf-opiniones" style="margin-top: 22px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; align-items: center"><h2 class="mf-h">Opiniones</h2><span style="font-size: 12px; color: #6b665f"><span style="color: #c9a227">★★★★★</span> 5,0 · 20</span></div>
+      <sc-for list="{{ resenas }}" as="r" hint-placeholder-count="3">
+        <div style="padding: 10px 12px; background: #f6f4f1; border-radius: 12px; line-height: 1.4"><span style="font-size: 13px">“{{ r.t }}”</span><br><span style="font-size: 11.5px; color: #8a847c"><b style="color: #141414">{{ r.n }}</b> · {{ r.d }} · <span style="color: #1f6f3f">Compra verificada</span></span></div>
+      </sc-for>
+    </div>
+
+    <div style="margin: 22px 0 26px; display: flex; flex-direction: column; gap: 10px">
+      <h2 class="mf-h">Lo que vas a notar</h2>
+      <sc-for list="{{ beneficios }}" as="b" hint-placeholder-count="4"><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; margin-top: 7px; width: 7px; height: 7px; transform: rotate(45deg); background: #c9a227"></span><span style="font-size: 13px"><b>{{ b.t }}</b> · <span style="color: #6b665f">{{ b.d }}</span></span></div></sc-for>
+      <h2 class="mf-h" style="margin-top: 8px">Cómo tomarlo</h2>
+      <sc-for list="{{ pasos }}" as="p" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: center; font-size: 13px"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #141414; color: #e3c562; font-family: Oswald, sans-serif; font-weight: 600; display: flex; align-items: center; justify-content: center">{{ p.n }}</span>{{ p.t }}</div></sc-for>
+    </div>
+  </div>
+
+  <!-- Barra fija abajo -->
+  <div style="position: sticky; bottom: 0; z-index: 20; background: #fff; border-top: 1px solid #ece6df; box-shadow: 0 -8px 22px rgba(0,0,0,.08); padding: 10px 12px 14px; display: flex; gap: 8px; align-items: center">
+    <sc-if value="{{ hayStock }}" hint-placeholder-val="{{ true }}">
+      <span style="display: flex; flex-direction: column; line-height: 1.1; padding-right: 2px"><b style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 20px; color: #800020">{{ pTransf }}</b><span style="font-size: 10.5px; color: #1f6f3f; font-weight: 600">transferencia</span></span>
+      <a href="#" aria-label="Carrito, agregar" style="flex: 1; height: 48px; border-radius: 12px; background: #800020; color: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none; font-family: Oswald, sans-serif; font-weight: 600; font-size: 16px; letter-spacing: .04em; text-transform: uppercase">Agregar</a>
+      <a href="{{ wspDudas }}" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp" style="flex: none; width: 48px; height: 48px; border-radius: 12px; background: #1f6f3f; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2z"></path></svg></a>
+    </sc-if>
+    <sc-if value="{{ agotado }}" hint-placeholder-val="{{ false }}">
+      <div class="mf-paso" style="flex: none; display: flex; align-items: center; height: 48px; border-radius: 12px; background: #141414; color: #fff"><button type="button" onClick="{{ menos }}" aria-label="Uno menos" style="width: 34px; height: 100%; border: 0; background: none; font-size: 18px">−</button><b style="width: 18px; text-align: center">{{ cant }}</b><button type="button" onClick="{{ mas }}" aria-label="Uno más" style="width: 34px; height: 100%; border: 0; background: none; font-size: 18px">+</button></div>
+      <a href="{{ wspStock }}" target="_blank" rel="noopener" style="flex: 1; height: 48px; border-radius: 12px; background: #1f6f3f; border: 2px solid #c9a227; box-sizing: border-box; color: #fff; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-family: Oswald, sans-serif; font-weight: 600; font-size: 16px; letter-spacing: .04em; text-transform: uppercase"><svg width="19" height="19" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2z"></path></svg>Solicitar stock</a>
+    </sc-if>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2300}}'>
+const URL = 'https://drakofit.com.ar/productos/body-advance-whey-protein-2lb/';
+const NOMBRE = 'Body Advance Whey Protein 2 lb';
+const LISTA = 51073, TARJETA = 41176, TRANSF = 35000, PORCIONES = 30;
+const SABORES = [
+  { n: 'Chocolate', color: '#5a3a28', stock: 13 }, { n: 'Vainilla', color: '#efe0b0', stock: 7 },
+  { n: 'Frutos Rojos', color: '#9e1b32', stock: 3 }, { n: 'Dulce de Leche', color: '#b7793f', stock: 0 }
+];
+const ENVIOS = {
+  caba: [{ nombre: 'Envío a domicilio en CABA', detalle: 'Te llega hoy o mañana', precio: 4500, gratisDesde: 80000 }, { nombre: 'Retiro en nuestro depósito', detalle: 'Caballito · lun a vie 9 a 17:30 · sáb y dom 9 a 20', precio: 0 }],
+  pais: [{ nombre: 'Envío a domicilio', detalle: '3 a 6 días hábiles desde el despacho', precio: 7900, gratisDesde: 140000 }, { nombre: 'Envío a sucursal', detalle: '3 a 6 días hábiles desde el despacho', precio: 5900, gratisDesde: 140000 }]
+};
+const plata = n => '$' + Math.round(n).toLocaleString('es-AR');
+const WSP = t => 'https://wa.me/5491176387287?text=' + encodeURIComponent(t);
+class Component extends DCLogic {
+calcular() {
+  const el = document.getElementById('mf-cp');
+  const v = ((el && el.value) || this._cp || '').replace(/\D/g, '');
+  if (v.length !== 4) { this.setState({ cpErr: true }); return; }
+  this.setState({ cp: v, cpErr: false, zona: (+v >= 1000 && +v <= 1499) ? 'caba' : 'pais' });
+}
+renderVals() {
+const st = this.state || {};
+const sabor = st.sabor || (this.props.escenario === 'agotado' ? 'Dulce de Leche' : 'Chocolate');
+const sel = SABORES.find(s => s.n === sabor) || SABORES[0];
+const cant = st.cant || 1, agotado = sel.stock === 0, zona = st.zona, lleva = !!st.lleva;
+const totalTransf = TRANSF * cant + (lleva ? 22000 : 0), totalTarjeta = TARJETA * cant + (lleva ? 25882 : 0);
+const falta = (zona === 'pais' ? 140000 : 80000) - totalTarjeta;
+return {
+  sabor, sabColor: sel.color,
+  pTransf: plata(TRANSF), pLista: plata(LISTA), pTarjeta: plata(TARJETA), pCuota: plata(TARJETA / 3), pAhorro: plata(TARJETA - TRANSF), pPorcion: plata(TRANSF / PORCIONES),
+  stockTxt: agotado ? 'Agotado' : sel.stock <= 3 ? 'Quedan ' + sel.stock : 'En stock',
+  stockColor: agotado ? '#800020' : sel.stock <= 3 ? '#a8861c' : '#1f6f3f',
+  sabores: SABORES.map(s => { const on = s.n === sabor, ag = s.stock === 0; return { n: s.n, color: s.color, sel: on ? 'true' : 'false', borde: on ? '#141414' : '#e2dbd1', fondo: on ? '#141414' : '#fff', texto: on ? '#fff' : (ag ? '#8a847c' : '#141414'), op: ag ? .45 : 1, tachado: ag && !on ? 'line-through' : 'none', verAgot: ag ? 'inline' : 'none', avisa: on ? '#e3c562' : '#1f6f3f', elegir: () => this.setState({ sabor: s.n }) }; }),
+  hayStock: !agotado, agotado, cant,
+  menos: () => this.setState({ cant: Math.max(1, cant - 1) }), mas: () => this.setState({ cant: Math.min(10, cant + 1) }),
+  wspStock: WSP('Hola Drakofit! Quiero solicitar stock de:\n\n' + NOMBRE + '\nSabor: ' + sabor + '\nCantidad: ' + cant + '\n\n' + URL + '\n\nAvisenme cuando entre, gracias!'),
+  wspDudas: WSP('Hola Drakofit! Tengo una consulta sobre ' + NOMBRE + ':\n' + URL),
+  alternativas: SABORES.filter(s => s.stock > 0).map(s => ({ n: s.n, color: s.color, elegir: () => this.setState({ sabor: s.n }) })),
+  envTitulo: zona ? 'Envíos a CP ' + st.cp + ' · ' + (zona === 'caba' ? 'CABA' : 'resto del país') : 'Calculá tu envío',
+  verCambiar: zona ? 'inline' : 'none', verForm: zona ? 'none' : 'flex', verRes: zona ? 'flex' : 'none', verErr: st.cpErr ? 'block' : 'none', esCaba: zona === 'caba',
+  cpInput: e => { this._cp = e.target.value; }, cpKey: e => { if (e.key === 'Enter') this.calcular(); },
+  calcular: () => this.calcular(), cambiar: () => this.setState({ zona: null, cp: null }),
+  opciones: (ENVIOS[zona] || []).map(o => { const g = o.precio === 0 || (o.gratisDesde && totalTarjeta >= o.gratisDesde); return { nombre: o.nombre, detalle: o.detalle, precio: g ? 'Gratis' : plata(o.precio), color: g ? '#1f6f3f' : '#141414' }; }),
+  sumarLleva: () => this.setState({ lleva: !lleva }), llevaTxt: lleva ? '✓ Sumada al pedido' : '+ Sumar al pedido',
+  llevaBorde: lleva ? '#1f6f3f' : '#141414', llevaFondo: lleva ? '#1f6f3f' : '#fff', llevaTexto: lleva ? '#fff' : '#141414',
+  juntos: plata(totalTransf), faltaGratis: falta > 0 ? 'te faltan ' + plata(falta) + ' para el envío gratis' : '¡tenés envío gratis!',
+  resenas: [
+    { n: 'Matías', d: '30/07/2026', t: 'Muy conforme con la compra, llegó rapidísimo y el producto es excelente.' },
+    { n: 'Camila', d: '20/06/2026', t: 'Muy buena calidad, la relación precio-calidad me pareció excelente.' },
+    { n: 'Mariano', d: '17/06/2026', t: 'Todo impecable, llegó antes de lo esperado. Un lujo.' }
+  ],
+  beneficios: [{ t: 'Aporte proteico', d: 'Para completar tu proteína diaria.' }, { t: 'Recuperación', d: 'Acompaña el desarrollo muscular.' }, { t: 'Práctica', d: 'Se prepara en segundos.' }, { t: 'Buen valor', d: 'Opción económica para el día a día.' }],
+  pasos: [{ n: '1', t: 'Disolvé 1 medida en 200 ml de agua o leche.' }, { n: '2', t: 'Agitá y tomá.' }, { n: '3', t: 'Ideal después de entrenar.' }]
+};
+}
+}
+</script>
+</body>
+</html>

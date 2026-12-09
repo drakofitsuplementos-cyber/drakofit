@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Celular · encabezado y menú</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.me-dig{background:#c9a227;color:#141414;font-weight:600;border-radius:4px;padding:0 5px;font-variant-numeric:tabular-nums}
+@keyframes meIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.me-anun{animation:meIn .4s ease-out}
+.me-velo{transition:opacity .3s}
+.me-panel{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.me-hoja{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.me-fila:active{background:#f6f4f1}
+.me-vou{position:relative;display:flex;border-radius:12px;background:#fbf7ec;border:1px solid #ead9a4;overflow:hidden}
+.me-scroll{scrollbar-width:none}.me-scroll::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){.me-anun{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; color: #fff; font-family: Inter, system-ui, sans-serif; font-size: 14px; z-index: 30">
+
+  <!-- Franja rotativa -->
+  <div style="height: 30px; background: #141414; position: relative; overflow: hidden; font-family: Oswald, sans-serif; font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: #f1ede6">
+    <div class="me-anun" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap" key="{{ anunK }}">
+      <span>{{ anunA }} <b style="color: {{ anunColor }}; font-weight: 600">{{ anunB }}</b></span>
+      <span style="display: {{ verReloj }}; gap: 2px; align-items: center"><b class="me-dig">{{ hh }}</b>:<b class="me-dig">{{ mm }}</b>:<b class="me-dig">{{ ss }}</b></span>
+    </div>
+    <span style="position: absolute; left: 0; bottom: 0; height: 2px; width: {{ barra }}; background: linear-gradient(90deg, #c9a227, #e3c562); transition: width .2s linear"></span>
+  </div>
+
+  <!-- Barra principal -->
+  <div style="height: 58px; background: #800020; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 8px">
+    <div style="display: flex; align-items: center">
+      <button type="button" onClick="{{ abrirMenu }}" aria-label="Abrir menú" aria-expanded="{{ menuAbierto }}" style="width: 44px; height: 44px; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg></button>
+      <button type="button" aria-label="Buscar" style="width: 40px; height: 44px; border: 0; background: none; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
+    </div>
+    <a href="#" aria-label="Drakofit, inicio" style="display: block"><img src="/_blob/fe5c19e883bdd923082faf96f698caee" alt="Drakofit" style="height: 42px; display: block"></a>
+    <div style="display: flex; align-items: center; justify-content: flex-end">
+      <a href="#" aria-label="Mi cuenta" style="width: 40px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a>
+      <a href="#" aria-label="Carrito, 2 productos" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"></path><path d="M9 8V6a3 3 0 016 0v2"></path></svg><span style="position: absolute; top: 5px; right: 4px; background: #c9a227; color: #141414; font-size: 10.5px; font-weight: 700; min-width: 17px; height: 17px; border-radius: 9px; display: flex; align-items: center; justify-content: center; border: 2px solid #800020">2</span></a>
+    </div>
+  </div>
+
+  <!-- Calculá tu envío -->
+  <button type="button" onClick="{{ abrirZona }}" style="width: 100%; height: 38px; border: 0; background: #5c0017; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font: inherit; font-size: 12.5px; cursor: pointer">
+    <span style="display: flex; align-items: center; gap: 8px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#e3c562" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7"></path><circle cx="6" cy="17.5" r="1.8"></circle><circle cx="16.5" cy="17.5" r="1.8"></circle></svg><b>{{ zonaT1 }}</b><span style="color: {{ zonaT2c }}">{{ zonaT2 }}</span></span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e3c562" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+  </button>
+
+  <!-- Velo -->
+  <div class="me-velo" onClick="{{ cerrarTodo }}" style="position: absolute; left: 0; top: 0; width: 100%; height: 844px; background: rgba(15,10,10,.55); opacity: {{ veloOp }}; pointer-events: {{ veloToques }}; z-index: 50"></div>
+
+  <!-- Menú lateral -->
+  <nav class="me-panel" aria-label="Menú" aria-hidden="{{ menuOculto }}" style="position: absolute; left: 0; top: 0; width: 338px; height: 844px; background: #fff; color: #141414; z-index: 51; transform: {{ menuPos }}; display: flex; flex-direction: column; box-shadow: 12px 0 40px rgba(0,0,0,.2)">
+    <div style="flex: none; background: #800020; color: #fff; padding: 14px 14px 12px 18px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <img src="/_blob/fe5c19e883bdd923082faf96f698caee" alt="Drakofit" style="height: 36px">
+        <button type="button" onClick="{{ cerrarTodo }}" aria-label="Cerrar menú" style="width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+      <label style="height: 42px; border-radius: 10px; background: rgba(255,255,255,.12); border: 1.5px solid rgba(255,255,255,.3); display: flex; align-items: center; gap: 10px; padding: 0 12px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="search" placeholder="¿Qué estás buscando?" aria-label="Buscar" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #fff; font: inherit; font-size: 14px"></label>
+    </div>
+    <div role="tablist" style="flex: none; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid #ece6df">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+        <button type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.elegir }}" style="height: 46px; border: 0; border-bottom: 3px solid {{ t.linea }}; background: none; font-family: Oswald, sans-serif; font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: {{ t.color }}; cursor: pointer">{{ t.n }}</button>
+      </sc-for>
+    </div>
+    <div class="me-scroll" style="flex: 1; overflow-y: auto">
+      <div style="display: {{ verCat }}; flex-direction: column; padding: 6px 0">
+        <sc-for list="{{ categorias }}" as="c" hint-placeholder-count="10">
+          <a href="{{ c.url }}" class="me-fila" style="display: flex; align-items: center; gap: 12px; padding: 8px 18px; color: #141414; text-decoration: none; font-weight: 600; font-size: 15px">
+            <span style="flex: none; width: 42px; height: 42px; border-radius: 12px; background: radial-gradient(130% 150% at 50% -10%, #a1052b 0%, #800020 48%, #3a000f 100%); display: flex; align-items: flex-end; justify-content: center; overflow: hidden"><img src="{{ c.img }}" alt="" style="height: 38px; width: auto; margin-bottom: -2px"></span>
+            <span style="flex: 1">{{ c.n }}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b5aea5" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+          </a>
+        </sc-for>
+      </div>
+      <div style="display: {{ verMar }}; flex-direction: column; gap: 10px; padding: 14px 16px">
+        <span style="font-size: 12.5px; color: #6b665f">Marcas originales, compradas directo al distribuidor.</span>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+          <sc-for list="{{ marcas }}" as="m" hint-placeholder-count="8">
+            <a href="{{ m.url }}" style="height: 70px; border-radius: 14px; background: {{ m.fondo }}; color: {{ m.color }}; border: 1px solid {{ m.borde }}; display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; gap: 2px">
+              <b style="font-family: Oswald, sans-serif; font-weight: 600; font-size: {{ m.tam }}; letter-spacing: .06em; text-transform: uppercase; line-height: 1">{{ m.n }}</b>
+              <span style="font-size: 10.5px; opacity: .7">{{ m.d }}</span>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: {{ verObj }}; flex-direction: column; gap: 8px; padding: 14px 16px">
+        <sc-for list="{{ objetivos }}" as="o" hint-placeholder-count="6">
+          <a href="{{ o.url }}" style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: #141414; color: #fff; text-decoration: none">
+            <span style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 12px; color: #c9a227">{{ o.k }}</span>
+            <b style="flex: 1; font-family: Oswald, sans-serif; font-weight: 600; font-size: 16px; letter-spacing: .03em; text-transform: uppercase">{{ o.n }}</b>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e3c562" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+          </a>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; padding: 8px 18px 14px; border-top: 1px solid #ece6df; font-size: 14px">
+        <a href="#" style="padding: 9px 0; color: #800020; font-weight: 700; text-decoration: none">Combos y promos</a>
+        <a href="#" style="padding: 9px 0; color: #141414; text-decoration: none">Solicitar stock</a>
+        <a href="#" style="padding: 9px 0; color: #141414; text-decoration: none">Quiénes somos</a>
+        <a href="#" style="padding: 9px 0; color: #141414; text-decoration: none">Política de devolución</a>
+      </div>
+    </div>
+    <div style="flex: none; padding: 12px 16px 16px; border-top: 1px solid #ece6df; display: flex; flex-direction: column; gap: 6px; background: #faf8f5">
+      <a href="https://wa.me/5491176387287" target="_blank" rel="noopener" style="height: 44px; border-radius: 12px; background: #1f6f3f; color: #fff; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-weight: 700"><svg width="19" height="19" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2z"></path></svg>Te asesoramos por WhatsApp</a>
+      <span style="font-size: 11.5px; color: #6b665f; text-align: center">Lun a vie 9 a 17:30 · sáb y dom 9 a 20</span>
+    </div>
+  </nav>
+
+  <!-- Hoja de envío -->
+  <div class="me-hoja" role="dialog" aria-label="Calculá tu envío" aria-hidden="{{ zonaOculta }}" style="position: absolute; left: 0; top: 844px; width: 100%; box-sizing: border-box; background: #fff; color: #141414; z-index: 51; border-radius: 22px 22px 0 0; padding: 10px 16px 22px; transform: {{ hojaPos }}; box-shadow: 0 -12px 40px rgba(0,0,0,.2)">
+    <span style="display: block; width: 40px; height: 4px; border-radius: 2px; background: #d9d2c8; margin: 0 auto 12px"></span>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px">
+      <b style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 19px; text-transform: uppercase">{{ popTitulo }}</b>
+      <button type="button" onClick="{{ cerrarTodo }}" aria-label="Cerrar" style="width: 32px; height: 32px; border-radius: 50%; border: 0; background: #f4efe9; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+    <div style="display: {{ verForm }}; flex-direction: column; gap: 8px">
+      <span style="font-size: 13px; color: #6b665f">Ingresá tu código postal y te mostramos cuándo y cómo te llega.</span>
+      <div style="display: flex; gap: 8px">
+        <input id="me-cp" inputmode="numeric" maxlength="8" placeholder="Ej: 1405" aria-label="Código postal" onInput="{{ cpInput }}" onKeyDown="{{ cpKey }}" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; border: 1.5px solid #d9d2c8; border-radius: 12px; padding: 0 14px; font: inherit; font-size: 16px; outline: 0">
+        <button type="button" onClick="{{ calcular }}" style="height: 48px; padding: 0 18px; border: 0; border-radius: 12px; background: #800020; color: #fff; font: inherit; font-weight: 700; cursor: pointer">Calcular</button>
+      </div>
+      <span style="display: {{ verErr }}; font-size: 12.5px; color: #800020">Ingresá un código postal de 4 números.</span>
+      <a href="https://www.correoargentino.com.ar/formularios/cpa" target="_blank" rel="noopener" style="font-size: 12px; color: #6b665f">No sé mi código postal</a>
+    </div>
+    <div style="display: {{ verRes }}; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; font-size: 13px; color: #4a4540"><span>Envíos a <b style="color: #141414">CP {{ cp }}</b> · {{ zonaNombre }}</span><button type="button" onClick="{{ cambiar }}" style="border: 0; background: none; padding: 0; font: inherit; font-size: 12.5px; font-weight: 600; color: #800020; text-decoration: underline; cursor: pointer">Cambiar</button></div>
+      <sc-if value="{{ esCaba }}" hint-placeholder-val="{{ false }}"><dc-import name="C-Despacho" hint-size="100%,150px"></dc-import></sc-if>
+      <sc-for list="{{ vouchers }}" as="v" hint-placeholder-count="2">
+        <div class="me-vou">
+          <div style="flex: none; width: 58px; display: flex; align-items: center; justify-content: center; background: #141414; border-right: 1.5px dashed #c9a227"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e3c562" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ v.ico }}"></path></svg></div>
+          <div style="flex: 1; padding: 9px 12px; display: flex; flex-direction: column; gap: 1px">
+            <span style="font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #a8861c">{{ v.tag }}</span>
+            <b style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 16px; line-height: 1.2">{{ v.titulo }}</b>
+            <span style="font-size: 11.5px; color: #6b665f">{{ v.det }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const ICO = {
+  reloj: 'M12 21a8 8 0 100-16 8 8 0 000 16zM12 9v4l2.5 2M9 2h6',
+  camion: 'M2 7h11v9H2zM13 10h4l3 3v3h-7M6 19.3a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6zM16.5 19.3a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6z',
+  regalo: 'M4 11h16v10H4zM2 7h20v4H2zM12 7v14M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0',
+  local: 'M4 10l1.5-5h13L20 10M4 10h16v10H4zM9 20v-5h6v5'
+};
+const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const habil = x => { do { x = (x + 1) % 7 } while (x === 0 || x === 6); return x; };
+class Component extends DCLogic {
+componentDidMount() { this.reloj = setInterval(() => this.setState({ f: ((this.state && this.state.f) || 0) + 1 }), 180); }
+componentWillUnmount() { clearInterval(this.reloj); }
+calcular() {
+  const el = document.getElementById('me-cp');
+  const v = ((el && el.value) || this._cp || '').replace(/\D/g, '');
+  if (v.length !== 4) { this.setState({ cpErr: true }); return; }
+  this.setState({ cp: v, cpErr: false, zona: (+v >= 1000 && +v <= 1499) ? 'caba' : 'pais' });
+}
+renderVals() {
+const st = this.state || {};
+const f = st.f || 0;
+const ar = new Date(Date.now() - 3 * 3600e3);
+const d = ar.getUTCDay(), h = ar.getUTCHours(), mi = ar.getUTCMinutes(), se = ar.getUTCSeconds();
+const antes = d >= 1 && d <= 5 && h < 11;
+const falta = antes ? 11 * 3600 - (h * 3600 + mi * 60 + se) : 0;
+const dos = x => String(x).padStart(2, '0');
+const prox = habil(d);
+const proxTxt = prox === (d + 1) % 7 ? 'mañana' : 'el ' + DIAS[prox];
+const zona = st.zona;
+const anuncios = [
+  antes ? { a: 'Despachamos hoy ·', b: 'cierra en', c: '#36d36a', reloj: true } : { a: 'Comprá ahora y', b: 'despachamos ' + proxTxt, c: '#36d36a' },
+  { a: 'Transferencia', b: '15% OFF', c: '#e3c562' },
+  zona === 'pais' ? { a: 'Todo el país:', b: 'gratis desde $140.000', c: '#e3c562' } : { a: 'Envío gratis CABA', b: 'desde $80.000', c: '#e3c562' },
+  { a: 'Pagá en', b: '3 cuotas sin interés', c: '#e3c562' }
+];
+const k = Math.floor(f / 28) % anuncios.length, an = anuncios[k];
+const menuInicial = this.props.menu === 'abierto' && st.menu === undefined;
+const menu = menuInicial || !!st.menu;
+const hoja = !!st.hoja;
+const tab = st.tab || (this.props.menu === 'abierto' && this.props.tab ? this.props.tab : 'cat');
+const salida = antes ? 'Sale hoy si comprás antes de las 11' : 'Sale ' + proxTxt;
+const MARCAS = [
+  { n: 'ENA', d: 'Sport Nutrition', tam: '26px', fondo: '#141414', color: '#fff', borde: '#141414' },
+  { n: 'Star', d: 'Nutrition', tam: '24px', fondo: '#141414', color: '#e3c562', borde: '#141414' },
+  { n: 'Gold', d: 'Nutrition', tam: '24px', fondo: '#c9a227', color: '#141414', borde: '#c9a227' },
+  { n: 'One Fit', d: 'Nutrition', tam: '20px', fondo: '#800020', color: '#fff', borde: '#800020' },
+  { n: 'Body Advance', d: 'Proteínas', tam: '15px', fondo: '#fff', color: '#141414', borde: '#e2dbd1' },
+  { n: 'Gentech', d: 'Suplementos', tam: '17px', fondo: '#fff', color: '#141414', borde: '#e2dbd1' },
+  { n: 'Optimum', d: 'Nutrition', tam: '17px', fondo: '#fff', color: '#141414', borde: '#e2dbd1' },
+  { n: 'BSN', d: 'Suplementos', tam: '20px', fondo: '#fff', color: '#141414', borde: '#e2dbd1' }
+];
+return {
+  anunK: 'a' + k, anunA: an.a, anunB: an.b, anunColor: an.c, verReloj: an.reloj ? 'flex' : 'none',
+  hh: dos(Math.floor(falta / 3600)), mm: dos(Math.floor(falta % 3600 / 60)), ss: dos(falta % 60),
+  barra: Math.round(((f % 28) + 1) / 28 * 100) + '%',
+  menuAbierto: menu ? 'true' : 'false', menuOculto: menu ? 'false' : 'true', menuPos: menu ? 'translateX(0)' : 'translateX(-105%)',
+  hojaPos: hoja ? 'translateY(-100%)' : 'translateY(0)', zonaOculta: hoja ? 'false' : 'true',
+  veloOp: menu || hoja ? 1 : 0, veloToques: menu || hoja ? 'auto' : 'none',
+  abrirMenu: () => this.setState({ menu: true, hoja: false }),
+  abrirZona: () => this.setState({ hoja: true, menu: false }),
+  cerrarTodo: () => this.setState({ menu: false, hoja: false }),
+  tabs: [['cat', 'Categorías'], ['mar', 'Marcas'], ['obj', 'Objetivos']].map(([id, n]) => ({ n, sel: tab === id ? 'true' : 'false', linea: tab === id ? '#c9a227' : 'transparent', color: tab === id ? '#141414' : '#8a847c', elegir: () => this.setState({ tab: id }) })),
+  verCat: tab === 'cat' ? 'flex' : 'none', verMar: tab === 'mar' ? 'flex' : 'none', verObj: tab === 'obj' ? 'flex' : 'none',
+  categorias: [
+    ['Proteínas', 'proteinas', '2f9ef531e41b1f57a3e2655ba7cb0d57'], ['Creatinas', 'creatinas', '50f6f27de426518d6264f8d2bd3844ff'],
+    ['Pre-entrenos', 'pre-entrenos', 'ea9f627aa67e6d848897a088f31beef9'], ['Aminoácidos', 'aminoacidos', '7f61a83ca923c9271e4836929e56aba0'],
+    ['Ganadores de peso', 'ganadores-de-peso', 'a26a92f2ee45f6878ca347d2ee4a084f'], ['Colágenos', 'colagenos', 'c9edad97c21f4cf41fe7c32b3a232601'],
+    ['Vitaminas y minerales', 'vitaminas-y-minerales', '46ed54974fef393eac73e3effc6b6291'], ['Combos y promos', 'combos-y-promos', '05eda2b2b8829f8082b5f358be675141']
+  ].map(([n, u, b]) => ({ n, url: 'https://drakofit.com.ar/' + u + '/', img: '/_blob/' + b })),
+  marcas: MARCAS.map(m => Object.assign({ url: 'https://drakofit.com.ar/search/?q=' + encodeURIComponent(m.n) }, m)),
+  objetivos: [['01', 'Ganar músculo', 'proteinas'], ['02', 'Fuerza y rendimiento', 'creatinas'], ['03', 'Energía para entrenar', 'pre-entrenos'], ['04', 'Recuperarte mejor', 'aminoacidos'], ['05', 'Subir de peso', 'ganadores-de-peso'], ['06', 'Bienestar diario', 'vitaminas-y-minerales']].map(([k, n, u]) => ({ k, n, url: 'https://drakofit.com.ar/' + u + '/' })),
+  zonaT1: zona ? 'Envío a CP ' + st.cp : 'Calculá tu envío',
+  zonaT2: zona === 'caba' ? '· te llega hoy / mañana' : zona === 'pais' ? '· 3 a 6 días hábiles' : '· ingresá tu CP',
+  zonaT2c: zona ? '#e3c562' : 'rgba(255,255,255,.65)',
+  popTitulo: zona ? 'Tu envío' : 'Calculá tu envío',
+  verForm: zona ? 'none' : 'flex', verRes: zona ? 'flex' : 'none', verErr: st.cpErr ? 'block' : 'none',
+  cpInput: e => { this._cp = e.target.value; }, cpKey: e => { if (e.key === 'Enter') this.calcular(); },
+  calcular: () => this.calcular(), cambiar: () => this.setState({ zona: null, cp: null }),
+  cp: st.cp || '', zonaNombre: zona === 'caba' ? 'CABA' : 'resto del país', esCaba: zona === 'caba',
+  vouchers: zona === 'caba' ? [
+    { ico: ICO.regalo, tag: 'Tu beneficio en CABA', titulo: 'Envío gratis desde $80.000', det: 'Por debajo, el envío se calcula al finalizar la compra.' },
+    { ico: ICO.local, tag: 'Retiro sin cargo', titulo: 'Retirá gratis en Caballito', det: 'Lun a vie 9 a 17:30 · sáb y dom 9 a 20' }
+  ] : zona === 'pais' ? [
+    { ico: ICO.camion, tag: 'Tiempo de entrega', titulo: '3 a 6 días hábiles', det: 'A domicilio o a sucursal, desde el despacho.' },
+    { ico: ICO.reloj, tag: 'Despacho', titulo: salida, det: 'Despachamos de lunes a viernes.' },
+    { ico: ICO.regalo, tag: 'Tu beneficio', titulo: 'Envío gratis desde $140.000', det: 'Y 15% OFF pagando por transferencia.' }
+  ] : []
+};
+}
+}
+</script>
+</body>
+</html>

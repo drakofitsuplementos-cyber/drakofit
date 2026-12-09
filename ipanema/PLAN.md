@@ -48,7 +48,7 @@ Lo que ya tenemos y ellos no: barra del dragón en el carrito, voucher de despac
 
 Prioridad alta
 1. ✅ Ficha de producto compu (`C-Ficha`, 09/12/2026): estrellas sutiles, precio por forma de pago, precio por porción, sabores en botones, Solicitar stock mejorado, cotizador + voucher, "Comprar ahora", "¿Dudas? Te asesoramos", "Llevá también" (creatina; shaker cuando haya stock). Sin pestañas por ahora. Combos con 2 sabores: después, con los CSV.
-2. Versión celular de todo (barra fija abajo en la ficha: Agregar + WhatsApp).
+2. ✅ Versión celular (09/12/2026, pestaña "Celular"): inicio, menú con Categorías / Marcas / Objetivos, "Calculá tu envío" en hoja desde abajo, ficha con barra fija (Agregar + WhatsApp; si está agotado, Solicitar stock) y carrito a pantalla completa. Pendiente: ~30 productos sin marca en Tienda Nube y uno con "STAR NUTRITION" en mayúsculas.
 3. ✅ Barra de anuncios rotativa arriba (despachamos hoy con reloj · 15% transf. · envío gratis según la zona · 3 cuotas). Hecho 09/12/2026.
 4. ✅ "Calculá tu envío" en el encabezado: con el CP muestra vouchers según la zona (CABA: hoy / mañana + gratis desde $80.000 + retiro; resto del país: 3 a 6 días + gratis desde $140.000). Hecho 09/12/2026.
 5. ✅ Sellos discretos en el carrito: pago seguro · productos originales · cambios y devoluciones. Hecho 09/12/2026.
