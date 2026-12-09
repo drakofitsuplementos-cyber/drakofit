@@ -223,11 +223,27 @@
       "x": 900,
       "y": 0
     },
+    "Cel-menu-b.dc.html": {
+      "h": 844,
+      "page": "cel",
+      "title": "Menú categorías · OPCIÓN B: con qué vas a encontrar",
+      "w": 390,
+      "x": 450,
+      "y": 944
+    },
+    "Cel-menu-c.dc.html": {
+      "h": 844,
+      "page": "cel",
+      "title": "Menú categorías · OPCIÓN C: mosaico de 2 columnas",
+      "w": 390,
+      "x": 900,
+      "y": 944
+    },
     "Cel-menu.dc.html": {
       "h": 844,
       "is_interactive": true,
       "page": "cel",
-      "title": "2 · Menú abierto: categorías",
+      "title": "2 · Menú categorías · OPCIÓN A: lista limpia, sin imágenes",
       "w": 390,
       "x": 450,
       "y": 0

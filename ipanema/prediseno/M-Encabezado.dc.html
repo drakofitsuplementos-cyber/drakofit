@@ -75,14 +75,28 @@ body{margin:0}
       </sc-for>
     </div>
     <div class="me-scroll" style="flex: 1; overflow-y: auto">
-      <div style="display: {{ verCat }}; flex-direction: column; padding: 6px 0">
-        <sc-for list="{{ categorias }}" as="c" hint-placeholder-count="10">
-          <a href="{{ c.url }}" class="me-fila" style="display: flex; align-items: center; gap: 12px; padding: 8px 18px; color: #141414; text-decoration: none; font-weight: 600; font-size: 15px">
-            <span style="flex: none; width: 42px; height: 42px; border-radius: 12px; background: radial-gradient(130% 150% at 50% -10%, #a1052b 0%, #800020 48%, #3a000f 100%); display: flex; align-items: flex-end; justify-content: center; overflow: hidden"><img src="{{ c.img }}" alt="" style="height: 38px; width: auto; margin-bottom: -2px"></span>
-            <span style="flex: 1">{{ c.n }}</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b5aea5" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      <!-- Categorías · Opción A: lista limpia, sin imágenes -->
+      <div style="display: {{ verCatA }}; flex-direction: column; padding: 4px 0 10px">
+        <sc-for list="{{ categorias }}" as="c" hint-placeholder-count="8">
+          <a href="{{ c.url }}" class="me-fila" style="display: flex; align-items: center; justify-content: space-between; margin: 0 18px; padding: 15px 2px; border-bottom: 1px solid #efe9e2; color: #141414; text-decoration: none; font-family: Oswald, sans-serif; font-weight: 600; font-size: 17px; letter-spacing: .04em; text-transform: uppercase">{{ c.n }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#800020" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+        </sc-for>
+      </div>
+      <!-- Categorías · Opción B: nombre + qué vas a encontrar, con filete dorado -->
+      <div style="display: {{ verCatB }}; flex-direction: column; gap: 8px; padding: 12px 16px">
+        <sc-for list="{{ categorias }}" as="c" hint-placeholder-count="8">
+          <a href="{{ c.url }}" class="me-fila" style="display: flex; align-items: center; gap: 12px; padding: 11px 14px 11px 12px; border-radius: 12px; background: #f6f4f1; border-left: 3px solid #c9a227; color: #141414; text-decoration: none">
+            <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><b style="font-size: 15px">{{ c.n }}</b><span style="font-size: 12px; color: #6b665f">{{ c.d }}</span></span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#800020" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
           </a>
         </sc-for>
+      </div>
+      <!-- Categorías · Opción C: mosaico de 2 columnas, solo texto (colores de las tarjetas de compu) -->
+      <div style="display: {{ verCatC }}; flex-direction: column; padding: 14px 16px">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+          <sc-for list="{{ categorias }}" as="c" hint-placeholder-count="8">
+            <a href="{{ c.url }}" style="grid-column: {{ c.col }}; height: 64px; border-radius: 12px; background: {{ c.fondo }}; color: {{ c.tinta }}; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 14px; text-decoration: none; font-family: Oswald, sans-serif; font-weight: 600; font-size: 15px; line-height: 1.1; letter-spacing: .04em; text-transform: uppercase">{{ c.n }}<span aria-hidden="true" style="font-family: Inter, sans-serif; color: {{ c.flecha }}">→</span></a>
+          </sc-for>
+        </div>
       </div>
       <div style="display: {{ verMar }}; flex-direction: column; gap: 10px; padding: 14px 16px">
         <span style="font-size: 12.5px; color: #6b665f">Marcas originales, compradas directo al distribuidor.</span>
@@ -189,6 +203,7 @@ const k = Math.floor(f / 28) % anuncios.length, an = anuncios[k];
 const menuInicial = this.props.menu === 'abierto' && st.menu === undefined;
 const menu = menuInicial || !!st.menu;
 const hoja = !!st.hoja;
+const est = this.props.estilo || 'a';
 const tab = st.tab || (this.props.menu === 'abierto' && this.props.tab ? this.props.tab : 'cat');
 const salida = antes ? 'Sale hoy si comprás antes de las 11' : 'Sale ' + proxTxt;
 const MARCAS = [
@@ -212,13 +227,16 @@ return {
   abrirZona: () => this.setState({ hoja: true, menu: false }),
   cerrarTodo: () => this.setState({ menu: false, hoja: false }),
   tabs: [['cat', 'Categorías'], ['mar', 'Marcas'], ['obj', 'Objetivos']].map(([id, n]) => ({ n, sel: tab === id ? 'true' : 'false', linea: tab === id ? '#c9a227' : 'transparent', color: tab === id ? '#141414' : '#8a847c', elegir: () => this.setState({ tab: id }) })),
-  verCat: tab === 'cat' ? 'flex' : 'none', verMar: tab === 'mar' ? 'flex' : 'none', verObj: tab === 'obj' ? 'flex' : 'none',
+  verCatA: tab === 'cat' && est === 'a' ? 'flex' : 'none', verCatB: tab === 'cat' && est === 'b' ? 'flex' : 'none', verCatC: tab === 'cat' && est === 'c' ? 'flex' : 'none', verMar: tab === 'mar' ? 'flex' : 'none', verObj: tab === 'obj' ? 'flex' : 'none',
   categorias: [
-    ['Proteínas', 'proteinas', '2f9ef531e41b1f57a3e2655ba7cb0d57'], ['Creatinas', 'creatinas', '50f6f27de426518d6264f8d2bd3844ff'],
-    ['Pre-entrenos', 'pre-entrenos', 'ea9f627aa67e6d848897a088f31beef9'], ['Aminoácidos', 'aminoacidos', '7f61a83ca923c9271e4836929e56aba0'],
-    ['Ganadores de peso', 'ganadores-de-peso', 'a26a92f2ee45f6878ca347d2ee4a084f'], ['Colágenos', 'colagenos', 'c9edad97c21f4cf41fe7c32b3a232601'],
-    ['Vitaminas y minerales', 'vitaminas-y-minerales', '46ed54974fef393eac73e3effc6b6291'], ['Combos y promos', 'combos-y-promos', '05eda2b2b8829f8082b5f358be675141']
-  ].map(([n, u, b]) => ({ n, url: 'https://drakofit.com.ar/' + u + '/', img: '/_blob/' + b })),
+    ['Proteínas', 'proteinas', 'Whey, isolate y veganas'], ['Creatinas', 'creatinas', 'Monohidrato y micronizada'],
+    ['Pre-entrenos', 'pre-entrenos', 'Energía y foco para entrenar'], ['Aminoácidos', 'aminoacidos', 'BCAA, glutamina y beta alanina'],
+    ['Ganadores de peso', 'ganadores-de-peso', 'Para sumar calorías y masa'], ['Colágenos', 'colagenos', 'Articulaciones, piel y pelo'],
+    ['Vitaminas y minerales', 'vitaminas-y-minerales', 'Magnesio, vitamina C y más'], ['Combos y promos', 'combos-y-promos', 'Llevá más, pagá menos']
+  ].map(([n, u, d], i) => ({ n, d, url: 'https://drakofit.com.ar/' + u + '/',
+    col: i >= 6 ? '1 / 3' : 'auto',
+    fondo: i === 7 ? '#c9a227' : 'radial-gradient(120% 140% at 85% 20%, #3a000f 0%, #1c1c1c 55%, #0d0d0d 100%)',
+    tinta: i === 7 ? '#141414' : '#fff', flecha: i === 7 ? '#141414' : '#e3c562' })),
   marcas: MARCAS.map(m => Object.assign({ url: 'https://drakofit.com.ar/search/?q=' + encodeURIComponent(m.n) }, m)),
   objetivos: [['01', 'Ganar músculo', 'proteinas'], ['02', 'Fuerza y rendimiento', 'creatinas'], ['03', 'Energía para entrenar', 'pre-entrenos'], ['04', 'Recuperarte mejor', 'aminoacidos'], ['05', 'Subir de peso', 'ganadores-de-peso'], ['06', 'Bienestar diario', 'vitaminas-y-minerales']].map(([k, n, u]) => ({ k, n, url: 'https://drakofit.com.ar/' + u + '/' })),
   zonaT1: zona ? 'Envío a CP ' + st.cp : 'Calculá tu envío',
