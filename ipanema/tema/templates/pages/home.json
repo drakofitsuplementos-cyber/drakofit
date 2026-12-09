@@ -1,10 +1,14 @@
 {
   "order": [
+    "drk_portada",
     "drk_hero",
     "drk_confianza",
     "drk_combos",
     "drk_categorias",
-    "drk_destacados"
+    "drk_destacados",
+    "drk_objetivos",
+    "drk_resenas",
+    "drk_local"
   ],
   "sections": {
     "drk_categorias": {
@@ -317,7 +321,8 @@
         "section_width": "full",
         "vertical_padding": 96
       },
-      "type": "custom"
+      "type": "custom",
+      "disabled": true
     },
     "drk_combos": {
       "type": "product-list",
@@ -376,6 +381,99 @@
           }
         }
       }
+    },
+    "drk_portada": {
+      "block_order": [
+        "code"
+      ],
+      "blocks": {
+        "code": {
+          "settings": {
+            "code": "<div data-drk=\"portada\" style=\"min-height:600px;background:#f6e7bd\"></div>",
+            "width": "fill"
+          },
+          "type": "code"
+        }
+      },
+      "settings": {
+        "alignment": "center",
+        "direction": "column",
+        "gap": 0,
+        "horizontal_padding": 0,
+        "section_width": "full",
+        "vertical_padding": 0
+      },
+      "type": "custom"
+    },
+    "drk_objetivos": {
+      "block_order": [
+        "code"
+      ],
+      "blocks": {
+        "code": {
+          "settings": {
+            "code": "<div data-drk=\"objetivos\" style=\"min-height:560px\"></div>",
+            "width": "fill"
+          },
+          "type": "code"
+        }
+      },
+      "settings": {
+        "alignment": "center",
+        "direction": "column",
+        "gap": 0,
+        "horizontal_padding": 0,
+        "section_width": "full",
+        "vertical_padding": 0
+      },
+      "type": "custom"
+    },
+    "drk_resenas": {
+      "block_order": [
+        "code"
+      ],
+      "blocks": {
+        "code": {
+          "settings": {
+            "code": "<div data-drk=\"resenas\" style=\"min-height:390px\"></div>",
+            "width": "fill"
+          },
+          "type": "code"
+        }
+      },
+      "settings": {
+        "alignment": "center",
+        "direction": "column",
+        "gap": 0,
+        "horizontal_padding": 0,
+        "section_width": "full",
+        "vertical_padding": 0,
+        "custom_background_color": "#F6F4F1"
+      },
+      "type": "custom"
+    },
+    "drk_local": {
+      "block_order": [
+        "code"
+      ],
+      "blocks": {
+        "code": {
+          "settings": {
+            "code": "<div data-drk=\"local\" style=\"min-height:400px\"></div>",
+            "width": "fill"
+          },
+          "type": "code"
+        }
+      },
+      "settings": {
+        "alignment": "center",
+        "direction": "column",
+        "gap": 0,
+        "horizontal_padding": 0,
+        "section_width": "full",
+        "vertical_padding": 0
+      },
+      "type": "custom"
     }
   }
 }

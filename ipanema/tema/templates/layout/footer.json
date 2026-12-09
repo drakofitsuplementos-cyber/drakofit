@@ -1,7 +1,8 @@
 {
   "name": "t:names.footer",
   "order": [
-    "footer"
+    "footer",
+    "drk_script"
   ],
   "sections": {
     "footer": {
@@ -37,6 +38,29 @@
         "vertical_padding": 64
       },
       "type": "footer"
+    },
+    "drk_script": {
+      "block_order": [
+        "code"
+      ],
+      "blocks": {
+        "code": {
+          "settings": {
+            "code": "<script src=\"https://cdn.jsdelivr.net/gh/drakofitsuplementos-cyber/drakofit@d3c109255014833e69f921701a255efcacbe1db0/ipanema/drakofit.js\"></script>",
+            "width": "fill"
+          },
+          "type": "code"
+        }
+      },
+      "settings": {
+        "alignment": "center",
+        "direction": "column",
+        "gap": 0,
+        "horizontal_padding": 0,
+        "section_width": "full",
+        "vertical_padding": 0
+      },
+      "type": "custom"
     }
   },
   "type": "footer"
