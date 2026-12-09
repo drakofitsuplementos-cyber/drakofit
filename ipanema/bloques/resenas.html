@@ -13,7 +13,7 @@
 #dkr .dkr-bt{display:flex;gap:10px;flex-wrap:wrap}
 #dkr .dkr-bt a{height:42px;padding:0 18px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;display:flex;align-items:center}
 #dkr .dkr-vent{overflow:hidden;padding:0 0 52px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-#dkr .dkr-cinta{display:flex;gap:16px;width:max-content;padding:4px 0 8px;animation:dkrCinta 70s linear infinite}
+#dkr .dkr-cinta{display:flex;align-items:flex-start;gap:16px;width:max-content;padding:4px 0 8px;animation:dkrCinta 70s linear infinite}
 #dkr .dkr-cinta:hover{animation-play-state:paused}
 @keyframes dkrCinta{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 #dkr figure{flex:none;width:320px;margin:0;background:#fff;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 10px rgba(20,20,20,.05)}
@@ -23,7 +23,7 @@
 #dkr .dkr-quien b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #dkr .dkr-quien small{font-size:12px;color:#8a847c}
 #dkr blockquote{margin:0;font-size:15px;line-height:1.45}
-@media (max-width:767px){#dkr .dkr-cab{padding:36px 16px 18px}#dkr h2{font-size:26px}#dkr figure{width:270px}}
+@media (max-width:767px){#dkr{background:#fff}#dkr .dkr-cab{padding:30px 16px 12px;flex-wrap:nowrap;align-items:center}#dkr .dkr-ico{display:none}#dkr h2{font-size:21px}#dkr .dkr-nota{font-size:12.5px;gap:5px}#dkr .dkr-nota b{font-size:12.5px}#dkr .dkr-st{letter-spacing:1px}#dkr .dkr-bt a{height:36px;padding:0 14px;font-size:12.5px;white-space:nowrap}#dkr .dkr-bt a+a{display:none}#dkr .dkr-vent{padding:0 0 20px;-webkit-mask-image:none;mask-image:none}#dkr .dkr-cinta{gap:10px;padding:4px 16px 8px}#dkr figure{width:240px;padding:14px;gap:6px;border:1px solid #ece6df;box-shadow:none}#dkr .dkr-av{width:30px;height:30px;font-size:13px}#dkr .dkr-quien b{font-size:13px}#dkr .dkr-quien small{display:none}#dkr blockquote{font-size:13px;line-height:1.4}}
 @media (prefers-reduced-motion:reduce){#dkr .dkr-cinta{animation:none}#dkr .dkr-vent{overflow-x:auto}}
 </style>
 <section id="dkr" aria-labelledby="dkr-t">
