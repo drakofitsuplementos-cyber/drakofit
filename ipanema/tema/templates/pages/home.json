@@ -168,7 +168,7 @@
             "gap": 16,
             "icon_position": "vertical",
             "icon_size": 36,
-            "mobile_format": "carousel",
+            "mobile_format": "list",
             "show_icon": true,
             "title_size": "h6"
           },
