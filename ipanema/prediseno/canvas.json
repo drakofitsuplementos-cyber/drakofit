@@ -232,6 +232,14 @@
       "x": 450,
       "y": 0
     },
+    "Checkout-blanco.dc.html": {
+      "h": 1410,
+      "page": "checkout",
+      "title": "Checkout en blanco · propuesta (comentá sobre la imagen)",
+      "w": 1760,
+      "x": 0,
+      "y": 0
+    },
     "Cuenta-regresiva.dc.html": {
       "h": 700,
       "is_interactive": true,
@@ -595,7 +603,8 @@
     "Cel-ficha.dc.html",
     "Cel-agotado.dc.html",
     "Cel-carrito.dc.html",
-    "Cel-largo.dc.html"
+    "Cel-largo.dc.html",
+    "Checkout-blanco.dc.html"
   ],
   "pages": [
     {
@@ -605,6 +614,10 @@
     {
       "id": "plan",
       "name": "Plan de acción"
+    },
+    {
+      "id": "checkout",
+      "name": "Checkout"
     },
     {
       "id": "cel",

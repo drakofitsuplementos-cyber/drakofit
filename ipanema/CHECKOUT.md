@@ -31,3 +31,13 @@ Platense Fit y ProteViking (ambos ahora en Shopify: checkout de una sola página
 ## Sobre Shopify
 No conviene cambiarse: cobra en dólares y comisión extra, y su checkout pide más datos al principio.
 Lo que copiamos de la competencia era la vidriera (inicio, ficha, carrito), que sigue valiendo.
+
+## Decisiones del dueño (09/12/2026)
+- Cupón: moverlo o, si no se puede, sacarlo. No hay cupones activos y el campo igual aparece: Tienda Nube no permite moverlo ni ocultarlo desde la configuración.
+- 15% por transferencia en el pago: ya configurado por el dueño.
+- Formas de pago: se dejan TODAS (más opciones, más libertad para el cliente).
+- Envíos CABA: dejar solo el envío propio y el retiro en el local (se cambia en el admin de envíos).
+- Compra confirmada: agregar WhatsApp.
+- Checkout en blanco con letra negra como la web nueva: propuesta en la página "Checkout" del lienzo (Checkout-blanco.dc.html).
+  En el tema Ipanema se pueden configurar: fondo, texto, color de acento, botón (fondo y texto) y encabezado (fondo y texto).
+  La estructura (pasos, orden de campos, lugar del cupón) la fija Tienda Nube.
