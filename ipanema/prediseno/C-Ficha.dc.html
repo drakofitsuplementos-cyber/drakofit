@@ -15,9 +15,10 @@ body{margin:0}
 .fi-sab:hover{transform:translateY(-1px)}
 .fi-agregar{transition:filter .15s,transform .15s}
 .fi-agregar:hover{filter:brightness(1.12);transform:translateY(-1px)}
-.fi-ya{transition:background .15s,color .15s}
-.fi-ya:hover{background:#141414!important;color:#fff!important}
-.fi-ya:hover .fi-ya-sub{color:#e3c562!important}
+.fi-ya{transition:filter .15s,transform .15s}
+.fi-ya:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.fi-paso button{color:#fff}
+.fi-paso button:hover{background:rgba(255,255,255,.12)!important}
 .fi-wsp{transition:filter .15s,transform .15s}
 .fi-wsp:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .fi-lleva{transition:border-color .15s,box-shadow .15s}
@@ -104,7 +105,7 @@ body{margin:0}
         <sc-if value="{{ hayStock }}" hint-placeholder-val="{{ true }}">
         <div class="fi-aparece" style="display: flex; flex-direction: column; gap: 10px">
           <div style="display: flex; gap: 10px">
-            <div style="display: flex; align-items: center; height: 56px; border: 1.5px solid #d9d2c8; border-radius: 12px">
+            <div class="fi-paso" style="display: flex; align-items: center; height: 56px; border-radius: 12px; background: #141414; color: #fff; overflow: hidden">
               <button type="button" onClick="{{ menos }}" aria-label="Uno menos" style="width: 44px; height: 100%; border: 0; background: none; font-size: 20px; cursor: pointer">−</button>
               <b style="width: 28px; text-align: center; font-size: 16px">{{ cant }}</b>
               <button type="button" onClick="{{ mas }}" aria-label="Uno más" style="width: 44px; height: 100%; border: 0; background: none; font-size: 20px; cursor: pointer">+</button>
@@ -113,10 +114,10 @@ body{margin:0}
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"></path><path d="M9 8V6a3 3 0 016 0v2"></path><path d="M12 12v5M9.5 14.5h5"></path></svg>Agregar al carrito
             </a>
           </div>
-          <a href="https://drakofit.com.ar/checkout/" target="_blank" rel="noopener" class="fi-ya" style="display: flex; align-items: center; justify-content: space-between; height: 54px; padding: 0 18px; border-radius: 12px; border: 1.5px solid #141414; background: #fff; color: #141414; text-decoration: none">
+          <a href="https://drakofit.com.ar/checkout/" target="_blank" rel="noopener" class="fi-ya" style="display: flex; align-items: center; justify-content: space-between; height: 54px; padding: 0 18px; border-radius: 12px; background: #c9a227; color: #141414; text-decoration: none; box-shadow: 0 8px 18px rgba(201,162,39,.3)">
             <span style="display: flex; align-items: center; gap: 12px">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="#c9a227" stroke="none" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg>
-              <span style="display: flex; flex-direction: column; line-height: 1.2"><b style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 17px; letter-spacing: .04em; text-transform: uppercase">Comprar ahora</b><span class="fi-ya-sub" style="font-size: 12px; color: #6b665f">Vas directo al pago, sin pasar por el carrito</span></span>
+              <span style="width: 34px; height: 34px; border-radius: 50%; background: #141414; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#e3c562" stroke="none" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></span>
+              <span style="display: flex; flex-direction: column; line-height: 1.2"><b style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 17px; letter-spacing: .04em; text-transform: uppercase">Comprar ahora</b><span class="fi-ya-sub" style="font-size: 12px; color: #3a3226">Vas directo al pago, sin pasar por el carrito</span></span>
             </span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
           </a>
@@ -134,7 +135,7 @@ body{margin:0}
             </div>
           </div>
           <div style="display: flex; gap: 10px; align-items: center">
-            <div style="display: flex; align-items: center; height: 54px; border: 1.5px solid #d9d2c8; border-radius: 12px; background: #fff">
+            <div class="fi-paso" style="display: flex; align-items: center; height: 54px; border-radius: 12px; background: #141414; color: #fff; overflow: hidden">
               <button type="button" onClick="{{ menos }}" aria-label="Uno menos" style="width: 40px; height: 100%; border: 0; background: none; font-size: 20px; cursor: pointer">−</button>
               <b style="width: 26px; text-align: center">{{ cant }}</b>
               <button type="button" onClick="{{ mas }}" aria-label="Uno más" style="width: 40px; height: 100%; border: 0; background: none; font-size: 20px; cursor: pointer">+</button>
