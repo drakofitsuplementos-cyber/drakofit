@@ -75,7 +75,7 @@ const ETAPAS = [
     [H, 'Voucher de despacho con hora real', 'Comprás → Despachamos → Te llega, corte 11:00.', 'Hecho'],
     [H, 'Pestaña "Web completa" para revisar y comentar', '', 'Hecho']
   ]},
-  { n: 'ETAPA 1', t: 'Cerrar el inicio y el carrito', color: '#c9a227', estado: 'Ahora', d: 'Cosas rápidas que completan lo que ya diseñamos.', items: [
+  { n: 'ETAPA 1', t: 'Cerrar el inicio y el carrito', color: '#1f6f3f', estado: 'Casi listo', d: 'Cosas rápidas que completan lo que ya diseñamos.', items: [
     [H, 'Franja de anuncios que rota arriba', 'Despachamos hoy (con reloj) · 15% transferencia · envío gratis según tu zona · 3 cuotas.', 'Hecho'],
     [H, '"Calculá tu envío" en el encabezado', 'Ponés tu código postal y salen vouchers según la zona: CABA (te llega hoy / mañana, envío gratis desde $80.000, retiro en Caballito) o resto del país (3 a 6 días, gratis desde $140.000).', 'Hecho'],
     [H, 'Sellos de confianza en el carrito', 'Discretos, en gris chico abajo: pago seguro · productos originales · cambios y devoluciones.', 'Hecho'],
@@ -83,18 +83,18 @@ const ETAPAS = [
     [H, 'Franja "5 estrellas" + tarjetas "Compró: producto"', 'Con reseñas reales de resenas.json y "Compra verificada".', 'Hecho'],
     [A, 'Carteles en combos', '"$X c/u", "rinde X meses", "envío gratis".', 'Competencia']
   ]},
-  { n: 'ETAPA 2', t: 'Ficha de producto', color: '#800020', estado: 'Cuando avises', d: 'La página más importante para vender. Va en compu y celular.', items: [
-    [P, 'Solicitar stock por WhatsApp, versión mejorada', 'Si el sabor está agotado: botón verde "Solicitar stock" con mensaje armado (producto, sabor, tamaño, cantidad y link). Además muestra "Este sabor se agotó, hay: Vainilla, Chocolate" y el cartel también en los listados.', 'Lo pediste'],
-    [P, 'Combos con sabor de cada producto', 'Dos selectores con foto: "Proteína: Chocolate" y "Creatina: Limón". Si una combinación no hay, se ofrece Solicitar stock.', 'Lo pediste'],
-    [P, 'Estrellas y opiniones arriba del título', '', 'Competencia'],
-    [P, 'Tabla de precios por forma de pago + "ahorrás $X"', '', 'Competencia'],
-    [P, 'Sabores y tamaños en botones', '', 'Competencia'],
-    [P, 'Cotizador de envío + voucher de despacho', '', 'Propuesta'],
-    [P, 'Pestañas: cómo tomarlo · info nutricional · preguntas · opiniones', '', 'Competencia'],
-    [P, 'Botón "Comprar ahora" (directo al pago)', '', 'Competencia'],
-    [P, '"Llevá también" (creatina con proteína, shaker)', '', 'Competencia'],
-    [P, 'Precio por porción', 'Ninguno de los 3 lo tiene.', 'Propuesta'],
-    [P, '"¿Dudas? Te asesoramos" por WhatsApp', '', 'Competencia']
+  { n: 'ETAPA 2', t: 'Ficha de producto', color: '#c9a227', estado: 'Ahora', d: 'La página más importante para vender. Primero compu; celular en la etapa 3.', items: [
+    [H, 'Solicitar stock por WhatsApp, versión mejorada', 'Tarjeta dorada al elegir un sabor agotado: mensaje armado con producto, sabor, cantidad y link, y atajos a los sabores que sí hay.', 'Hecho'],
+    [H, 'Estrellas sutiles arriba del título', 'Chicas, en dorado, con link a las opiniones de abajo.', 'Hecho'],
+    [H, 'Precio por forma de pago, lo justo', 'Transferencia (ahorrás $X) y tarjeta en 3 cuotas, en una sola tira.', 'Hecho'],
+    [H, 'Precio por porción', '"Te sale $X por porción". Ninguno de los 3 lo tiene.', 'Hecho'],
+    [H, 'Sabores en botones', 'Con el color del sabor; el agotado se ve tachado con "Avisame".', 'Hecho'],
+    [H, 'Cotizador de envío + voucher de despacho', 'Mismo cotizador del carrito y del encabezado.', 'Hecho'],
+    [H, 'Botón "Comprar ahora"', 'Negro con rayo dorado, debajo de "Agregar al carrito": se distingue sin competir.', 'Hecho'],
+    [H, '"¿Dudas? Te asesoramos" por WhatsApp', 'Con el producto ya escrito en el mensaje.', 'Hecho'],
+    [A, '"Llevá también"', 'Diseñado con creatina. Para el shaker falta stock: hoy hay 1 solo.', 'Lo pediste'],
+    [P, 'Combos con sabor de cada producto', 'Queda para cuando veamos los CSV de productos.', 'Lo pediste'],
+    [P, 'Pestañas de información', 'Por ahora no, a pedido tuyo.', 'Competencia']
   ]},
   { n: 'ETAPA 3', t: 'Versión celular', color: '#800020', estado: 'Cuando avises', d: 'Inicio, carrito, ficha y listados en 390 px.', items: [
     [P, 'Inicio celular con el estilo nuevo', '', 'Propuesta'],

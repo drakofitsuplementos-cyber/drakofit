@@ -47,7 +47,7 @@ Lo que ya tenemos y ellos no: barra del dragón en el carrito, voucher de despac
 ## 1 · Diseño (front)
 
 Prioridad alta
-1. Ficha de producto compu (cuando el dueño diga): galería, nota + opiniones arriba, tabla de precios por medio de pago, "ahorrás $X", sabor/tamaño en botones, cotizador, voucher de despacho, íconos de confianza, pestañas, combos sugeridos, botón WhatsApp "¿Dudas? Te asesoramos".
+1. ✅ Ficha de producto compu (`C-Ficha`, 09/12/2026): estrellas sutiles, precio por forma de pago, precio por porción, sabores en botones, Solicitar stock mejorado, cotizador + voucher, "Comprar ahora", "¿Dudas? Te asesoramos", "Llevá también" (creatina; shaker cuando haya stock). Sin pestañas por ahora. Combos con 2 sabores: después, con los CSV.
 2. Versión celular de todo (barra fija abajo en la ficha: Agregar + WhatsApp).
 3. ✅ Barra de anuncios rotativa arriba (despachamos hoy con reloj · 15% transf. · envío gratis según la zona · 3 cuotas). Hecho 09/12/2026.
 4. ✅ "Calculá tu envío" en el encabezado: con el CP muestra vouchers según la zona (CABA: hoy / mañana + gratis desde $80.000 + retiro; resto del país: 3 a 6 días + gratis desde $140.000). Hecho 09/12/2026.
