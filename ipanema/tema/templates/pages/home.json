@@ -1,9 +1,10 @@
 {
   "order": [
     "drk_hero",
+    "drk_confianza",
+    "drk_combos",
     "drk_categorias",
-    "drk_destacados",
-    "drk_confianza"
+    "drk_destacados"
   ],
   "sections": {
     "drk_categorias": {
@@ -124,39 +125,39 @@
           "blocks": {
             "i1": {
               "settings": {
-                "description": "",
+                "description": "Sellados de fábrica",
                 "icon": "security",
                 "icon_source": "design",
-                "title": "Productos 100% originales"
+                "title": "100% originales"
               },
               "type": "icon-text-item"
             },
             "i2": {
               "settings": {
-                "description": "José Bonifacio 256 · Lun a Sáb 9 a 18",
-                "icon": "store",
+                "description": "Pidiendo antes de las 11",
+                "icon": "shipping",
                 "icon_source": "design",
-                "link": "https://maps.app.goo.gl/L39x7Emy4xjU8Z6D7",
-                "title": "Depósito propio en Caballito"
+                "link": "",
+                "title": "Hoy / mañana en CABA"
               },
               "type": "icon-text-item"
             },
             "i3": {
               "settings": {
-                "description": "Gratis desde $80.000",
-                "icon": "shipping",
+                "description": "Con tarjeta",
+                "icon": "credit-card",
                 "icon_source": "design",
-                "title": "Envío propio en CABA"
+                "title": "3 cuotas sin interés"
               },
               "type": "icon-text-item"
             },
             "i4": {
               "settings": {
-                "description": "11 7638-7287",
-                "icon": "whatsapp",
+                "description": "Lun a vie 9 a 17:30 · sáb y dom 9 a 20",
+                "icon": "store",
                 "icon_source": "design",
-                "link": "https://wa.me/5491176387287",
-                "title": "Atención real por WhatsApp"
+                "link": "https://maps.app.goo.gl/L39x7Emy4xjU8Z6D7",
+                "title": "Retiro gratis en Caballito"
               },
               "type": "icon-text-item"
             }
@@ -176,13 +177,13 @@
       },
       "settings": {
         "alignment": "center",
-        "background_color": "#F5F5F5",
+        "background_color": "#F6F4F1",
         "gap": 32,
         "horizontal_padding": 32,
         "icon_color": "#800020",
         "section_width": "full",
-        "text_color": "#000000",
-        "vertical_padding": 48
+        "text_color": "#141414",
+        "vertical_padding": 32
       },
       "type": "icon-text"
     },
@@ -201,7 +202,7 @@
             "heading": {
               "settings": {
                 "size": "h4",
-                "title": "DESTACADOS"
+                "title": "TUS FAVORITOS"
               },
               "type": "heading"
             },
@@ -298,7 +299,7 @@
         "text": {
           "settings": {
             "size": "paragraph_big",
-            "text": "Local a la calle en Caballito · Envíos a todo el país",
+            "text": "Despachamos hoy si pedís antes de las 11 · Envíos a todo el país",
             "width": "fit"
           },
           "type": "text"
@@ -317,6 +318,64 @@
         "vertical_padding": 96
       },
       "type": "custom"
+    },
+    "drk_combos": {
+      "type": "product-list",
+      "settings": {
+        "alignment": "center",
+        "gap": 20,
+        "section_width": "page",
+        "vertical_padding": 48
+      },
+      "block_order": [
+        "header_group",
+        "products"
+      ],
+      "blocks": {
+        "header_group": {
+          "type": "group",
+          "settings": {
+            "alignment": "center",
+            "alignment_vertical": "center",
+            "direction": "row"
+          },
+          "block_order": [
+            "heading",
+            "view_all_button"
+          ],
+          "blocks": {
+            "heading": {
+              "type": "heading",
+              "settings": {
+                "size": "h4",
+                "title": "COMBOS"
+              }
+            },
+            "view_all_button": {
+              "type": "view-all-button",
+              "settings": {
+                "label": "Ver todos",
+                "variant": "secondary"
+              }
+            }
+          }
+        },
+        "products": {
+          "type": "products",
+          "settings": {
+            "columns": "4",
+            "columns_mobile": "2",
+            "format": "slider",
+            "format_mobile": "slider",
+            "max_products": 12,
+            "products_source": {
+              "kind": "category",
+              "id": 39980099
+            },
+            "use_different_mobile_format": true
+          }
+        }
+      }
     }
   }
 }

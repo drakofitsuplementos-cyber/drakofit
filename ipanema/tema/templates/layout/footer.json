@@ -12,7 +12,7 @@
       "blocks": {
         "institutional": {
           "settings": {
-            "description": "Suplementos deportivos. Local a la calle en José Bonifacio 256, Caballito, CABA. Lunes a sábado de 9 a 18.",
+            "description": "Suplementos deportivos 100% originales. Retiro gratis en José Bonifacio 256, Caballito, CABA: lunes a viernes de 9 a 17:30, sábados y domingos de 9 a 20. Envíos a todo el país.",
             "logo_height": 40,
             "show_contact": true
           },
@@ -27,7 +27,7 @@
         }
       },
       "settings": {
-        "background_color": "#0D0D0D",
+        "background_color": "#141414",
         "footer_payments_show": true,
         "footer_shipping_show": true,
         "horizontal_padding": 40,

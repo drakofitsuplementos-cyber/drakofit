@@ -42,7 +42,7 @@
         }
       },
       "settings": {
-        "background_color": "#0D0D0D",
+        "background_color": "#800020",
         "horizontal_padding": 40,
         "horizontal_padding_mobile": 28,
         "logo_position_desktop": "center",
@@ -68,16 +68,16 @@
           "blocks": {
             "item_1": {
               "settings": {
-                "description": "José Bonifacio 256, Caballito · Lun a Sáb 9 a 18",
-                "icon": "location",
+                "description": "Pedí antes de las 11 y despachamos hoy",
+                "icon": "clock",
                 "icon_source": "design",
-                "link": "https://maps.app.goo.gl/L39x7Emy4xjU8Z6D7"
+                "link": ""
               },
               "type": "nav-icon-text-item"
             },
             "item_2": {
               "settings": {
-                "description": "Envío gratis desde $140.000 · CABA desde $80.000",
+                "description": "Envío gratis en CABA desde $80.000 · resto del país desde $140.000",
                 "icon": "shipping",
                 "icon_source": "design"
               },
@@ -85,7 +85,7 @@
             },
             "item_3": {
               "settings": {
-                "description": "15% OFF por transferencia o efectivo",
+                "description": "15% OFF pagando por transferencia · 3 cuotas sin interés",
                 "icon": "cash",
                 "icon_source": "design"
               },
@@ -100,7 +100,7 @@
         }
       },
       "settings": {
-        "background_color": "#800020",
+        "background_color": "#141414",
         "horizontal_padding": 32,
         "section_width": "full"
       },
