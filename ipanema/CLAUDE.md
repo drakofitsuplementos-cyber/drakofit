@@ -49,7 +49,8 @@ Orden acordado con el dueño (08/12/2026): **1) diseño → 2) funciones → 3) 
 - Cuenta regresiva: elegida la tarjeta de pasos (voucher, dorados y negro), ya va dentro del carrito (`C-Despacho`).
 - Plan completo por etapas: `PLAN.md` y pestaña "Plan de acción" del tablero. Incluye los 2 pedidos del dueño: Solicitar stock por WhatsApp mejorado y combos con sabor de cada producto.
 - Más adelante (el dueño avisa): ficha de producto, versión celular, checkout.
-- Página de error 404 ("esta página no existe") con buscador y accesos a categorías.
+- Etapa 1 hecha (09/12/2026): franja de anuncios rotativa, "Calculá tu envío" en el encabezado con vouchers por zona, sellos discretos en el carrito, Comprá por objetivo, franja 5 estrellas. Falta: carteles en combos.
+- Marcas + Instagram: al publicar (bloque de Instagram del tema con token). Página 404: descartada por el dueño.
 
 ### Funciones (cuando se arme en Ipanema)
 - Cuenta regresiva real (hora Argentina, corte 11:00, mismas reglas que `drakofit.js`).

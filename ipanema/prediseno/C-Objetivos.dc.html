@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Comprá por objetivo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.ob-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.ob-card .ob-img{transition:transform .25s ease}
+.ob-card .ob-ir{transition:gap .2s ease,color .2s ease}
+.ob-card:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(20,20,20,.28);border-color:#c9a227}
+.ob-card:hover .ob-img{transform:translateY(-8px) rotate(-3deg)}
+.ob-card:hover .ob-ir{gap:12px;color:#f3e4ae}
+@media (prefers-reduced-motion:reduce){.ob-card,.ob-card .ob-img{transition:none}}
+</style>
+</helmet>
+<section style="width: 100%; background: #ffffff; color: #141414; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+  <div style="max-width: 1280px; box-sizing: border-box; margin: 0 auto; padding: 40px 40px 44px">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 26px; text-align: center">
+      <span style="display: flex; align-items: center; gap: 12px; font-family: Oswald, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .28em; color: #a8861c; text-transform: uppercase"><span style="width: 28px; height: 2px; background: #c9a227"></span>¿Qué querés lograr?<span style="width: 28px; height: 2px; background: #c9a227"></span></span>
+      <h2 style="margin: 0; font-family: Oswald, sans-serif; font-weight: 600; font-size: 36px; line-height: 1.1; letter-spacing: .02em; text-transform: uppercase">Comprá por objetivo</h2>
+      <span style="color: #6b665f; font-size: 15px">Elegí tu meta y te mostramos los suplementos que mejor la acompañan.</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px">
+      <sc-for list="{{ objetivos }}" as="o" hint-placeholder-count="6">
+        <a href="{{ o.url }}" target="_blank" rel="noopener" class="ob-card" style="position: relative; height: 176px; border-radius: 18px; overflow: hidden; display: block; text-decoration: none; color: #fff; background: radial-gradient(120% 140% at 85% 20%, #3a000f 0%, #1c1c1c 45%, #0d0d0d 100%); border: 1.5px solid #2a2a2a; box-shadow: 0 8px 18px rgba(20,20,20,.16)">
+          <span style="position: absolute; right: -40px; top: -40px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(201,162,39,.22), rgba(201,162,39,0) 65%)"></span>
+          <img class="ob-img" src="{{ o.img }}" alt="" style="position: absolute; right: 14px; bottom: 10px; height: 150px; width: auto; filter: drop-shadow(0 10px 12px rgba(0,0,0,.55)); pointer-events: none">
+          <div style="position: relative; height: 100%; box-sizing: border-box; padding: 20px 22px; display: flex; flex-direction: column; width: 62%">
+            <span style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .14em; color: #c9a227">{{ o.n }}</span>
+            <b style="margin-top: 4px; font-family: Oswald, sans-serif; font-weight: 600; font-size: 25px; line-height: 1.05; letter-spacing: .02em; text-transform: uppercase">{{ o.titulo }}</b>
+            <span style="margin-top: 6px; font-size: 12.5px; line-height: 1.35; color: rgba(255,255,255,.66)">{{ o.det }}</span>
+            <span class="ob-ir" style="margin-top: auto; display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: #e3c562">Ver productos<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":540}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+  objetivos: [
+    { n: '01', titulo: 'Ganar músculo', det: 'Proteínas para sumar masa magra y llegar a tu proteína diaria.', img: '/_blob/2f9ef531e41b1f57a3e2655ba7cb0d57', url: 'https://drakofit.com.ar/proteinas/' },
+    { n: '02', titulo: 'Fuerza y rendimiento', det: 'Creatina para entrenar más pesado y rendir más en cada serie.', img: '/_blob/50f6f27de426518d6264f8d2bd3844ff', url: 'https://drakofit.com.ar/creatinas/' },
+    { n: '03', titulo: 'Energía para entrenar', det: 'Pre-entrenos para llegar con todo al gimnasio.', img: '/_blob/ea9f627aa67e6d848897a088f31beef9', url: 'https://drakofit.com.ar/pre-entrenos/' },
+    { n: '04', titulo: 'Recuperarte mejor', det: 'Aminoácidos y magnesio para el después del entrenamiento.', img: '/_blob/7f61a83ca923c9271e4836929e56aba0', url: 'https://drakofit.com.ar/aminoacidos/' },
+    { n: '05', titulo: 'Subir de peso', det: 'Ganadores con calorías extra para cuando cuesta llegar.', img: '/_blob/a26a92f2ee45f6878ca347d2ee4a084f', url: 'https://drakofit.com.ar/ganadores-de-peso/' },
+    { n: '06', titulo: 'Bienestar diario', det: 'Vitaminas, colágeno y omega 3 para el día a día.', img: '/_blob/46ed54974fef393eac73e3effc6b6291', url: 'https://drakofit.com.ar/vitaminas-y-minerales/' }
+  ]
+};
+}
+}
+</script>
+</body>
+</html>

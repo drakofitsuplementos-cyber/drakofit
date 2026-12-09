@@ -49,17 +49,17 @@ Lo que ya tenemos y ellos no: barra del dragón en el carrito, voucher de despac
 Prioridad alta
 1. Ficha de producto compu (cuando el dueño diga): galería, nota + opiniones arriba, tabla de precios por medio de pago, "ahorrás $X", sabor/tamaño en botones, cotizador, voucher de despacho, íconos de confianza, pestañas, combos sugeridos, botón WhatsApp "¿Dudas? Te asesoramos".
 2. Versión celular de todo (barra fija abajo en la ficha: Agregar + WhatsApp).
-3. Barra de anuncios rotativa arriba (envío gratis · 15% transf. · 3 cuotas · despachamos hoy).
-4. "Calculá tu envío / tu zona" en el encabezado.
-5. Sellos en el carrito: pago seguro · productos originales · cambios y devoluciones.
+3. ✅ Barra de anuncios rotativa arriba (despachamos hoy con reloj · 15% transf. · envío gratis según la zona · 3 cuotas). Hecho 09/12/2026.
+4. ✅ "Calculá tu envío" en el encabezado: con el CP muestra vouchers según la zona (CABA: hoy / mañana + gratis desde $80.000 + retiro; resto del país: 3 a 6 días + gratis desde $140.000). Hecho 09/12/2026.
+5. ✅ Sellos discretos en el carrito: pago seguro · productos originales · cambios y devoluciones. Hecho 09/12/2026.
 
 Prioridad media
-6. Comprá por objetivo (inicio).
+6. ✅ Comprá por objetivo (inicio, `C-Objetivos`). Hecho 09/12/2026.
 7. Stickers en combos: "$X c/u", "rinde X meses", "envío gratis".
-8. Franja "4,9 ★ · N opiniones" + tarjetas "Compró: producto" (usar `resenas.json`).
-9. Marcas oficiales (logos).
-10. Bloque Instagram con reels.
-11. Página 404, Seguí tu pedido, Preguntas frecuentes.
+8. ✅ Franja "5 estrellas" + tarjetas "Compró: producto" con reseñas reales de `resenas.json` (`C-Opiniones`). Hecho 09/12/2026.
+9. Marcas oficiales (logos) — al publicar, junto con Instagram.
+10. Bloque Instagram con reels — al publicar: lo trae el tema con el token de Instagram.
+11. Seguí tu pedido, Preguntas frecuentes. (La página 404 se sacó del plan a pedido del dueño, 09/12/2026.)
 
 Prioridad baja
 12. Guías / blog (sirve también para SEO).

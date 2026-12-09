@@ -9,19 +9,33 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap">
-<style>body{margin:0}</style>
+<style>
+body{margin:0}
+.dk-dig{background:#c9a227;color:#141414;font-weight:600;border-radius:5px;padding:1px 7px;font-variant-numeric:tabular-nums}
+@keyframes dkAnunIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dk-anun{animation:dkAnunIn .45s ease-out}
+.dk-zona{transition:background .15s,border-color .15s}
+.dk-zona:hover{background:rgba(255,255,255,.12)!important;border-color:#e3c562!important}
+.dk-vou{position:relative;display:flex;border-radius:12px;background:#fbf7ec;border:1px solid #ead9a4;overflow:hidden}
+.dk-vou::before,.dk-vou::after{content:"";position:absolute;left:70px;width:14px;height:14px;border-radius:50%;background:#fff;border:1px solid #ead9a4;transform:translateX(-50%)}
+.dk-vou::before{top:-8px}.dk-vou::after{bottom:-8px}
+@media (prefers-reduced-motion:reduce){.dk-anun{animation:none}}
+</style>
 </helmet>
 <div style="width: 100%; height: 184px; box-sizing: border-box; background: #800020; color: #ffffff; font-family: Inter, system-ui, sans-serif; font-size: 15px; position: relative; z-index: 30">
 
-  <div style="height: 40px; background: #141414; display: flex; align-items: center; justify-content: center; gap: 12px; position: relative; font-family: Oswald, sans-serif; font-size: 15px; letter-spacing: 0.04em; color: #f1ede6; text-transform: uppercase">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#e3c562" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2M9 2h6"></path></svg>
-    <span>Pedí antes de las 11:00 y <b style="color: #36d36a; font-weight: 600">despachamos hoy</b></span>
-    <span style="display: flex; align-items: center; gap: 4px; margin-left: 6px">
-      <b style="background: #c9a227; color: #141414; font-weight: 600; border-radius: 5px; padding: 1px 7px; font-variant-numeric: tabular-nums">02</b><span style="color: #8a847c">:</span>
-      <b style="background: #c9a227; color: #141414; font-weight: 600; border-radius: 5px; padding: 1px 7px; font-variant-numeric: tabular-nums">37</b><span style="color: #8a847c">:</span>
-      <b style="background: #c9a227; color: #141414; font-weight: 600; border-radius: 5px; padding: 1px 7px; font-variant-numeric: tabular-nums">58</b>
+  <div style="height: 40px; background: #141414; position: relative; overflow: hidden; font-family: Oswald, sans-serif; font-size: 15px; letter-spacing: 0.04em; color: #f1ede6; text-transform: uppercase">
+    <div class="dk-anun" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 12px" key="{{ anunK }}">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#e3c562" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ anunIco }}"></path></svg>
+      <span>{{ anunA }} <b style="color: {{ anunColor }}; font-weight: 600">{{ anunB }}</b></span>
+      <span style="display: {{ verReloj }}; align-items: center; gap: 4px; margin-left: 6px">
+        <b class="dk-dig">{{ hh }}</b><span style="color: #8a847c">:</span><b class="dk-dig">{{ mm }}</b><span style="color: #8a847c">:</span><b class="dk-dig">{{ ss }}</b>
+      </span>
+    </div>
+    <span style="position: absolute; right: 40px; top: 50%; transform: translateY(-50%); display: flex; gap: 5px">
+      <sc-for list="{{ puntos }}" as="p" hint-placeholder-count="4"><i style="width: {{ p.w }}; height: 4px; border-radius: 2px; background: {{ p.c }}; transition: width .3s"></i></sc-for>
     </span>
-    <span style="position: absolute; left: 0; bottom: 0; height: 3px; width: 62%; background: linear-gradient(90deg, #c9a227, #e3c562)"></span>
+    <span style="position: absolute; left: 0; bottom: 0; height: 2px; width: {{ barra }}; background: linear-gradient(90deg, #c9a227, #e3c562); transition: width .2s linear"></span>
   </div>
 
   <div style="height: 98px; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 40px">
@@ -31,7 +45,11 @@
       <span style="font-size: 11px; border: 1px solid rgba(255,255,255,0.3); border-radius: 5px; padding: 2px 6px; color: rgba(255,255,255,0.6)">Enter</span>
     </label>
     <a href="#" aria-label="Drakofit, inicio" style="display: block"><img src="/_blob/fe5c19e883bdd923082faf96f698caee" alt="Drakofit" style="height: 80px; display: block; filter: drop-shadow(0 2px 10px rgba(0,0,0,0.25))"></a>
-    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 26px">
+    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 20px">
+      <button type="button" class="dk-zona" onClick="{{ toggleZona }}" aria-expanded="{{ zonaAbierta }}" aria-haspopup="dialog" style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px 0 12px; border-radius: 12px; border: 1.5px solid {{ zonaBorde }}; background: rgba(255,255,255,0.06); color: #fff; font: inherit; cursor: pointer; text-align: left">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e3c562" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7"></path><circle cx="6" cy="17.5" r="1.8"></circle><circle cx="16.5" cy="17.5" r="1.8"></circle></svg>
+        <span style="display: flex; flex-direction: column; line-height: 1.2"><b style="font-size: 13px; white-space: nowrap">{{ zonaT1 }}</b><span style="font-size: 11.5px; white-space: nowrap; color: {{ zonaT2c }}">{{ zonaT2 }}</span></span>
+      </button>
       <a href="https://maps.google.com/?cid=3420037413311866864" target="_blank" rel="noopener" aria-label="Dónde estamos" title="Dónde estamos" style="display: flex"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"></path><circle cx="12" cy="9" r="2.4"></circle></svg></a>
       <a href="https://www.instagram.com/drakofitsuplementos" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" style="display: flex"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="#ffffff" stroke="none"></circle></svg></a>
       <span style="width: 1px; height: 28px; background: rgba(255,255,255,0.28)"></span>
@@ -49,6 +67,40 @@
     <a href="#" onMouseEnter="{{ cerrar }}" style="color: #fff; text-decoration: none">Solicitar stock</a>
     <a href="#" onMouseEnter="{{ cerrar }}" style="color: #fff; text-decoration: none">Política de devolución</a>
   </nav>
+
+  <sc-if value="{{ zonaAbierta }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Calculá tu envío" style="position: absolute; right: 236px; top: 128px; width: 420px; box-sizing: border-box; background: #fff; color: #141414; border-radius: 16px; box-shadow: 0 22px 50px rgba(20,20,20,0.22); border: 1px solid #ebe7e1; border-top: 3px solid #c9a227; padding: 16px 16px 14px; z-index: 40">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px">
+      <b style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 18px; letter-spacing: .03em; text-transform: uppercase">{{ popTitulo }}</b>
+      <button type="button" onClick="{{ cerrarZona }}" aria-label="Cerrar" style="width: 30px; height: 30px; border-radius: 50%; border: 0; background: #f4efe9; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+
+    <div style="display: {{ verForm }}; flex-direction: column; gap: 8px">
+      <span style="font-size: 13px; color: #6b665f">Ingresá tu código postal y te mostramos cuándo y cómo te llega.</span>
+      <div style="display: flex; gap: 8px">
+        <input id="dk-cp-enc" inputmode="numeric" maxlength="8" placeholder="Ej: 1405" aria-label="Código postal" onInput="{{ cpInput }}" onKeyDown="{{ cpKey }}" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; border: 1.5px solid #d9d2c8; border-radius: 10px; padding: 0 14px; font: inherit; font-size: 15px; outline: 0">
+        <button type="button" onClick="{{ calcular }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #800020; color: #fff; font: inherit; font-weight: 700; cursor: pointer">Calcular</button>
+      </div>
+      <span style="display: {{ verErr }}; font-size: 12.5px; color: #800020">Ingresá un código postal de 4 números.</span>
+      <a href="https://www.correoargentino.com.ar/formularios/cpa" target="_blank" rel="noopener" style="font-size: 12px; color: #6b665f">No sé mi código postal</a>
+    </div>
+
+    <div style="display: {{ verRes }}; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #4a4540"><span>Envíos a <b style="color: #141414">CP {{ cp }}</b> · {{ zonaNombre }}</span><button type="button" onClick="{{ cambiar }}" style="border: 0; background: none; padding: 0; font: inherit; font-size: 12.5px; font-weight: 600; color: #800020; text-decoration: underline; cursor: pointer">Cambiar</button></div>
+      <sc-if value="{{ esCaba }}" hint-placeholder-val="{{ true }}"><dc-import name="C-Despacho" hint-size="388px,150px"></dc-import></sc-if>
+      <sc-for list="{{ vouchers }}" as="v" hint-placeholder-count="3">
+        <div class="dk-vou">
+          <div style="flex: none; width: 70px; display: flex; align-items: center; justify-content: center; background: #141414; border-right: 1.5px dashed #c9a227"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e3c562" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ v.ico }}"></path></svg></div>
+          <div style="flex: 1; padding: 10px 14px 10px 18px; display: flex; flex-direction: column; gap: 1px">
+            <span style="font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #a8861c">{{ v.tag }}</span>
+            <b style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.2">{{ v.titulo }}</b>
+            <span style="font-size: 12px; color: #6b665f">{{ v.det }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
 
   <sc-if value="{{ abierto }}" hint-placeholder-val="{{ false }}">
   <div onMouseLeave="{{ cerrar }}" style="position: absolute; left: 140px; top: 184px; width: 1000px; background: #fff; color: #141414; border-radius: 0 0 14px 14px; box-shadow: 0 18px 40px rgba(20,20,20,0.14); border: 1px solid #ebe7e1; border-top: 3px solid #c9a227; display: flex">
@@ -77,19 +129,92 @@
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":564}}'>
+const ICO = {
+  reloj: 'M12 21a8 8 0 100-16 8 8 0 000 16zM12 9v4l2.5 2M9 2h6',
+  camion: 'M2 7h11v9H2zM13 10h4l3 3v3h-7M6 19.3a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6zM16.5 19.3a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6z',
+  tarjeta: 'M3 6h18v12H3zM3 10h18',
+  banco: 'M3 10l9-5 9 5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18',
+  regalo: 'M4 11h16v10H4zM2 7h20v4H2zM12 7v14M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0',
+  local: 'M4 10l1.5-5h13L20 10M4 10h16v10H4zM9 20v-5h6v5'
+};
+const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const habil = x => { do { x = (x + 1) % 7 } while (x === 0 || x === 6); return x; };
 class Component extends DCLogic {
 componentDidMount() { this.reloj = setInterval(() => this.setState({ f: ((this.state && this.state.f) || 0) + 1 }), 180); }
 componentWillUnmount() { clearInterval(this.reloj); }
+calcular() {
+  const el = document.getElementById('dk-cp-enc');
+  const v = ((el && el.value) || this._cp || '').replace(/\D/g, '');
+  if (v.length !== 4) { this.setState({ cpErr: true }); return; }
+  const n = +v;
+  this.setState({ cp: v, cpErr: false, zona: (n >= 1000 && n <= 1499) ? 'caba' : 'pais' });
+}
 renderVals() {
+const st = this.state || {};
 const salto = [0, -10, -16, -10, 0, -5, 0, 0, 0, 0, 0, 0, 0, 0];
-const f = (this.state && this.state.f) || 0;
+const f = st.f || 0;
 const a = salto[f % 14], b = salto[(f + 12) % 14];
-const abierto = !!(this.state && this.state.abierto);
+const abierto = !!st.abierto;
+// hora Argentina (UTC-3)
+const ar = new Date(Date.now() - 3 * 3600e3);
+const d = ar.getUTCDay(), h = ar.getUTCHours(), mi = ar.getUTCMinutes(), se = ar.getUTCSeconds();
+const antesCorte = d >= 1 && d <= 5 && h < 11;
+const falta = antesCorte ? (11 * 3600 - (h * 3600 + mi * 60 + se)) : 0;
+const dos = x => String(x).padStart(2, '0');
+const esHabil = d >= 1 && d <= 5;
+const prox = habil(d);
+const proxTxt = prox === (d + 1) % 7 ? 'mañana' : 'el ' + DIAS[prox];
+const zona = st.zona;
+const envioAnun = zona === 'caba'
+  ? { i: ICO.regalo, a: 'Tu zona: CABA ·', b: 'envío gratis desde $80.000', c: '#e3c562' }
+  : zona === 'pais'
+  ? { i: ICO.regalo, a: 'Envíos a todo el país ·', b: 'gratis desde $140.000', c: '#e3c562' }
+  : { i: ICO.camion, a: 'Envío gratis en CABA desde $80.000 ·', b: 'resto del país desde $140.000', c: '#e3c562' };
+const anuncios = [
+  antesCorte ? { i: ICO.reloj, a: 'Pedí antes de las 11:00 y', b: 'despachamos hoy', c: '#36d36a', reloj: true }
+             : { i: ICO.reloj, a: 'Comprá ahora y', b: 'despachamos ' + proxTxt, c: '#36d36a' },
+  { i: ICO.banco, a: 'Pagando por transferencia', b: '15% OFF', c: '#e3c562' },
+  envioAnun,
+  { i: ICO.tarjeta, a: 'Pagá en', b: '3 cuotas sin interés', c: '#e3c562' }
+];
+const TICKS = 28; // unos 5 segundos por mensaje
+const k = Math.floor(f / TICKS) % anuncios.length;
+const an = anuncios[k];
+const zonaAbierta = !!st.zonaAbierta;
+const salidaPais = antesCorte ? 'Sale hoy si comprás antes de las 11' : 'Sale ' + proxTxt;
+const vouchers = zona === 'caba' ? [
+  { ico: ICO.regalo, tag: 'Tu beneficio en CABA', titulo: 'Envío gratis desde $80.000', det: 'Por debajo de ese monto, el envío se calcula al finalizar la compra.' },
+  { ico: ICO.local, tag: 'Retiro sin cargo', titulo: 'Retirá gratis en Caballito', det: 'Lun a vie 9 a 17:30 · sáb y dom 9 a 20' }
+] : zona === 'pais' ? [
+  { ico: ICO.camion, tag: 'Tiempo de entrega', titulo: '3 a 6 días hábiles', det: 'A domicilio o a sucursal, contados desde el despacho.' },
+  { ico: ICO.reloj, tag: 'Despacho', titulo: salidaPais, det: 'Despachamos de lunes a viernes.' },
+  { ico: ICO.regalo, tag: 'Tu beneficio', titulo: 'Envío gratis desde $140.000', det: 'Para todo el país. Y 15% OFF pagando por transferencia.' }
+] : [];
 return {
 abierto: abierto, giro: abierto ? 'rotate(180deg)' : 'none',
-abrir: () => this.setState({ abierto: true }), cerrar: () => this.setState({ abierto: false }),
+abrir: () => this.setState({ abierto: true, zonaAbierta: false }), cerrar: () => this.setState({ abierto: false }),
 saltoA: 'translateY(' + a + 'px)', saltoB: 'translateY(' + b + 'px)',
 sombraA: 'scaleX(' + (1 + a / 40) + ')', sombraB: 'scaleX(' + (1 + b / 40) + ')',
+anunK: 'a' + k, anunIco: an.i, anunA: an.a, anunB: an.b, anunColor: an.c,
+verReloj: an.reloj ? 'flex' : 'none',
+hh: dos(Math.floor(falta / 3600)), mm: dos(Math.floor(falta % 3600 / 60)), ss: dos(falta % 60),
+puntos: anuncios.map((x, j) => ({ w: j === k ? '18px' : '6px', c: j === k ? '#e3c562' : 'rgba(255,255,255,.3)' })),
+barra: Math.round(((f % TICKS) + 1) / TICKS * 100) + '%',
+zonaAbierta: zonaAbierta,
+toggleZona: () => this.setState({ zonaAbierta: !zonaAbierta, abierto: false }),
+cerrarZona: () => this.setState({ zonaAbierta: false }),
+zonaBorde: zona ? '#c9a227' : 'rgba(255,255,255,0.35)',
+zonaT1: zona ? 'Envío a CP ' + st.cp : 'Calculá tu envío',
+zonaT2: zona === 'caba' ? 'CABA · te llega hoy / mañana' : zona === 'pais' ? 'Todo el país · 3 a 6 días' : 'Ingresá tu código postal',
+zonaT2c: zona ? '#e3c562' : 'rgba(255,255,255,0.7)',
+popTitulo: zona ? 'Tu envío' : 'Calculá tu envío',
+verForm: zona ? 'none' : 'flex', verRes: zona ? 'flex' : 'none', verErr: st.cpErr ? 'block' : 'none',
+cpInput: e => { this._cp = e.target.value; },
+cpKey: e => { if (e.key === 'Enter') this.calcular(); },
+calcular: () => this.calcular(),
+cambiar: () => this.setState({ zona: null, cp: null }),
+cp: st.cp || '', zonaNombre: zona === 'caba' ? 'CABA' : 'resto del país', esCaba: zona === 'caba',
+vouchers: vouchers,
 categorias: ['Proteínas','Creatinas','Pre-entrenos','Aminoácidos','Ganadores de peso','Colágenos','Magnesios','Vitaminas y minerales','Omega 3','Energía y carbohidratos','Salud y definición','Barritas proteicas','Accesorios','Combos y promos','Optimum Nutrition']
 };
 }

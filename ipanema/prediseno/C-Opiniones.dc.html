@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Opiniones 5 estrellas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.op-card{transition:transform .2s ease,box-shadow .2s ease}
+.op-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(20,20,20,.1)}
+.op-fl:hover{background:#141414}
+.op-fl:hover svg{stroke:#fff}
+</style>
+</helmet>
+<section style="width: 100%; background: #ffffff; color: #141414; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+  <div style="max-width: 1280px; box-sizing: border-box; margin: 0 auto; padding: 38px 40px 44px">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 22px">
+      <div style="display: flex; align-items: center; gap: 18px">
+        <span style="display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 20px 0 16px; border-radius: 999px; background: #141414; color: #fff">
+          <span style="color: #e3c562; font-size: 21px; letter-spacing: 3px" aria-hidden="true">★★★★★</span>
+          <b style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 21px; letter-spacing: .04em; text-transform: uppercase">5 estrellas</b>
+        </span>
+        <div style="display: flex; flex-direction: column; line-height: 1.3">
+          <h2 style="margin: 0; font-family: Oswald, sans-serif; font-weight: 600; font-size: 26px; letter-spacing: .02em; text-transform: uppercase">Lo que dicen quienes compraron</h2>
+          <span style="font-size: 14px; color: #6b665f">+250 opiniones de compradores en nuestros productos</span>
+        </div>
+      </div>
+      <div style="display: flex; gap: 10px">
+        <button type="button" class="op-fl" aria-label="Opiniones anteriores" onClick="{{ ant }}" style="width: 42px; height: 42px; border-radius: 50%; border: 1px solid #141414; background: #fff; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; opacity: {{ opAnt }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+        <button type="button" class="op-fl" aria-label="Más opiniones" onClick="{{ sig }}" style="width: 42px; height: 42px; border-radius: 50%; border: 1px solid #141414; background: #fff; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; opacity: {{ opSig }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+      </div>
+    </div>
+    <div style="overflow: hidden; margin: -6px; padding: 6px">
+      <div style="display: flex; gap: 18px; transform: {{ corrida }}; transition: transform .45s cubic-bezier(.2,.7,.2,1)">
+        <sc-for list="{{ opiniones }}" as="r" hint-placeholder-count="8">
+          <figure class="op-card" style="flex: none; width: 286px; box-sizing: border-box; margin: 0; background: #f6f4f1; border-radius: 16px; padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 9px">
+            <div style="display: flex; justify-content: space-between; align-items: center">
+              <span style="color: #c9a227; letter-spacing: 2px; font-size: 16px" aria-label="5 estrellas">★★★★★</span>
+              <span style="font-size: 12px; color: #8a847c">{{ r.d }}</span>
+            </div>
+            <blockquote style="margin: 0; font-size: 14.5px; line-height: 1.45; min-height: 84px">“{{ r.t }}”</blockquote>
+            <b style="font-size: 14px">{{ r.n }}</b>
+            <a href="{{ r.url }}" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 10px; margin-top: 2px; padding: 8px; border-radius: 12px; background: #fff; color: #141414; text-decoration: none">
+              <img src="{{ r.img }}" alt="" style="width: 44px; height: 44px; object-fit: contain; flex: none; mix-blend-mode: multiply">
+              <span style="display: flex; flex-direction: column; line-height: 1.25; min-width: 0">
+                <span style="font-size: 11.5px; color: #6b665f">Compró:</span>
+                <b style="font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ r.p }}</b>
+                <span style="display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; color: #1f6f3f"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1f6f3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Compra verificada</span>
+              </span>
+            </a>
+          </figure>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":440}}'>
+const P = {
+  ba: { p: 'Body Advance · Whey Protein 2 lb', img: '/_blob/5b0c4946a8ea10283a6050378e63207e', url: 'https://drakofit.com.ar/productos/body-advance-whey-protein-2lb/' },
+  sc: { p: 'Star Nutrition · Creatina 300 g', img: '/_blob/787cf59aa3f6f82d505df53fb065f736', url: 'https://drakofit.com.ar/productos/star-nutrition-creatina-monohidratada-300g-doypack/' },
+  oc: { p: 'One Fit · Creatina 200 g', img: '/_blob/c8f09ecef73d7e597e07c3039343c97c', url: 'https://drakofit.com.ar/productos/one-fit-creatina-200g-vsn6v/' },
+  mg: { p: 'Star Nutrition · Magnesio 500 g', img: '/_blob/dda107d53ce1f66626694299a3db2b6c', url: 'https://drakofit.com.ar/productos/star-nutrition-magnesio-500grs/' },
+  jp: { p: 'Star Nutrition · Just Plant 2 lb', img: '/_blob/00d9ac082ba9474b2a3f3697837bd991', url: 'https://drakofit.com.ar/productos/star-nutrition-just-plant-2lb-f5qjc/' },
+  ck: { p: 'Star Nutrition · Creatina 1 kg', img: '/_blob/a52b81f6a0694e1cfdb165fb130b1c6c', url: 'https://drakofit.com.ar/productos/star-nutrition-creatina-1kg/' }
+};
+// Textos tal cual de resenas.json
+const OPINIONES = [
+  { k: 'ba', n: 'Matías', d: '30/07/2026', t: 'Muy conforme con la compra, llegó rapidísimo y el producto es excelente.' },
+  { k: 'mg', n: 'Daiana', d: '18/07/2026', t: 'Llegó todo impecable y bien embalado.' },
+  { k: 'oc', n: 'Nataniel', d: '31/05/2026', t: 'Muy buena experiencia, tanto con el producto como con la atención. Los recomiendo.' },
+  { k: 'sc', n: 'Melina', d: '13/04/2026', t: 'Retiré el pedido por el depósito de Drako y salió todo perfecto. Muy buena atención.' },
+  { k: 'ba', n: 'Mariano', d: '17/06/2026', t: 'Todo impecable, llegó antes de lo esperado. Un lujo.' },
+  { k: 'jp', n: 'Andrea', d: '16/11/2025', t: 'Excelente atención y productos de calidad. Los recomiendo sin dudar.' },
+  { k: 'ck', n: 'Nicolás', d: '08/04/2026', t: 'La atención fue excelente desde el primer momento. Todo de diez.' },
+  { k: 'mg', n: 'Jonathan', d: '03/07/2026', t: 'Muy recomendable. Siempre contestan rápido.' }
+];
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const pos = st.pos || 0, max = OPINIONES.length - 4;
+const mover = paso => this.setState({ pos: Math.max(0, Math.min(max, pos + paso)) });
+return {
+  opiniones: OPINIONES.map(o => Object.assign({}, P[o.k], o)),
+  corrida: 'translateX(-' + (pos * 304) + 'px)',
+  opAnt: pos > 0 ? 1 : 0.35, opSig: pos < max ? 1 : 0.35,
+  ant: () => mover(-1), sig: () => mover(1)
+};
+}
+}
+</script>
+</body>
+</html>
