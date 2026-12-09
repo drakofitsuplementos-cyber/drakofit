@@ -15,29 +15,77 @@ body{margin:0}
 .mi-x::-webkit-scrollbar{display:none}
 .mi-x>*{scroll-snap-align:start}
 .mi-h2{margin:0;font-family:Oswald,sans-serif;font-weight:600;font-size:24px;line-height:1.1;letter-spacing:.02em;text-transform:uppercase}
+.mi-sl{position:absolute;inset:0;padding:18px 18px 20px;box-sizing:border-box;transition:opacity .6s ease}
+.mi-pt{display:block;width:6px;height:5px;border-radius:3px;background:#d9d2c8;border:0;padding:0;cursor:pointer;transition:width .3s,background .3s}
+.mi-pt[aria-current="true"]{width:18px;background:#141414}
+.mi-car{flex:none;width:166px;box-sizing:border-box;display:flex;flex-direction:column;border:1px solid #ece6df;border-radius:14px;overflow:hidden;background:#fff}
+.mi-add{margin:0 10px 10px;height:38px;border:0;border-radius:10px;background:#800020;color:#fff;font:inherit;font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:background .15s}
+.mi-add:active{background:#5c0017}
+.mi-mq{overflow:hidden;padding-left:16px}
+.mi-mq-in{display:flex;width:max-content;animation:mi-mq 45s linear infinite}
+.mi-mq:hover .mi-mq-in,.mi-mq:active .mi-mq-in{animation-play-state:paused}
+@keyframes mi-mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mi-mq-in{animation:none}.mi-sl{transition:none}}
 .mi-dig{background:#141414;color:#e3c562;font-family:Oswald,sans-serif;font-weight:600;font-size:22px;border-radius:7px;padding:2px 8px;font-variant-numeric:tabular-nums}
 </style>
 </helmet>
 <div style="width: 100%; background: #fff; color: #141414; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
 
-  <!-- Portada -->
-  <section style="position: relative; margin: 12px 12px 0; border-radius: 20px; overflow: hidden; background: linear-gradient(160deg, #f6ead0 0%, #ecd9a8 100%); padding: 18px 18px 20px; min-height: 430px; box-sizing: border-box">
-    <span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(128,0,32,.1); color: #800020; font-weight: 700; font-size: 12px; padding: 5px 10px; border-radius: 999px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#800020" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"></path><circle cx="12" cy="9" r="2.4"></circle></svg>CABA y alrededores</span>
-    <h1 style="margin: 12px 0 0; font-family: Oswald, sans-serif; font-weight: 700; font-size: 46px; line-height: .95; text-transform: uppercase">Despachamos<br><span style="display: inline-block; margin-top: 6px; background: #800020; color: #fff; padding: 2px 12px 4px; border-radius: 10px; transform: rotate(-2deg)">hoy mismo</span></h1>
-    <p style="margin: 12px 0 0; max-width: 200px; font-size: 14px; color: #3a3226">Pedí antes de las <b>11:00</b> y tu pedido sale hoy.</p>
-    <div style="display: {{ verReloj }}; align-items: center; gap: 5px; margin-top: 12px"><span style="font-size: 10px; font-weight: 700; line-height: 1.1; color: #3a3226; text-transform: uppercase">Cierra<br>en</span><b class="mi-dig">{{ hh }}</b>:<b class="mi-dig">{{ mm }}</b>:<b class="mi-dig">{{ ss }}</b></div>
-    <img src="/_blob/ee1c772a9dba07b319a515ac58ae6739" alt="" style="position: absolute; right: -18px; bottom: 64px; height: 210px; width: auto; filter: drop-shadow(0 16px 18px rgba(60,30,0,.28)); pointer-events: none">
-    <a href="#" style="position: absolute; left: 18px; right: 18px; bottom: 18px; height: 50px; border-radius: 14px; background: #141414; color: #fff; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 15px">Comprar ahora<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+  <!-- Portada (rota sola cada 5 s, también con los puntos o deslizando) -->
+  <section aria-roledescription="carrusel" aria-label="Novedades" onTouchStart="{{ tIni }}" onTouchEnd="{{ tFin }}" style="position: relative; margin: 12px 12px 0; border-radius: 20px; overflow: hidden; height: 430px">
+    <div class="mi-sl" aria-hidden="{{ oc1 }}" style="opacity: {{ op1 }}; pointer-events: {{ pe1 }}; background: linear-gradient(160deg, #f6ead0 0%, #ecd9a8 100%)">
+      <span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(128,0,32,.1); color: #800020; font-weight: 700; font-size: 12px; padding: 5px 10px; border-radius: 999px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#800020" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"></path><circle cx="12" cy="9" r="2.4"></circle></svg>CABA y alrededores</span>
+      <h1 style="margin: 12px 0 0; font-family: Oswald, sans-serif; font-weight: 700; font-size: 46px; line-height: .95; text-transform: uppercase">Despachamos<br><span style="display: inline-block; margin-top: 6px; background: #800020; color: #fff; padding: 2px 12px 4px; border-radius: 10px; transform: rotate(-2deg)">hoy mismo</span></h1>
+      <p style="margin: 12px 0 0; max-width: 200px; font-size: 14px; color: #3a3226">Pedí antes de las <b>11:00</b> y tu pedido sale hoy.</p>
+      <div style="display: {{ verReloj }}; align-items: center; gap: 5px; margin-top: 12px"><span style="font-size: 10px; font-weight: 700; line-height: 1.1; color: #3a3226; text-transform: uppercase">Cierra<br>en</span><b class="mi-dig">{{ hh }}</b>:<b class="mi-dig">{{ mm }}</b>:<b class="mi-dig">{{ ss }}</b></div>
+      <img src="/_blob/ee1c772a9dba07b319a515ac58ae6739" alt="" style="position: absolute; right: -18px; bottom: 64px; height: 210px; width: auto; filter: drop-shadow(0 16px 18px rgba(60,30,0,.28)); pointer-events: none">
+      <a href="https://drakofit.com.ar/productos/" style="position: absolute; left: 18px; right: 18px; bottom: 18px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 15px; background: #141414; color: #fff">Comprar ahora<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </div>
+    <div class="mi-sl" aria-hidden="{{ oc2 }}" style="opacity: {{ op2 }}; pointer-events: {{ pe2 }}; background: radial-gradient(120% 90% at 90% 30%, #5c0017 0%, #2a0009 45%, #141414 100%); color: #fff">
+      <span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(227,197,98,.16); color: #e3c562; font-weight: 700; font-size: 12px; padding: 5px 10px; border-radius: 999px">Combos y promos</span>
+      <h2 style="margin: 12px 0 0; font-family: Oswald, sans-serif; font-weight: 700; font-size: 46px; line-height: .95; text-transform: uppercase">Llevá más<br><span style="display: inline-block; margin-top: 6px; background: #c9a227; color: #141414; padding: 2px 12px 4px; border-radius: 10px; transform: rotate(-2deg)">pagá menos</span></h2>
+      <p style="margin: 12px 0 0; max-width: 150px; font-size: 14px; color: rgba(255,255,255,.78)">Proteína + creatina y otros combos armados para rendir más.</p>
+      <span style="position: absolute; right: -46px; bottom: 80px; width: 210px; height: 210px; border-radius: 50%; background: radial-gradient(circle, #f6ead0 0%, #e7cf93 70%, #c9a227 100%); box-shadow: 0 0 0 10px rgba(201,162,39,.18)"></span>
+      <img src="/_blob/cd328bbf8ac1aee48807cc10b853913d" alt="" style="position: absolute; right: 52px; bottom: 104px; height: 128px; width: auto; mix-blend-mode: multiply; pointer-events: none">
+      <img src="/_blob/c8f09ecef73d7e597e07c3039343c97c" alt="" style="position: absolute; right: 10px; bottom: 98px; height: 92px; width: auto; mix-blend-mode: multiply; pointer-events: none">
+      <a href="https://drakofit.com.ar/combos-y-promos/" style="position: absolute; left: 18px; right: 18px; bottom: 18px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 15px; background: #c9a227; color: #141414">Ver combos<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </div>
+    <div class="mi-sl" aria-hidden="{{ oc3 }}" style="opacity: {{ op3 }}; pointer-events: {{ pe3 }}; background: linear-gradient(160deg, #f6f4f1 0%, #e9e3db 100%)">
+      <span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(31,111,63,.12); color: #1f6f3f; font-weight: 700; font-size: 12px; padding: 5px 10px; border-radius: 999px">Respondemos rápido</span>
+      <h2 style="margin: 12px 0 0; font-family: Oswald, sans-serif; font-weight: 700; font-size: 40px; line-height: .98; text-transform: uppercase">¿No sabés<br>cuál elegir?<br><span style="display: inline-block; margin-top: 8px; background: #800020; color: #fff; padding: 2px 12px 4px; border-radius: 10px; transform: rotate(-2deg); font-size: 34px">Te asesoramos</span></h2>
+      <p style="margin: 12px 0 0; max-width: 190px; font-size: 14px; color: #3a3226">Contanos tu objetivo y te recomendamos qué tomar.</p>
+      <img src="/_blob/5b0c4946a8ea10283a6050378e63207e" alt="" style="position: absolute; right: -6px; bottom: 74px; height: 150px; width: auto; mix-blend-mode: multiply; pointer-events: none">
+      <a href="https://wa.me/5491176387287?text=Hola%20Drakofit!%20Quiero%20que%20me%20asesoren" target="_blank" rel="noopener" style="position: absolute; left: 18px; right: 18px; bottom: 18px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 15px; background: #1f6f3f; color: #fff">Escribinos por WhatsApp<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </div>
   </section>
-  <div style="display: flex; justify-content: center; gap: 6px; margin: 10px 0 0"><i style="width: 18px; height: 5px; border-radius: 3px; background: #141414"></i><i style="width: 6px; height: 5px; border-radius: 3px; background: #d9d2c8"></i><i style="width: 6px; height: 5px; border-radius: 3px; background: #d9d2c8"></i></div>
+  <div style="display: flex; justify-content: center; gap: 6px; margin: 10px 0 0">
+    <sc-for list="{{ puntos }}" as="d" hint-placeholder-count="3"><button type="button" class="mi-pt" aria-label="{{ d.n }}" aria-current="{{ d.on }}" onClick="{{ d.ir }}"></button></sc-for>
+  </div>
 
-  <!-- Beneficios -->
-  <div class="mi-x" style="margin-top: 16px">
+  <!-- Beneficios: los 4 a la vista, sin deslizar -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 16px; margin-top: 16px">
     <sc-for list="{{ beneficios }}" as="b" hint-placeholder-count="4">
-      <div style="flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 10px; border-radius: 14px; background: #f6f4f1">
-        <span style="width: 34px; height: 34px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; color: #800020"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#800020" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ b.i }}"></path></svg></span>
-        <span style="display: flex; flex-direction: column; line-height: 1.25; white-space: nowrap"><b style="font-size: 13px">{{ b.t }}</b><span style="font-size: 11.5px; color: #6b665f">{{ b.d }}</span></span>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 9px 8px; border-radius: 12px; background: #f6f4f1; min-width: 0">
+        <span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#800020" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ b.i }}"></path></svg></span>
+        <span style="display: flex; flex-direction: column; line-height: 1.2; min-width: 0"><b style="font-size: 12px">{{ b.t }}</b><span style="font-size: 10.5px; color: #6b665f">{{ b.d }}</span></span>
       </div>
+    </sc-for>
+  </div>
+
+  <!-- Combos (antes que los individuales, para subir el ticket) -->
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; padding: 28px 16px 12px"><div style="display: flex; flex-direction: column; gap: 2px"><h2 class="mi-h2">Combos que rinden más</h2><span style="font-size: 12.5px; color: #6b665f">Deslizá para ver más →</span></div><a href="https://drakofit.com.ar/combos-y-promos/" style="font-size: 13px; font-weight: 600; color: #800020; white-space: nowrap">Ver todos</a></div>
+  <div class="mi-x">
+    <sc-for list="{{ combos }}" as="k" hint-placeholder-count="4">
+      <article class="mi-car">
+        <a href="{{ k.url }}" style="position: relative; height: 148px; background: linear-gradient(160deg, #faf6ef 0%, #f1e8d8 100%); display: flex; align-items: center; justify-content: center; text-decoration: none"><img src="{{ k.img }}" alt="" style="position: absolute; left: 10px; bottom: 12px; height: 112px; width: auto; max-width: 62%; object-fit: contain; mix-blend-mode: multiply"><img src="{{ k.img2 }}" alt="" style="position: absolute; right: 8px; bottom: 10px; height: 84px; width: auto; max-width: 50%; object-fit: contain; mix-blend-mode: multiply"><span style="position: absolute; right: 8px; top: 8px; background: #141414; color: #e3c562; font-family: Oswald, sans-serif; font-weight: 600; font-size: 11px; letter-spacing: .06em; padding: 1px 7px; border-radius: 5px">{{ k.x }}</span><span style="position: absolute; left: 8px; top: 8px; background: #800020; color: #fff; font-family: Oswald, sans-serif; font-weight: 600; font-size: 11.5px; padding: 1px 7px; border-radius: 5px">{{ k.off }}</span></a>
+        <a href="{{ k.url }}" style="flex: 1; padding: 9px 10px 10px; display: flex; flex-direction: column; gap: 2px; border-top: 1px solid #f2ede6; color: #141414; text-decoration: none">
+          <span style="font-size: 12px; font-weight: 600; line-height: 1.3; height: 31px; overflow: hidden">{{ k.n }}</span>
+          <b style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 19px; color: #800020; line-height: 1.1; margin-top: 3px">{{ k.transf }}</b>
+          <span style="font-size: 11px; color: #1f6f3f; font-weight: 600">con transferencia</span>
+          <span style="font-size: 11px; color: #6b665f">3 x {{ k.cuota }} sin interés</span>
+        </a>
+        <button type="button" class="mi-add" aria-label="Carrito, agregar {{ k.n }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"></path><circle cx="9" cy="19.5" r="1.4"></circle><circle cx="17" cy="19.5" r="1.4"></circle></svg>Agregar al carrito</button>
+      </article>
     </sc-for>
   </div>
 
@@ -52,46 +100,22 @@ body{margin:0}
     </sc-for>
   </div>
 
-  <!-- Favoritos -->
-  <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 28px 16px 12px"><h2 class="mi-h2">Tus favoritos</h2><a href="#" style="font-size: 13px; font-weight: 600; color: #800020">Ver todo</a></div>
-  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 16px">
+  <!-- Productos individuales -->
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; padding: 28px 16px 12px"><div style="display: flex; flex-direction: column; gap: 2px"><h2 class="mi-h2">Tus favoritos</h2><span style="font-size: 12.5px; color: #6b665f">Los más elegidos de la semana</span></div><a href="https://drakofit.com.ar/productos/" style="font-size: 13px; font-weight: 600; color: #800020; white-space: nowrap">Ver todo</a></div>
+  <div class="mi-x">
     <sc-for list="{{ productos }}" as="p" hint-placeholder-count="4">
-      <a href="{{ p.url }}" style="display: flex; flex-direction: column; border: 1px solid #ece6df; border-radius: 14px; overflow: hidden; color: #141414; text-decoration: none">
-        <span style="position: relative; height: 150px; background: #fff; display: flex; align-items: center; justify-content: center"><img src="{{ p.img }}" alt="" style="height: 128px; width: auto; max-width: 90%; object-fit: contain"><span style="position: absolute; left: 8px; top: 8px; background: #800020; color: #fff; font-family: Oswald, sans-serif; font-weight: 600; font-size: 11.5px; padding: 1px 7px; border-radius: 5px">{{ p.off }}</span></span>
-        <span style="padding: 9px 10px 11px; display: flex; flex-direction: column; gap: 3px; border-top: 1px solid #f2ede6">
+      <article class="mi-car">
+        <a href="{{ p.url }}" style="position: relative; height: 148px; background: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none"><img src="{{ p.img }}" alt="" style="height: 124px; width: auto; max-width: 88%; object-fit: contain"><span style="position: absolute; left: 8px; top: 8px; background: #800020; color: #fff; font-family: Oswald, sans-serif; font-weight: 600; font-size: 11.5px; padding: 1px 7px; border-radius: 5px">{{ p.off }}</span></a>
+        <a href="{{ p.url }}" style="flex: 1; padding: 9px 10px 10px; display: flex; flex-direction: column; gap: 2px; border-top: 1px solid #f2ede6; color: #141414; text-decoration: none">
           <span style="font-size: 12px; font-weight: 600; line-height: 1.3; height: 31px; overflow: hidden">{{ p.n }}</span>
-          <b style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 19px; color: #800020; line-height: 1.1">{{ p.transf }}</b>
+          <b style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 19px; color: #800020; line-height: 1.1; margin-top: 3px">{{ p.transf }}</b>
           <span style="font-size: 11px; color: #1f6f3f; font-weight: 600">con transferencia</span>
           <span style="font-size: 11px; color: #6b665f">3 x {{ p.cuota }} sin interés</span>
-        </span>
-      </a>
+        </a>
+        <button type="button" class="mi-add" aria-label="Carrito, agregar {{ p.n }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"></path><circle cx="9" cy="19.5" r="1.4"></circle><circle cx="17" cy="19.5" r="1.4"></circle></svg>Agregar al carrito</button>
+      </article>
     </sc-for>
   </div>
-
-  <!-- 5 estrellas -->
-  <div style="padding: 30px 16px 12px; display: flex; flex-direction: column; gap: 8px">
-    <span style="align-self: flex-start; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 12px; border-radius: 999px; background: #141414; color: #fff"><span style="color: #e3c562; letter-spacing: 2px; font-size: 15px" aria-hidden="true">★★★★★</span><b style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 16px; letter-spacing: .04em; text-transform: uppercase">5 estrellas</b></span>
-    <h2 class="mi-h2" style="font-size: 21px">Lo que dicen quienes compraron</h2>
-    <span style="font-size: 12.5px; color: #6b665f">+250 opiniones de compradores en nuestros productos</span>
-  </div>
-  <div class="mi-x">
-    <sc-for list="{{ opiniones }}" as="r" hint-placeholder-count="5">
-      <figure style="flex: none; width: 258px; box-sizing: border-box; margin: 0; background: #f6f4f1; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 7px">
-        <span style="display: flex; justify-content: space-between; font-size: 11px; color: #8a847c"><span style="color: #c9a227; letter-spacing: 2px; font-size: 13px">★★★★★</span>{{ r.d }}</span>
-        <blockquote style="margin: 0; font-size: 13.5px; line-height: 1.4; min-height: 57px">“{{ r.t }}”</blockquote>
-        <b style="font-size: 13px">{{ r.n }}</b>
-        <span style="display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 10px; background: #fff"><img src="{{ r.img }}" alt="" style="width: 34px; height: 34px; object-fit: contain"><span style="display: flex; flex-direction: column; line-height: 1.2; min-width: 0"><span style="font-size: 10.5px; color: #6b665f">Compró:</span><b style="font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ r.p }}</b><span style="font-size: 10.5px; color: #1f6f3f; font-weight: 600">✓ Compra verificada</span></span></span>
-      </figure>
-    </sc-for>
-  </div>
-
-  <!-- 15% OFF -->
-  <section style="margin: 28px 16px 0; border-radius: 18px; background: #141414; color: #fff; padding: 20px 18px; position: relative; overflow: hidden">
-    <span style="position: absolute; right: -60px; top: -60px; width: 180px; height: 180px; border-radius: 50%; border: 1.5px solid rgba(201,162,39,.4)"></span>
-    <b style="display: block; font-family: Oswald, sans-serif; font-weight: 600; font-size: 34px; line-height: 1; text-transform: uppercase">15% OFF <span style="color: #e3c562">con transferencia</span></b>
-    <span style="display: block; margin: 8px 0 14px; font-size: 13px; color: rgba(255,255,255,.75)">También pagando en efectivo. Se aplica al elegir el medio de pago.</span>
-    <a href="#" style="display: inline-flex; height: 42px; align-items: center; padding: 0 18px; border-radius: 10px; background: #c9a227; color: #141414; font-weight: 700; text-decoration: none">Ver productos</a>
-  </section>
 
   <!-- Comprá por objetivo -->
   <div style="padding: 30px 16px 12px; text-align: center; display: flex; flex-direction: column; gap: 4px; align-items: center">
@@ -116,14 +140,16 @@ body{margin:0}
     <div style="display: flex; flex-direction: column"><h2 class="mi-h2" style="font-size: 21px">Google Maps</h2><span style="font-size: 12.5px; color: #4f4a44"><b style="color: #141414">5,0</b> <span style="color: #f4b400; letter-spacing: 1px">★★★★★</span> 42 reseñas</span></div>
     <a href="https://g.page/r/CfDn_0LoaXYvEBM/review" target="_blank" rel="noopener" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #141414; color: #141414; font-weight: 600; font-size: 12.5px; text-decoration: none; display: flex; align-items: center">Dejá tu reseña</a>
   </div>
-  <div class="mi-x">
-    <sc-for list="{{ google }}" as="g" hint-placeholder-count="5">
-      <figure style="flex: none; width: 240px; box-sizing: border-box; margin: 0; border: 1px solid #ece6df; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+  <div class="mi-mq" aria-label="Reseñas de Google, se mueven solas. Tocá para pausar.">
+    <div class="mi-mq-in">
+    <sc-for list="{{ google2 }}" as="g" hint-placeholder-count="10">
+      <figure style="flex: none; width: 240px; box-sizing: border-box; margin: 0 10px 0 0; border: 1px solid #ece6df; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
         <span style="display: flex; align-items: center; gap: 8px"><span style="width: 30px; height: 30px; border-radius: 50%; background: {{ g.c }}; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center">{{ g.i }}</span><b style="font-size: 13px">{{ g.n }}</b></span>
         <span style="color: #f4b400; letter-spacing: 2px; font-size: 13px">★★★★★</span>
-        <span style="font-size: 13px; line-height: 1.4">“{{ g.t }}”</span>
+        <span style="font-size: 13px; line-height: 1.4; min-height: 36px">“{{ g.t }}”</span>
       </figure>
     </sc-for>
+    </div>
   </div>
 
   <!-- Local -->
@@ -151,23 +177,50 @@ body{margin:0}
   </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":4100}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3050}}'>
 class Component extends DCLogic {
-componentDidMount() { this.reloj = setInterval(() => this.setState({ t: Date.now() }), 1000); }
+componentDidMount() {
+  this.n = 0;
+  this.reloj = setInterval(() => {
+    this.n++;
+    const st = this.state || {};
+    if (this.n % 5 === 0 && !st.quieto) this.setState({ t: Date.now(), slide: ((st.slide || 0) + 1) % 3 });
+    else this.setState({ t: Date.now() });
+  }, 1000);
+}
 componentWillUnmount() { clearInterval(this.reloj); }
+irA(i) { this.n = 0; this.setState({ slide: (i + 3) % 3 }); }
 renderVals() {
+const st = this.state || {};
+const sl = st.slide || 0;
 const ar = new Date(Date.now() - 3 * 3600e3);
 const d = ar.getUTCDay(), h = ar.getUTCHours();
 const antes = d >= 1 && d <= 5 && h < 11;
 const falta = antes ? 11 * 3600 - (h * 3600 + ar.getUTCMinutes() * 60 + ar.getUTCSeconds()) : 0;
 const dos = x => String(x).padStart(2, '0');
-const P = (n, b, u, t, c, o) => ({ n, img: '/_blob/' + b, url: 'https://drakofit.com.ar/productos/' + u + '/', transf: t, cuota: c, off: o });
+const B = '/_blob/';
+const P = (n, b, u, t, c, o) => ({ n, img: B + b, url: 'https://drakofit.com.ar/productos/' + u + '/', transf: t, cuota: c, off: o });
+const K = (n, b1, b2, x, u, t, c) => ({ n, img: B + b1, img2: B + b2, x, url: 'https://drakofit.com.ar/productos/' + u + '/', transf: t, cuota: c, off: '15% OFF' });
+const vis = i => i === sl;
+const google = [
+    { n: 'Carlos Luis', t: 'Excelente precio y calidad', i: 'C', c: '#800020' },
+    { n: 'Milagros Zaira', t: 'Buenisima la atencion y los precios!! Superrr recomendable 😊', i: 'M', c: '#c9a227' },
+    { n: 'Leonardo Podworny', t: 'Buenos precios, excelente atencion y disponibilidad!', i: 'L', c: '#141414' },
+    { n: 'Emiliano Lescano', t: 'Excelente producto y atención. Muy recomendable 💯', i: 'E', c: '#4285F4' },
+    { n: 'Tu Óptica', t: 'Unos capos , buenos precios , excelente atención y rapidez', i: 'T', c: '#34A853' }
+];
 return {
+  op1: vis(0) ? 1 : 0, op2: vis(1) ? 1 : 0, op3: vis(2) ? 1 : 0,
+  pe1: vis(0) ? 'auto' : 'none', pe2: vis(1) ? 'auto' : 'none', pe3: vis(2) ? 'auto' : 'none',
+  oc1: vis(0) ? 'false' : 'true', oc2: vis(1) ? 'false' : 'true', oc3: vis(2) ? 'false' : 'true',
+  puntos: ['Despachamos hoy mismo', 'Combos y promos', 'Te asesoramos'].map((n, i) => ({ n: 'Ver: ' + n, on: vis(i) ? 'true' : 'false', ir: () => this.irA(i) })),
+  tIni: e => { const t = e && e.touches && e.touches[0]; this.x0 = t ? t.clientX : null; this.setState({ quieto: true }); },
+  tFin: e => { const t = e && e.changedTouches && e.changedTouches[0]; if (t && this.x0 != null && Math.abs(t.clientX - this.x0) > 40) this.irA(sl + (t.clientX < this.x0 ? 1 : -1)); this.x0 = null; this.setState({ quieto: false }); },
   verReloj: antes ? 'flex' : 'none',
   hh: dos(Math.floor(falta / 3600)), mm: dos(Math.floor(falta % 3600 / 60)), ss: dos(falta % 60),
   beneficios: [
     { i: 'M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6zM9 12l2 2 4-4', t: '100% originales', d: 'Sellados de fábrica' },
-    { i: 'M2 7h11v9H2zM13 10h4l3 3v3h-7', t: 'Hoy / mañana en CABA', d: 'Comprando antes de las 11' },
+    { i: 'M2 7h11v9H2zM13 10h4l3 3v3h-7', t: 'Hoy / mañana CABA', d: 'Pidiendo antes de las 11' },
     { i: 'M3 6h18v12H3zM3 10h18', t: '3 cuotas sin interés', d: 'Con tarjeta' },
     { i: 'M4 10l1.5-5h13L20 10M4 10h16v10H4zM9 20v-5h6v5', t: 'Retiro gratis', d: 'Caballito, CABA' }
   ],
@@ -177,31 +230,30 @@ return {
     ['Ganadores', 'ganadores-de-peso', 'a26a92f2ee45f6878ca347d2ee4a084f'], ['Colágenos', 'colagenos', 'c9edad97c21f4cf41fe7c32b3a232601'],
     ['Vitaminas', 'vitaminas-y-minerales', '46ed54974fef393eac73e3effc6b6291'], ['Combos', 'combos-y-promos', '05eda2b2b8829f8082b5f358be675141']
   ].map(([n, u, b]) => ({ n, url: 'https://drakofit.com.ar/' + u + '/', img: '/_blob/' + b })),
+  combos: [
+    K('One Fit · Proteína + Creatina 200 g', 'cd328bbf8ac1aee48807cc10b853913d', 'c8f09ecef73d7e597e07c3039343c97c', '2 en 1', 'of-prot-crea', '$57.200', '$22.431'),
+    K('Body Advance Whey + Creatina One Fit', '5b0c4946a8ea10283a6050378e63207e', 'c8f09ecef73d7e597e07c3039343c97c', '2 en 1', 'combo-body-advance-creatina-one-fit', '$47.900', '$18.784'),
+    K('One Fit · Proteína + 2 Creatinas', 'cd328bbf8ac1aee48807cc10b853913d', 'c8f09ecef73d7e597e07c3039343c97c', '3 en 1', 'of-prot-2crea', '$70.700', '$27.725'),
+    K('2x Creatina ENA 300 g', 'd08fbb98ee1ac57aa4e571061410b7ea', 'd08fbb98ee1ac57aa4e571061410b7ea', '2x', 'combo-2x-creatina-ena-monohidrato-300g', '$51.900', '$20.353'),
+    K('One Fit · 2x Proteína', 'cd328bbf8ac1aee48807cc10b853913d', 'cd328bbf8ac1aee48807cc10b853913d', '2x', 'of-2xprot', '$87.100', '$34.157'),
+    K('Proteína vegana Star + Creatina One Fit', '00d9ac082ba9474b2a3f3697837bd991', 'c8f09ecef73d7e597e07c3039343c97c', '2 en 1', 'combo-proteina-vegana-creatina', '$54.100', '$21.216')
+  ],
   productos: [
     P('One Fit · Creatina 200 g', 'c8f09ecef73d7e597e07c3039343c97c', 'one-fit-creatina-200g-vsn6v', '$14.500', '$5.686', '15% OFF'),
     P('Body Advance · Whey Protein 2 lb', '5b0c4946a8ea10283a6050378e63207e', 'body-advance-whey-protein-2lb', '$35.000', '$13.725', '19% OFF'),
     P('Star Nutrition · Creatina 300 g', '787cf59aa3f6f82d505df53fb065f736', 'star-nutrition-creatina-monohidratada-300g-doypack', '$22.000', '$8.627', '19% OFF'),
-    P('Star Nutrition · Magnesio 500 g', 'dda107d53ce1f66626694299a3db2b6c', 'star-nutrition-magnesio-500grs', '$25.900', '$10.157', '15% OFF')
-  ],
-  opiniones: [
-    { n: 'Matías', d: '30/07/2026', t: 'Muy conforme con la compra, llegó rapidísimo y el producto es excelente.', p: 'Body Advance · Whey Protein 2 lb', img: '/_blob/5b0c4946a8ea10283a6050378e63207e' },
-    { n: 'Daiana', d: '18/07/2026', t: 'Llegó todo impecable y bien embalado.', p: 'Star Nutrition · Magnesio 500 g', img: '/_blob/dda107d53ce1f66626694299a3db2b6c' },
-    { n: 'Nataniel', d: '31/05/2026', t: 'Muy buena experiencia, tanto con el producto como con la atención. Los recomiendo.', p: 'One Fit · Creatina 200 g', img: '/_blob/c8f09ecef73d7e597e07c3039343c97c' },
-    { n: 'Melina', d: '13/04/2026', t: 'Retiré el pedido por el depósito de Drako y salió todo perfecto. Muy buena atención.', p: 'Star Nutrition · Creatina 300 g', img: '/_blob/787cf59aa3f6f82d505df53fb065f736' },
-    { n: 'Mariano', d: '17/06/2026', t: 'Todo impecable, llegó antes de lo esperado. Un lujo.', p: 'Body Advance · Whey Protein 2 lb', img: '/_blob/5b0c4946a8ea10283a6050378e63207e' }
+    P('One Fit · Classic Whey 907 g', 'cd328bbf8ac1aee48807cc10b853913d', 'one-fit-classic-whey-protein-907g-10qme', '$45.500', '$17.843', '15% OFF'),
+    P('ENA · Creatina 300 g', 'd08fbb98ee1ac57aa4e571061410b7ea', 'ena-creatina-doypack-300g', '$26.500', '$10.392', '15% OFF'),
+    P('Star Nutrition · Magnesio 500 g', 'dda107d53ce1f66626694299a3db2b6c', 'star-nutrition-magnesio-500grs', '$25.900', '$10.157', '15% OFF'),
+    P('Star Nutrition · Just Plant 2 lb', '00d9ac082ba9474b2a3f3697837bd991', 'star-nutrition-just-plant-2lb-f5qjc', '$40.000', '$15.686', '15% OFF'),
+    P('Star Nutrition · Creatina 1 kg', 'a52b81f6a0694e1cfdb165fb130b1c6c', 'star-nutrition-creatina-1kg', '$72.500', '$28.431', '15% OFF')
   ],
   objetivos: [
     ['01', 'Ganar músculo', 'proteinas', '2f9ef531e41b1f57a3e2655ba7cb0d57'], ['02', 'Fuerza y rendimiento', 'creatinas', '50f6f27de426518d6264f8d2bd3844ff'],
     ['03', 'Energía para entrenar', 'pre-entrenos', 'ea9f627aa67e6d848897a088f31beef9'], ['04', 'Recuperarte mejor', 'aminoacidos', '7f61a83ca923c9271e4836929e56aba0'],
     ['05', 'Subir de peso', 'ganadores-de-peso', 'a26a92f2ee45f6878ca347d2ee4a084f'], ['06', 'Bienestar diario', 'vitaminas-y-minerales', '46ed54974fef393eac73e3effc6b6291']
   ].map(([k, n, u, b]) => ({ k, n, url: 'https://drakofit.com.ar/' + u + '/', img: '/_blob/' + b })),
-  google: [
-    { n: 'Carlos Luis', t: 'Excelente precio y calidad', i: 'C', c: '#800020' },
-    { n: 'Milagros Zaira', t: 'Buenisima la atencion y los precios!! Superrr recomendable 😊', i: 'M', c: '#c9a227' },
-    { n: 'Leonardo Podworny', t: 'Buenos precios, excelente atencion y disponibilidad!', i: 'L', c: '#141414' },
-    { n: 'Emiliano Lescano', t: 'Excelente producto y atención. Muy recomendable 💯', i: 'E', c: '#4285F4' },
-    { n: 'Tu Óptica', t: 'Unos capos , buenos precios , excelente atención y rapidez', i: 'T', c: '#34A853' }
-  ],
+  google2: google.concat(google),
   pie: [
     { t: 'Categorías', l: 'Proteínas · Creatinas · Pre-entrenos · Combos y promos' },
     { t: 'Ayuda', l: 'Envíos · Cambios y devoluciones · Solicitar stock · Quiénes somos' },

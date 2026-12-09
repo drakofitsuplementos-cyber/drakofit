@@ -80,6 +80,7 @@ Prioridad baja
 10. Recompra: aviso cuando se le está por terminar el producto (evaluar app de suscripción de Tienda Nube).
 11. Captura de contacto suave (newsletter / primera compra), sin pop-ups invasivos.
 12. Checkout: colores de marca, mensaje en "compra confirmada", campos mínimos.
+13. **RECORDATORIO (lo pidió el dueño):** reseñas de Google en tiempo real. El carrusel ya se mueve solo; falta conectarlo para que se actualice sin cargarlas a mano.
 
 ## 3 · Legales (al final)
 - Botón de arrepentimiento, link a Defensa del Consumidor, data fiscal (QR) en el pie.

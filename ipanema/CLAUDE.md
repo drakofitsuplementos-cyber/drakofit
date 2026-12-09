@@ -50,6 +50,7 @@ Orden acordado con el dueño (08/12/2026): **1) diseño → 2) funciones → 3) 
 - Plan completo por etapas: `PLAN.md` y pestaña "Plan de acción" del tablero. Incluye los 2 pedidos del dueño: Solicitar stock por WhatsApp mejorado y combos con sabor de cada producto.
 - Más adelante (el dueño avisa): ficha de producto, versión celular, checkout.
 - Etapa 1 hecha (09/12/2026): franja de anuncios rotativa, "Calculá tu envío" en el encabezado con vouchers por zona, sellos discretos en el carrito, Comprá por objetivo, franja 5 estrellas. Falta: carteles en combos.
+- Etapa 3 · inicio celular v2 (09/12/2026): portada rotativa (3 slides), 4 beneficios en grilla, carrusel de combos → categorías → carrusel de productos (2 por fila, con "Agregar al carrito"), sin franja 5 estrellas ni banner 15%, reseñas de Google en movimiento, Instagram y Dónde estamos junto a "Calculá tu envío".
 - Marcas + Instagram: al publicar (bloque de Instagram del tema con token). Página 404: descartada por el dueño.
 
 ### Funciones (cuando se arme en Ipanema)
@@ -57,7 +58,7 @@ Orden acordado con el dueño (08/12/2026): **1) diseño → 2) funciones → 3) 
 - Cotizador de envío del carrito: los precios del diseño son de ejemplo; en la tienda los calcula Tienda Nube.
 - Envío gratis CABA desde $80.000: confirmado por el dueño que está configurado (08/12/2026).
 - Horario del punto de retiro "Deposito" en Tienda Nube dice lun a sáb 9 a 18: cambiarlo al real.
-- Reseñas reales de Google (hoy `resenas-google.json` a mano; conexión automática cuando Google habilite la API).
+- **RECORDATORIO (pedido del dueño 09/12/2026): conectar las reseñas de Google en tiempo real.** Hoy el carrusel (que ya se mueve solo) usa `resenas-google.json` cargado a mano.
 - Botón flotante de WhatsApp (ya lo tiene la tienda; mantenerlo al publicar).
 
 ### Legales (al final)

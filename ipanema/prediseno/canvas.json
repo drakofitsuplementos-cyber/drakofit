@@ -1,5 +1,4 @@
 {
-  "v": 3,
   "attachments": {},
   "boards": {
     "Barra-dragon.dc.html": {
@@ -51,11 +50,20 @@
       "x": 1440,
       "y": 1536
     },
+    "C-Despacho.dc.html": {
+      "h": 150,
+      "is_interactive": true,
+      "page": "carrito",
+      "title": "Pieza · voucher de despacho (va dentro del carrito)",
+      "w": 388,
+      "x": 3460,
+      "y": 0
+    },
     "C-Encabezado.dc.html": {
-      "h": 564,
+      "h": 640,
       "is_interactive": true,
       "page": "compu",
-      "title": "1 · Encabezado (pasá el mouse por Categorías)",
+      "title": "1 · Encabezado (tocá \"Calculá tu envío\" y probá un CP: 1405 = CABA, 5000 = resto del país)",
       "w": 1280,
       "x": 1440,
       "y": 0
@@ -66,7 +74,15 @@
       "title": "1b · Encabezado al bajar (aparece cuando scrolleás)",
       "w": 1280,
       "x": 1440,
-      "y": 590
+      "y": 666
+    },
+    "C-Ficha.dc.html": {
+      "h": 1440,
+      "page": "compu",
+      "title": "Pieza · cuerpo de la ficha de producto",
+      "w": 1280,
+      "x": 1440,
+      "y": 5800
     },
     "C-Local.dc.html": {
       "h": 372,
@@ -84,6 +100,23 @@
       "w": 1280,
       "x": 1440,
       "y": 1966
+    },
+    "C-Objetivos.dc.html": {
+      "h": 540,
+      "page": "compu",
+      "title": "Nuevo · Comprá por objetivo",
+      "w": 1280,
+      "x": 1440,
+      "y": 4640
+    },
+    "C-Opiniones.dc.html": {
+      "h": 440,
+      "is_interactive": true,
+      "page": "compu",
+      "title": "Nuevo · Opiniones 5 estrellas (las flechas funcionan)",
+      "w": 1280,
+      "x": 1440,
+      "y": 5240
     },
     "C-Pie.dc.html": {
       "h": 290,
@@ -137,6 +170,68 @@
       "x": 1040,
       "y": 0
     },
+    "Cel-agotado.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "cel",
+      "title": "5 · Ficha con sabor agotado: la barra pasa a Solicitar stock",
+      "w": 390,
+      "x": 1800,
+      "y": 0
+    },
+    "Cel-carrito.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "cel",
+      "title": "6 · Carrito en celular",
+      "w": 390,
+      "x": 2250,
+      "y": 0
+    },
+    "Cel-ficha.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "cel",
+      "title": "4 · Ficha con barra fija abajo (Agregar + WhatsApp)",
+      "w": 390,
+      "x": 1350,
+      "y": 0
+    },
+    "Cel-inicio.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "cel",
+      "title": "1 · Inicio (bajá adentro, tocá el carrito o \"Calculá tu envío\")",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Cel-largo.dc.html": {
+      "h": 3176,
+      "page": "cel",
+      "title": "Inicio celular entero (para comentar cada parte)",
+      "w": 390,
+      "x": 0,
+      "y": 944
+    },
+    "Cel-marcas.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "cel",
+      "title": "3 · Menú: pestaña Marcas",
+      "w": 390,
+      "x": 900,
+      "y": 0
+    },
+    "Cel-menu.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "cel",
+      "title": "2 · Menú abierto: categorías",
+      "w": 390,
+      "x": 450,
+      "y": 0
+    },
     "Cuenta-regresiva.dc.html": {
       "h": 700,
       "is_interactive": true,
@@ -162,6 +257,15 @@
       "w": 1280,
       "x": 3660,
       "y": 0
+    },
+    "Ficha-agotado.dc.html": {
+      "h": 1440,
+      "is_interactive": true,
+      "page": "web",
+      "title": "5 · Ficha con sabor agotado → Solicitar stock por WhatsApp (tocá el botón verde)",
+      "w": 1280,
+      "x": 0,
+      "y": 4160
     },
     "Ficha.dc.html": {
       "expand": "fill",
@@ -214,6 +318,14 @@
       "x": 1560,
       "y": 0
     },
+    "Plan-accion.dc.html": {
+      "h": 2760,
+      "page": "plan",
+      "title": "Plan de acción (comentá cualquier tarjeta para sumar o sacar cosas)",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
     "Scroll-compu.dc.html": {
       "h": 900,
       "is_interactive": true,
@@ -248,7 +360,7 @@
       "y": 1060
     },
     "Todo-compu.dc.html": {
-      "h": 3380,
+      "h": 4360,
       "is_interactive": true,
       "page": "compu",
       "title": "TODO · Inicio completo (se arma con las partes)",
@@ -256,49 +368,41 @@
       "x": 0,
       "y": 0
     },
-    "Web-navegable.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 1280,
-      "h": 900,
-      "title": "1 · Navegá como cliente: bajá con la rueda adentro y tocá el carrito",
-      "page": "web",
-      "is_interactive": true
-    },
     "Web-carrito.dc.html": {
-      "x": 0,
-      "y": 1060,
-      "w": 1420,
       "h": 1020,
-      "title": "2 · El carrito en sus 3 estados (se puede tocar: + / −, zona, código postal)",
+      "is_interactive": true,
       "page": "web",
-      "is_interactive": true
+      "title": "2 · El carrito en sus 3 estados (se puede tocar: + / −, zona, código postal)",
+      "w": 1420,
+      "x": 0,
+      "y": 1060
+    },
+    "Web-ficha.dc.html": {
+      "h": 1914,
+      "is_interactive": true,
+      "page": "web",
+      "title": "4 · Ficha de producto (elegí sabor, calculá el envío con tu CP, sumá la creatina)",
+      "w": 1280,
+      "x": 0,
+      "y": 2160
     },
     "Web-inicio.dc.html": {
-      "x": 1560,
-      "y": 0,
-      "w": 1280,
-      "h": 3380,
-      "title": "3 · El inicio entero de arriba a abajo (ideal para comentar cada parte)",
+      "h": 4360,
+      "is_interactive": true,
       "page": "web",
-      "is_interactive": true
+      "title": "3 · El inicio entero de arriba a abajo (ideal para comentar cada parte)",
+      "w": 1280,
+      "x": 1560,
+      "y": 0
     },
-    "C-Despacho.dc.html": {
-      "x": 3460,
-      "y": 0,
-      "w": 388,
-      "h": 150,
-      "title": "Pieza · voucher de despacho (va dentro del carrito)",
-      "page": "carrito",
-      "is_interactive": true
-    },
-    "Plan-accion.dc.html": {
+    "Web-navegable.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "web",
+      "title": "1 · Navegá como cliente: bajá con la rueda adentro y tocá el carrito",
+      "w": 1280,
       "x": 0,
-      "y": 0,
-      "w": 1440,
-      "h": 2600,
-      "title": "Plan de acción (comentá cualquier tarjeta para sumar o sacar cosas)",
-      "page": "plan"
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -448,6 +552,8 @@
     "Web-navegable.dc.html",
     "Web-carrito.dc.html",
     "Web-inicio.dc.html",
+    "Ficha-agotado.dc.html",
+    "Web-ficha.dc.html",
     "Plan-accion.dc.html",
     "Main.dc.html",
     "Inicio-cel.dc.html",
@@ -479,7 +585,17 @@
     "Opciones-barra.dc.html",
     "Cuenta-regresiva.dc.html",
     "Barra-dragon.dc.html",
-    "C-Despacho.dc.html"
+    "C-Despacho.dc.html",
+    "C-Objetivos.dc.html",
+    "C-Opiniones.dc.html",
+    "C-Ficha.dc.html",
+    "Cel-inicio.dc.html",
+    "Cel-menu.dc.html",
+    "Cel-marcas.dc.html",
+    "Cel-ficha.dc.html",
+    "Cel-agotado.dc.html",
+    "Cel-carrito.dc.html",
+    "Cel-largo.dc.html"
   ],
   "pages": [
     {
@@ -489,6 +605,10 @@
     {
       "id": "plan",
       "name": "Plan de acción"
+    },
+    {
+      "id": "cel",
+      "name": "Celular"
     },
     {
       "id": "compu",
@@ -507,5 +627,6 @@
       "name": "Primer borrador"
     }
   ],
-  "title": "Drakofit web nueva · prediseño"
+  "title": "Drakofit web nueva · prediseño",
+  "v": 3
 }
