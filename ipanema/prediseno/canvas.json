@@ -235,9 +235,17 @@
     "Checkout-blanco.dc.html": {
       "h": 1410,
       "page": "checkout",
-      "title": "Checkout en blanco · propuesta (comentá sobre la imagen)",
+      "title": "Checkout en blanco · celular",
       "w": 1760,
       "x": 0,
+      "y": 0
+    },
+    "Checkout-compu.dc.html": {
+      "h": 3760,
+      "page": "checkout",
+      "title": "Checkout en blanco · computadora",
+      "w": 1360,
+      "x": 1860,
       "y": 0
     },
     "Cuenta-regresiva.dc.html": {
@@ -604,7 +612,8 @@
     "Cel-agotado.dc.html",
     "Cel-carrito.dc.html",
     "Cel-largo.dc.html",
-    "Checkout-blanco.dc.html"
+    "Checkout-blanco.dc.html",
+    "Checkout-compu.dc.html"
   ],
   "pages": [
     {
