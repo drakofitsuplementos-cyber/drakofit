@@ -16,6 +16,8 @@ Versión visual con etapas: pestaña **"Plan de acción"** del tablero (`predise
    si una combinación no tiene stock → Solicitar stock.
 
 Competidores analizados: Platense Fit, Recoleta al Fallo, ProteViking (portada + una ficha de producto de cada uno).
+
+> 09/12/2026: Platense Fit y ProteViking ahora están en **Shopify** (checkout de una sola página). Lo de la vidriera sigue valiendo; el checkout de Tienda Nube no se puede copiar igual, solo se ajusta (colores, campos, mensajes). Etapa 4 en pausa. Etapa 5 sin regalo por monto ni app de suscripción (paga / plan superior). Instagram en el inicio es nativo de Tienda Nube.
 Orden acordado con el dueño: **1) diseño → 2) funciones → 3) legales.**
 
 ## Qué hacen ellos que nosotros todavía no
