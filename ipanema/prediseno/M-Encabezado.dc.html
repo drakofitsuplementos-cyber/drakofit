@@ -81,17 +81,11 @@ body{margin:0}
           <a href="{{ c.url }}" class="me-fila" style="display: flex; align-items: center; justify-content: space-between; margin: 0 18px; padding: 15px 2px; border-bottom: 1px solid #efe9e2; color: #141414; text-decoration: none; font-family: Oswald, sans-serif; font-weight: 600; font-size: 17px; letter-spacing: .04em; text-transform: uppercase">{{ c.n }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#800020" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
         </sc-for>
       </div>
-      <!-- Marcas: logos oficiales recortados, en mosaico damero (claro / oscuro según el logo) -->
-      <div style="display: {{ verMar }}; flex-direction: column; gap: 12px; padding: 14px 16px 18px">
-        <span style="font-size: 12.5px; color: #6b665f">Marcas originales, compradas directo al distribuidor.</span>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
-          <sc-for list="{{ marcas }}" as="m" hint-placeholder-count="8">
-            <a href="{{ m.url }}" class="me-marca" aria-label="{{ m.n }}" style="height: 84px; border-radius: 12px; background: {{ m.fondo }}; border: 1px solid {{ m.borde }}; display: flex; align-items: center; justify-content: center; padding: 0 9px; text-decoration: none">
-              <img src="{{ m.logo }}" alt="{{ m.n }}" style="max-width: 100%; max-height: {{ m.alto }}; width: auto; height: auto; object-fit: contain; display: block">
-            </a>
-          </sc-for>
-        </div>
-        <a href="https://drakofit.com.ar/productos/" style="align-self: center; margin-top: 4px; font-family: Oswald, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #800020; text-decoration: none">Ver todos los productos →</a>
+      <!-- Marcas: lista limpia con el nombre, igual que Categorías -->
+      <div style="display: {{ verMar }}; flex-direction: column; padding: 4px 0 10px">
+        <sc-for list="{{ marcas }}" as="m" hint-placeholder-count="8">
+          <a href="{{ m.url }}" class="me-fila" style="display: flex; align-items: center; justify-content: space-between; margin: 0 18px; padding: 15px 2px; border-bottom: 1px solid #efe9e2; color: #141414; text-decoration: none; font-family: Oswald, sans-serif; font-weight: 600; font-size: 17px; letter-spacing: .04em; text-transform: uppercase">{{ m.n }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#800020" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+        </sc-for>
       </div>
       <div style="display: {{ verObj }}; flex-direction: column; gap: 8px; padding: 14px 16px">
         <sc-for list="{{ objetivos }}" as="o" hint-placeholder-count="6">
@@ -190,15 +184,9 @@ const hoja = !!st.hoja;
 const tab = st.tab || (this.props.menu === 'abierto' && this.props.tab ? this.props.tab : 'cat');
 const salida = antes ? 'Sale hoy si comprás antes de las 11' : 'Sale ' + proxTxt;
 const MARCAS = [
-  { n: 'ENA', q: 'ENA', logo: '/_blob/88dbe7aff0ea0ae88bdb8543fa825607', alto: '46px', fondo: '#fff', borde: '#e6e1da' },
-  { n: 'Gold Nutrition', q: 'Gold Nutrition', logo: '/_blob/1759f419cfed7552c894d77e96a0b290', alto: '50px', fondo: '#141414', borde: '#141414' },
-  { n: 'Optimum Nutrition', q: 'Optimum', logo: '/_blob/da7f351e82ac0e1f54533cc25aac2f8c', alto: '34px', fondo: '#141414', borde: '#141414' },
-  { n: 'Star Nutrition', q: 'Star Nutrition', logo: '/_blob/1953a045d71cb236e1b03da1eff6fe02', alto: '44px', fondo: '#fff', borde: '#e6e1da' },
-  { n: 'Gentech', q: 'Gentech', logo: '/_blob/aa276e8031c3565ab7b96f9234487f8f', alto: '30px', fondo: '#fff', borde: '#e6e1da' },
-  { n: 'One Fit', q: 'One Fit', logo: '/_blob/6a424994b06ec16e2516cdc5bc1227a1', alto: '50px', fondo: '#141414', borde: '#141414' },
-  { n: 'Body Advance', q: 'Body Advance', logo: '/_blob/ac1ad2c3609334a289594849337a9d97', alto: '28px', fondo: '#141414', borde: '#141414' },
-  { n: 'BSN', q: 'BSN', logo: '/_blob/8e938924713ebabee21df0eca07c7bcb', alto: '56px', fondo: '#fff', borde: '#e6e1da' }
-];
+  ['ENA', 'ENA'], ['Star Nutrition', 'Star Nutrition'], ['Gold Nutrition', 'Gold Nutrition'], ['One Fit', 'One Fit'],
+  ['Body Advance', 'Body Advance'], ['Gentech', 'Gentech'], ['Optimum Nutrition', 'Optimum'], ['BSN', 'BSN']
+].map(([n, q]) => ({ n, q }));
 return {
   anunK: 'a' + k, anunA: an.a, anunB: an.b, anunColor: an.c, verReloj: an.reloj ? 'flex' : 'none',
   hh: dos(Math.floor(falta / 3600)), mm: dos(Math.floor(falta % 3600 / 60)), ss: dos(falta % 60),
