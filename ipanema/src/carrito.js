@@ -144,6 +144,16 @@
     '#dkcar-pie .p-seg:hover{color:#800020}',
     '#dkcar-pie .p-c{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:8px;font-size:10.5px;color:#9a948b;white-space:nowrap}',
     '#dkcar-pie .p-c span{display:flex;align-items:center;gap:4px}',
+    /* sugerencia "Sumale" */
+    '#dkcar-sug{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:10px 12px;border:1px dashed #e0d6c9;border-radius:12px;background:#fff}',
+    '#dkcar-sug .s-i{flex:none;width:44px;height:52px;border-radius:8px;background:#f6f4f1;overflow:hidden;display:grid;place-items:center}',
+    '#dkcar-sug .s-i img{max-width:100%;max-height:100%;width:auto;height:auto;clip-path:inset(3% 4.4%);mix-blend-mode:multiply}',
+    '#dkcar-sug .s-t{flex:1;min-width:0;font-size:12.5px;line-height:1.3;color:#4a4540}',
+    '#dkcar-sug .s-t small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a8841f}',
+    '#dkcar-sug .s-t b{display:block;font-size:13px;color:#141414;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '#dkcar-sug .s-t em{font-style:normal;color:#1f6f3f;font-weight:600}',
+    '#dkcar-sug a.s-b{flex:none;height:32px;padding:0 12px;border:1.5px solid #141414;border-radius:8px;display:flex;align-items:center;font-size:12.5px;font-weight:700;color:#141414;text-decoration:none}',
+    '#dkcar-sug a.s-b:hover{background:#141414;color:#fff}',
     /* vacío */
     '#dkcar-v{display:flex;flex-direction:column}',
     '#dkcar-v .v-a{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid #ece6df;border-radius:12px;background:#fbf8f4;font-size:13px;color:#4a4540}',
@@ -251,6 +261,44 @@
     }
   }
 
+  /* "Sumale": si llevás proteína sin creatina (o al revés) sugerimos la otra, en una fila chiquita */
+  var SUG = { crea: '/productos/one-fit-creatina-200g-vsn6v/', prot: '/productos/body-advance-whey-protein-2lb/' };
+  var sugCache = {};
+  function datosProducto(url, cb) {
+    if (sugCache[url]) { if (sugCache[url] !== 'cargando') cb(sugCache[url]); return; }
+    try { var g = JSON.parse(sessionStorage.getItem('dkSug' + url) || 'null'); if (g && Date.now() - g.t < 3600000) { sugCache[url] = g; return cb(g); } } catch (e) { }
+    sugCache[url] = 'cargando';
+    fetch(url, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+      var d = new DOMParser().parseFromString(h, 'text/html');
+      var n = d.querySelector('.js-product-name'), tr = d.querySelector('.js-payment-discount-price-product'), pr = d.querySelector('#price_display');
+      var im = d.querySelector('.js-product-slide-img'), src = '';
+      if (im) { src = (im.getAttribute('data-srcset') || im.getAttribute('srcset') || '').split(',')[0].trim().split(' ')[0] || im.getAttribute('data-src') || im.getAttribute('src') || ''; }
+      var precio = tr ? num(tr.textContent) : (pr ? num(pr.textContent) * (1 - DESC) : 0);
+      var add = d.querySelector('.js-addtocart'), sin = !add || add.disabled || /sin stock/i.test(add.value || '');
+      if (!n || !precio || sin) { sugCache[url] = 'cargando'; return; }
+      var nom = n.textContent.trim(), k = nom.indexOf(' - '); if (k > 0 && k < 30) nom = nom.slice(k + 3);
+      var o = { t: Date.now(), nombre: nom, precio: precio, img: src };
+      sugCache[url] = o; try { sessionStorage.setItem('dkSug' + url, JSON.stringify(o)); } catch (e) { }
+      cb(o);
+    }).catch(function () { });
+  }
+  function sugerir(m, items) {
+    var txt = [].map.call(items, function (it) { var a = it.querySelector('.cart-item-name'); return a ? a.textContent : ''; }).join(' ').toLowerCase();
+    var tieneP = /prote|whey/.test(txt), tieneC = /creatin/.test(txt);
+    var url = tieneP && !tieneC ? SUG.crea : tieneC && !tieneP ? SUG.prot : (!tieneP && !tieneC ? SUG.crea : '');
+    var box = document.getElementById('dkcar-sug');
+    if (!url) { if (box) box.style.display = 'none'; return; }
+    datosProducto(url, function (o) {
+      var list = m.querySelector('.js-ajax-cart-list'); if (!list) return;
+      if (!box) { box = document.createElement('div'); box.id = 'dkcar-sug'; list.parentNode.insertBefore(box, list.nextSibling); }
+      var h = '<span class="s-i">' + (o.img ? '<img src="' + o.img.replace(/"/g, '') + '" alt="">' : '') + '</span>' +
+        '<span class="s-t"><small>' + (url === SUG.crea ? 'Sumale creatina' : 'Sumale proteína') + '</small><b>' + o.nombre.replace(/</g, '&lt;') + '</b><em>' + plata(o.precio) + '</em> con transferencia</span>' +
+        '<a class="s-b" href="' + url + '">Ver</a>';
+      if (box._h !== h) { box._h = h; box.innerHTML = h; }
+      box.style.display = '';
+    });
+  }
+
   function pintar(m) {
     var list = m.querySelector('.js-ajax-cart-list'); if (!list) return;
     var items = list.querySelectorAll('.js-cart-item'), lleno = items.length > 0;
@@ -275,7 +323,8 @@
     var va = m.querySelector('#dkcar-v .v-at');
     pon(va, x.hoy ? '<b>Despachamos hoy</b> si comprás antes de las 11:00 · enviamos a todo el país'
       : '<b>Despachamos ' + x.salida.toLowerCase() + '</b> · corte 11:00 de lunes a viernes · enviamos a todo el país');
-    if (!lleno) return;
+    if (!lleno) { var sg = document.getElementById('dkcar-sug'); if (sg) sg.style.display = 'none'; return; }
+    sugerir(m, items);
 
     var subEl = m.querySelector('.js-cart-subtotal');
     var sub = subEl ? num(subEl.textContent) : 0;
