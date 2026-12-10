@@ -57,7 +57,7 @@ Orden acordado con el dueño (08/12/2026): **1) diseño → 2) funciones → 3) 
 - Cuenta regresiva: elegida la tarjeta de pasos (voucher, dorados y negro), ya va dentro del carrito (`C-Despacho`).
 - Plan completo por etapas: `PLAN.md` y pestaña "Plan de acción" del tablero. Incluye los 2 pedidos del dueño: Solicitar stock por WhatsApp mejorado y combos con sabor de cada producto.
 - Más adelante (el dueño avisa): ficha de producto, versión celular, checkout.
-- Etapa 1 hecha (09/12/2026): franja de anuncios rotativa, "Calculá tu envío" en el encabezado con vouchers por zona, sellos discretos en el carrito, Comprá por objetivo, franja 5 estrellas. Falta: carteles en combos.
+- Etapa 1 hecha (09/12/2026): franja de anuncios rotativa, "Calculá tu envío" en el encabezado con vouchers por zona, sellos discretos en el carrito, Comprá por objetivo, franja 5 estrellas. Carteles en combos: hechos (10/12/2026), ahorro recalculado con precios del 10/12; 4 combos hoy salen más caros que sueltos (2x Body Advance, 2x BA + creatina ENA, 2x BA + creatina Star, 3x creatina Star): sin "Ahorrás" hasta que el dueño decida.
 - Etapa 3 · inicio celular v2 (09/12/2026): portada rotativa (3 slides), 4 beneficios en grilla, carrusel de combos → categorías → carrusel de productos (2 por fila, con "Agregar al carrito"), sin franja 5 estrellas ni banner 15%, reseñas de Google en movimiento, Instagram y Dónde estamos junto a "Calculá tu envío".
 - Marcas + Instagram: al publicar (bloque de Instagram del tema con token). Página 404: descartada por el dueño.
 
