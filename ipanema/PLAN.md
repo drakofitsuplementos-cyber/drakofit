@@ -57,7 +57,7 @@ Prioridad alta
 
 Prioridad media
 6. ✅ Comprá por objetivo (inicio, `C-Objetivos`). Hecho 09/12/2026.
-7. Stickers en combos: "$X c/u", "rinde X meses", "envío gratis".
+7. ✅ Stickers en combos: "Ahorrás", "$X c/u", "rinde X meses", "envío gratis". Hecho 10/12/2026 (28 combos).
 8. ✅ Franja "5 estrellas" + tarjetas "Compró: producto" con reseñas reales de `resenas.json` (`C-Opiniones`). Hecho 09/12/2026.
 9. Marcas oficiales (logos) — al publicar, junto con Instagram.
 10. Bloque Instagram con reels — al publicar: lo trae el tema con el token de Instagram.
@@ -77,12 +77,12 @@ Prioridad baja
 5. Comprar ahora (directo al pago).
 6. "Quedan pocas unidades" solo con stock real (nada de contadores inventados).
 7. Pedido de opinión después de la compra para sumar reseñas verificadas.
-8. Precio por servicio ("$X por porción") — no lo tiene ninguno.
+8. ✅ Precio por porción en la ficha (32 productos). Hecho 10/12/2026.
 9. Test "¿Qué suplemento me conviene?" que termina en WhatsApp — refuerza que asesoramos.
 10. Recompra: aviso cuando se le está por terminar el producto (evaluar app de suscripción de Tienda Nube).
 11. Captura de contacto suave (newsletter / primera compra), sin pop-ups invasivos.
 12. Checkout: colores de marca, mensaje en "compra confirmada", campos mínimos.
-13. **RECORDATORIO (lo pidió el dueño):** reseñas de Google en tiempo real. El carrusel ya se mueve solo; falta conectarlo para que se actualice sin cargarlas a mano.
+13. ✅ Reseñas de Google: se traen con Firecrawl cuando el dueño pide "actualizá las reseñas" (10/12/2026: 68 en total). Automático con clave de Google armado pero apagado.
 
 ## 3 · Legales (al final)
 - Botón de arrepentimiento, link a Defensa del Consumidor, data fiscal (QR) en el pie.
