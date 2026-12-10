@@ -1,13 +1,145 @@
 {
-  "_info": "Reseñas REALES de Google Maps de Drakofit Suplementos. Capturadas el 2026-09-30 desde https://maps.google.com/?cid=3420037413311866864 . Los textos son textuales, sin editar. Las fechas son aproximadas: Google solo muestra tiempo relativo ('hace 2 días'), asi que se guarda la fecha estimada y el sitio vuelve a calcular el relativo para que no quede viejo. Cuando Google apruebe el acceso a la Business Profile API, este archivo lo reescribe un GitHub Action y no hay que tocar nada mas.",
+  "_info": "Reseñas REALES de Google Maps de Drakofit Suplementos. Capturadas el 2026-09-30 desde https://maps.google.com/?cid=3420037413311866864 . Los textos son textuales, sin editar. Las fechas son aproximadas: Google solo muestra tiempo relativo ('hace 2 días'), asi que se guarda la fecha estimada y el sitio vuelve a calcular el relativo para que no quede viejo. Actualizado el 2026-12-10 con las reseñas públicas del perfil de Google Maps (60 más recientes).",
   "negocio": "Drakofit Suplementos",
   "promedio": 5.0,
   "promedio_real": 4.98,
-  "total": 42,
+  "total": 68,
   "perfil": "https://maps.google.com/?cid=3420037413311866864",
   "escribir": "https://g.page/r/CfDn_0LoaXYvEBM/review",
-  "actualizado": "2026-09-30",
+  "actualizado": "2026-12-10",
   "reviews": [
+    {
+      "n": "Luca Rz",
+      "s": 5,
+      "f": "2026-10-26",
+      "t": "Tiene de todo y en muy buenos precios"
+    },
+    {
+      "n": "Emanuel Avalos",
+      "s": 5,
+      "f": "2026-10-25",
+      "t": "Buena disponibilidad y sobre todo confiables."
+    },
+    {
+      "n": "Juan Benitez",
+      "s": 5,
+      "f": "2026-10-25",
+      "t": "Excelente atención, precios accesibles y\nProductos de primera calidad!!!"
+    },
+    {
+      "n": "Santiago Rivas",
+      "s": 5,
+      "f": "2026-10-25",
+      "t": "Buenos producto y rápida entrega !"
+    },
+    {
+      "n": "Nicolas Marti",
+      "s": 5,
+      "f": "2026-10-25",
+      "t": "Todo de diez"
+    },
+    {
+      "n": "Cesar Palavecino",
+      "s": 5,
+      "f": "2026-10-25",
+      "t": "Excelente atención , todo los productos entregados en tiempo y forma."
+    },
+    {
+      "n": "gera kuma",
+      "s": 5,
+      "f": "2026-10-25",
+      "t": "Muy buena atención!!! Este pibe Julian te arma los combos con un buen precio!!! Súper recomendables!!!!"
+    },
+    {
+      "n": "Mauro Batalla",
+      "s": 5,
+      "f": "2026-10-25",
+      "t": "Excelente atención y precio, super recomendado"
+    },
+    {
+      "n": "Rocio Flores",
+      "s": 5,
+      "f": "2026-10-05",
+      "t": "Compra 100% segura. El proceso fue fácil, el envío rapidísimo y la proteína excelente."
+    },
+    {
+      "n": "Ines",
+      "s": 5,
+      "f": "2026-10-05",
+      "t": "Excelente 👌. Variedad de productos y muy buen precio. La atención un 10 y me llegó rapidísimo! Pague cuando me llego!\nRecomiendo. Seguiré comprando"
+    },
+    {
+      "n": "Alexis Leiva",
+      "s": 5,
+      "f": "2026-10-04",
+      "t": "Excelente atención, muy amable y atento. El lugar está muy bien ubicado y la experiencia fue muy buena. Como sugerencia, estaría bueno que tenga algún cartel o detalle más visible para poder reconocerlo fácilmente al momento de retirar en el local."
+    },
+    {
+      "n": "Lucas Ledesma",
+      "s": 5,
+      "f": "2026-10-04",
+      "t": "Unos genios! Envios rapidísimos y baratos!"
+    },
+    {
+      "n": "Nico Barrozo Torcasio",
+      "s": 5,
+      "f": "2026-10-04",
+      "t": "Siempre de 10"
+    },
+    {
+      "n": "Cristian Rendon",
+      "s": 5,
+      "f": "2026-10-04",
+      "t": "Unos genios… compré súper rápido y ese mismo día me entregaron, además de unos precios que están una locura. Todo más que bien 💯"
+    },
+    {
+      "n": "Daiana Villarroel",
+      "s": 5,
+      "f": "2026-10-04",
+      "t": "Muy buenos productos y a muy buen precio. Pedí y me lo enviaron al día siguiente sin ningún problema 🙌"
+    },
+    {
+      "n": "vitória Almeida Queiroz",
+      "s": 5,
+      "f": "2026-10-04",
+      "t": "Todo perfecto! Servicio impecable y mejores precios"
+    },
+    {
+      "n": "andres meza",
+      "s": 5,
+      "f": "2026-10-04",
+      "t": "Hola buenas la verdad q de 10 super amable y atento a cualquier duda o inquietud, lo recomiendo a full voy a volver a comprar"
+    },
+    {
+      "n": "Familiar Segura Correa",
+      "s": 5,
+      "f": "2026-10-04",
+      "t": "Todo excelente coordine la entrega en moto y llego todo bien"
+    },
+    {
+      "n": "soledad alarcon",
+      "s": 5,
+      "f": "2026-10-04",
+      "t": "Atencion muy buena producto precio más que competitivo ¡!!\nVolvería a comprar 😎🙌"
+    },
+    {
+      "n": "Debora Estefania Failde",
+      "s": 5,
+      "f": "2026-10-04",
+      "t": "Excelente atención !!y lo mejor acomodaron la entrega para el horario que yo podía recibirla!"
+    },
+    {
+      "n": "Ariel Garcia",
+      "s": 5,
+      "f": "2026-10-04",
+      "t": "Muy atento, muchas gracias"
+    },
+    {
+      "n": "Eeefl16de12 Eeefl16de12",
+      "s": 5,
+      "f": "2026-09-02",
+      "t": "Excelentes productos , mucha variedad y buenos precios . La respuesta es rápida u efectiva . Me lo entregaron el mismo día de la compra"
+    },
     {
       "n": "Carlos Luis",
       "s": 5,
