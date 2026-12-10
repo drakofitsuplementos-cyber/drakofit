@@ -1,0 +1,88 @@
+{
+ "motivo": "Poner marca 'Drakofit' a combos que mezclan marcas (no tenían marca)",
+ "fecha": "2026-12-10",
+ "campo": "brand",
+ "antes": [
+  {
+   "id": 357209795,
+   "name": "Proteína One Fit + Creatina ENA 300g",
+   "brand": null
+  },
+  {
+   "id": 357209801,
+   "name": "Proteína One Fit + Creatina Star 300g",
+   "brand": null
+  },
+  {
+   "id": 357209809,
+   "name": "2x Proteína One Fit + Creatina ENA 300g",
+   "brand": null
+  },
+  {
+   "id": 357209814,
+   "name": "2x Proteína One Fit + Creatina Star 300g",
+   "brand": null
+  },
+  {
+   "id": 357209824,
+   "name": "2x Proteína Body Advance + Creatina ENA 300g",
+   "brand": null
+  },
+  {
+   "id": 357209831,
+   "name": "2x Proteína Body Advance + Creatina Star 300g",
+   "brand": null
+  },
+  {
+   "id": 359801876,
+   "name": "Proteína ENA + Creatina Gold 300g",
+   "brand": null
+  },
+  {
+   "id": 359801884,
+   "name": "Colágeno Star + Citrato Magnesio Star + Magnesio Glicinato Gold",
+   "brand": null
+  },
+  {
+   "id": 359801886,
+   "name": "Pre-Entreno ENA + Beta Alanina Star + Creatina Star 300g",
+   "brand": null
+  },
+  {
+   "id": 359801903,
+   "name": "Proteína Vegana Star + Creatina One Fit 200g",
+   "brand": null
+  },
+  {
+   "id": 359801922,
+   "name": "Proteína Body Advance + Creatina One Fit 200g",
+   "brand": null
+  },
+  {
+   "id": 359801926,
+   "name": "Just Whey Star + Creatina Optimum 300g",
+   "brand": null
+  },
+  {
+   "id": 359801881,
+   "name": "3x Geles ENA + Carbo Energy ENA + Electrolitos Gold",
+   "brand": null
+  },
+  {
+   "id": 359801889,
+   "name": "Omega 3 Gold + Multivitamínico ENA + Vitamina C Star",
+   "brand": null
+  },
+  {
+   "id": 359801910,
+   "name": "Colágeno ENA Pure + Vitamina C Star",
+   "brand": null
+  },
+  {
+   "id": 359801919,
+   "name": "Citrato Magnesio Star + Shaker Gold + Omega 3 Gold + Multivitamínico ENA",
+   "brand": null
+  }
+ ],
+ "despues": "Drakofit"
+}
