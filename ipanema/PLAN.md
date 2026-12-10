@@ -49,8 +49,8 @@ Lo que ya tenemos y ellos no: barra del dragón en el carrito, voucher de despac
 ## 1 · Diseño (front)
 
 Prioridad alta
-1. ✅ Ficha de producto compu (`C-Ficha`, 09/12/2026): estrellas sutiles, precio por forma de pago, precio por porción, sabores en botones, Solicitar stock mejorado, cotizador + voucher, "Comprar ahora", "¿Dudas? Te asesoramos", "Llevá también" (creatina; shaker cuando haya stock). Sin pestañas por ahora. Combos con 2 sabores: después, con los CSV.
-2. ✅ Versión celular (09/12/2026, pestaña "Celular"): inicio, menú con Categorías / Marcas / Objetivos, "Calculá tu envío" en hoja desde abajo, ficha con barra fija (Agregar + WhatsApp; si está agotado, Solicitar stock) y carrito a pantalla completa. Pendiente: ~30 productos sin marca en Tienda Nube y uno con "STAR NUTRITION" en mayúsculas.
+1. ✅ Ficha de producto compu (`C-Ficha`, 09/12/2026): estrellas sutiles, precio por forma de pago, precio por porción, sabores en botones, Solicitar stock mejorado, cotizador + voucher, "Comprar ahora", "¿Dudas? Te asesoramos", "Llevá también" (creatina; shaker cuando haya stock). Sin pestañas por ahora. Combos con 2 sabores: armado en `combos-2-sabores.md`, se carga con el proyecto nuevo (stock).
+2. ✅ Versión celular (09/12/2026, pestaña "Celular"): inicio, menú con Categorías / Marcas / Objetivos, "Calculá tu envío" en hoja desde abajo, ficha con barra fija (Agregar + WhatsApp; si está agotado, Solicitar stock) y carrito a pantalla completa. Marcas: hecho 10/12/2026 (16 combos mixtos → "Drakofit").
 3. ✅ Barra de anuncios rotativa arriba (despachamos hoy con reloj · 15% transf. · envío gratis según la zona · 3 cuotas). Hecho 09/12/2026.
 4. ✅ "Calculá tu envío" en el encabezado: con el CP muestra vouchers según la zona (CABA: hoy / mañana + gratis desde $80.000 + retiro; resto del país: 3 a 6 días + gratis desde $140.000). Hecho 09/12/2026.
 5. ✅ Sellos discretos en el carrito: pago seguro · productos originales · cambios y devoluciones. Hecho 09/12/2026.
@@ -70,12 +70,12 @@ Prioridad baja
 
 ## 2 · Funciones
 
-1. Cuenta regresiva real (ya diseñada en el voucher).
-2. "Agregá $X y tenés envío gratis" también en la ficha.
+1. ✅ Cuenta regresiva real: voucher de despacho en el carrito con hora Argentina (10/12/2026).
+2. Parcial: en la ficha sale "te faltan $X para el envío gratis" dentro de "Llevá también"; falta para el producto solo.
 3. Regalo por monto (ej.: shaker o muestra desde cierto monto) — decide el dueño.
-4. Combos sugeridos / "llevá también" (creatina + proteína, shaker).
-5. Comprar ahora (directo al pago).
-6. "Quedan pocas unidades" solo con stock real (nada de contadores inventados).
+4. ✅ "Llevá también" en la ficha y fila "Sumale" en el carrito (creatina ↔ proteína). Falta shaker cuando haya stock.
+5. ✅ Comprar ahora (directo al pago).
+6. ✅ "¡Solo quedan X en stock!" nativo de Tienda Nube (stock real).
 7. Pedido de opinión después de la compra para sumar reseñas verificadas.
 8. ✅ Precio por porción en la ficha (32 productos). Hecho 10/12/2026.
 9. ✅ Test "¿Qué suplemento me conviene?" (10/12/2026): tarjeta en el inicio debajo de Objetivos o link `#test`; 3 preguntas → 2 productos (precio en vivo) + WhatsApp. `ipanema/src/test.js`.
@@ -85,7 +85,7 @@ Prioridad baja
 13. ✅ Reseñas de Google: se traen con Firecrawl cuando el dueño pide "actualizá las reseñas" (10/12/2026: 68 en total). Automático con clave de Google armado pero apagado.
 
 ## 3 · Legales (al final)
-- Botón de arrepentimiento, link a Defensa del Consumidor, data fiscal (QR) en el pie.
+- ✅ Ya vienen en el pie del borrador (revisado 10/12/2026).
 
 ## Datos de negocio para comparar (no son tareas de diseño)
 - Viking: envío gratis CABA desde $30.000 y país desde $90.000, 16% transf., 6 cuotas, llega hoy comprando antes de las 12.
