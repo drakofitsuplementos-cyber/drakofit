@@ -66,13 +66,11 @@ Orden acordado con el dueño (08/12/2026): **1) diseño → 2) funciones → 3) 
 - Cotizador de envío del carrito: los precios del diseño son de ejemplo; en la tienda los calcula Tienda Nube.
 - Envío gratis CABA desde $80.000: confirmado por el dueño que está configurado (08/12/2026).
 - Horario del punto de retiro "Deposito" en Tienda Nube dice lun a sáb 9 a 18: cambiarlo al real.
-- **RECORDATORIO (pedido del dueño 09/12/2026): conectar las reseñas de Google en tiempo real.** Hoy el carrusel (que ya se mueve solo) usa `resenas-google.json` cargado a mano.
+- Reseñas de Google en tiempo real (10/12/2026): `.github/workflows/resenas-google.yml` (en `main`) corre 2 veces por día `herramientas/resenas-google.py`, que suma arriba las reseñas nuevas (textuales) y actualiza promedio y total. Necesita el secreto `GOOGLE_PLACES_KEY` en GitHub; sin él no hace nada. Google devuelve hasta 5 reseñas por consulta.
 - Botón flotante de WhatsApp (ya lo tiene la tienda; mantenerlo al publicar).
 
-### Legales (al final)
-- Botón de arrepentimiento (obligatorio para tiendas online en Argentina).
-- Link a Defensa del Consumidor.
-- Data fiscal (QR de AFIP/ARCA) en el pie.
+### Legales
+- Hecho (revisado 10/12/2026): el pie del borrador ya trae Botón de arrepentimiento, Defensa del Consumidor y Data fiscal (QR AFIP), igual que la tienda publicada.
 
 - El borrador todavía dice "Lun a Sáb 9 a 18": el horario real está en `../CLAUDE.md`.
 - Confirmado por el dueño (04/12/2026): 3 cuotas sin interés. Envío gratis CABA desde $80.000 y todo el país desde $140.000. Drakofit es tienda online (asesoramiento por chat), no local a la calle.

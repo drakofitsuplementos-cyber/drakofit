@@ -245,14 +245,15 @@
 
 
   /* Porciones por envase: [porciones, gramos por porción]. Fuente: etiqueta / nuestra ficha /
-     Proteviking y Recoleta al Fallo (10/12/2026). Si no está acá, no se muestra nada. */
+     Proteviking y Recoleta al Fallo (10/12/2026). One Fit 24 y ENA 100% Whey 25: dato del dueño. Si no está acá, no se muestra nada. */
   var POR = {
     'ena-whey-protein-truemade-2lb': [30, 31], 'ena-whey-protein-truemade-1lb': [14, 31],
     'ena-isoprot-2lb-1hl7t': [28, 32],
     'star-nutrition-just-whey-2lb-1ke13': [30, 30],
     'star-nutrition-platinum-whey-protein-1kg-doypack': [33, 30], 'star-nutrition-whey-protein-platinum-1kg-pote': [33, 30],
     'star-nutrition-platinum-whey-protein-3kg': [100, 30], 'star-whey-protein-isolate-2lb': [30, 30],
-    'gold-100-whey-protein-2lbs-1or33': [26, 35],
+    'gold-100-whey-protein-2lbs-1or33': [26, 35], 'gold-100-whey-protein-5lbs-1fcf6': [65, 35],
+    'one-fit-classic-whey-protein-907g-10qme': [24, 40], 'ena-100-whey-2lbs-1dm3m': [25, 0],
     'body-advance-whey-protein-2lb': [22, 40], 'body-advance-whey-protein-2lb-doypack-1wi5n': [22, 40],
     'ena-creatina-150grs-11gpe': [30, 5], 'ena-creatina-doypack-300g': [60, 5], 'ena-creatina-1kg-14hrj': [200, 5],
     'ena-creatina-monodosis-15-sobres-1w458': [15, 5],
@@ -269,7 +270,7 @@
     var big = box.querySelector('.dkfp-big'), pr = big ? num(big.textContent) : 0; if (!pr) return;
     var el = box.querySelector('.dkf-por');
     if (!el) { el = document.createElement('div'); el.className = 'dkf-por'; box.appendChild(el); }
-    var h = 'Te sale <b>' + plata(pr / d[0]) + '</b> por porción <span>· ' + d[0] + (d[1] === 5 && d[0] === 15 ? ' sobres' : ' porciones de ' + d[1] + ' g') + '</span>';
+    var h = 'Te sale <b>' + plata(pr / d[0]) + '</b> por porción <span>· ' + d[0] + (d[1] === 5 && d[0] === 15 ? ' sobres' : ' porciones' + (d[1] ? ' de ' + d[1] + ' g' : '')) + '</span>';
     if (el._h !== h) { el._h = h; el.innerHTML = h; }
   }
 
