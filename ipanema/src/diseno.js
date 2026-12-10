@@ -205,7 +205,7 @@
     '#dkb{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px 16px 4px;max-width:1280px;margin:0 auto;box-sizing:border-box;font-family:' + I + ';text-align:left}',
     '#dkb>div{display:flex;align-items:center;gap:8px;padding:9px 8px;border-radius:12px;background:#f6f4f1;min-width:0;color:#141414}',
     '#dkb i{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:#800020}',
-    '#dkb span{display:flex;flex-direction:column;line-height:1.2;min-width:0}#dkb b{font-size:12px}#dkb small{font-size:10.5px;color:#6b665f}',
+    '#dkb span{display:flex;flex-direction:column;flex:1;line-height:1.2;min-width:0}#dkb b,#dkb small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}#dkb b{font-size:12px}#dkb small{font-size:10.5px;color:#6b665f}',
     '@media (min-width:992px){#dkb{grid-template-columns:repeat(4,1fr);gap:16px;padding:28px 40px 8px}#dkb>div{padding:16px 18px;gap:12px}#dkb i{width:44px;height:44px}#dkb b{font-size:15px}#dkb small{font-size:13px}}',
 
     /* ---------- categorías con foto ---------- */
