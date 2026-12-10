@@ -243,6 +243,7 @@
     '.dkp .product-item-image-container{border-bottom:1px solid #e6e6e6;background:#fff;margin:0!important;border-radius:0!important}',
     '.dkp .product-item-image-container>div[style*="padding-bottom"]{padding-bottom:150%!important}',
     '.dkp .product-item-image{object-fit:contain!important;width:100%!important;height:100%!important;top:0!important;left:0!important;transform:none!important;max-width:none!important;max-height:none!important}',
+    '.dkp .product-item-image{clip-path:inset(3.4% 4.4% 5% 4.4%);scale:1.08}',
     '.dkp .dkp-off{position:absolute;z-index:5;top:8px;left:8px;background:#800020;color:#fff;font-family:' + F + ';font-weight:600;font-size:11.5px;letter-spacing:.5px;padding:3px 7px;line-height:1.3;pointer-events:none}',
     '.dkp .product-item-information{display:flex;flex-direction:column;flex:1;padding:10px 9px 10px!important;text-align:left!important}',
     '.dkp .product-item-link{display:flex;flex-direction:column;flex:1;color:#141414}',
@@ -554,6 +555,7 @@
         pd.appendChild(con);
       }
     });
+    [].forEach.call(document.querySelectorAll('.dkp .payment-discount-price-product, .dkp .product-installment-value'), function (e) { if (/,\d\d\s*$/.test(e.textContent)) e.textContent = e.textContent.replace(/,\d\d\s*$/, ''); });
     [].forEach.call(document.querySelectorAll('.dkp .js-open-quickshop-wording'), function (w) { if (w.textContent !== 'Agregar al carrito') w.textContent = 'Agregar al carrito'; });
     [].forEach.call(document.querySelectorAll('.dkp input.js-addtocart'), function (b) { if (b.value === 'Comprar') b.value = 'Agregar al carrito'; });
     [].forEach.call(document.querySelectorAll('.dkp .js-addtocart-text .btn'), function (b) { if (b.textContent.trim() === 'Comprar') b.textContent = 'Agregar al carrito'; });
@@ -1251,6 +1253,56 @@
     try { if (!sp.dataset.dkfi) armar(sp); llevá(sp); pintar(sp); } catch (e) { }
   }
   ciclo(); setInterval(ciclo, 700);
+})();
+
+/* Drakofit · páginas de categoría / todos los productos / búsqueda como el diseño (tablero: Listado-cel).
+   - Título grande en mayúsculas.
+   - Fila de categorías para saltar de una a otra (la actual marcada en negro).
+   - Botones Filtrar / Ordenar con borde, como en el diseño (siguen siendo los del tema). */
+(function () {
+  if (window.__drkLi) return; window.__drkLi = 1;
+  var F = 'Oswald,"Arial Narrow",sans-serif', I = 'Inter,Arial,sans-serif';
+  var CATS = [['Todas', '/productos/'], ['Proteínas', '/proteinas/'], ['Creatinas', '/creatinas/'], ['Pre-entrenos', '/pre-entrenos/'],
+    ['Combos y promos', '/combos-y-promos/'], ['Aminoácidos', '/aminoacidos/'], ['Ganadores de peso', '/ganadores-de-peso/'], ['Colágenos', '/colagenos/'],
+    ['Magnesios', '/magnesios/'], ['Vitaminas y minerales', '/vitaminas-y-minerales/'], ['Omega 3', '/omega-3/'], ['Energía y carbohidratos', '/energia-y-carbohidratos/'],
+    ['Salud y definición', '/salud-y-definicion/'], ['Barritas proteicas', '/barritas-proteicas/'], ['Accesorios', '/accesorios/']];
+  var css = [
+    '.page-header-title-row .breadcrumbs{font-size:12.5px;color:#8a847c;margin-bottom:6px}',
+    '.page-header-title-row .breadcrumbs a{color:#8a847c}',
+    'h1.page-header-title{font-family:' + F + '!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.3px;font-size:32px!important;line-height:1.05!important;color:#141414;margin:0!important}',
+    '.page-header-count{font-family:' + I + ';font-size:12.5px;color:#8a847c}',
+    '.page-header-title-row{padding-bottom:0!important;margin-bottom:0!important}',
+    '#dkl-ch{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:14px 0 4px;margin:0 -16px;padding-left:16px;padding-right:16px;-webkit-overflow-scrolling:touch}',
+    '#dkl-ch::-webkit-scrollbar{display:none}',
+    '#dkl-ch a{flex:none;padding:9px 16px;border-radius:999px;background:#f3eee8;color:#141414;font-family:' + I + ';font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}',
+    '#dkl-ch a:hover{background:#e9e1d7}',
+    '#dkl-ch a.on{background:#141414;color:#fff}',
+    '.js-category-controls.category-controls{gap:10px!important;padding:12px 0!important;margin:0!important;width:auto!important;left:auto!important;right:auto!important;background:#fff;border:0!important;box-shadow:none}',
+    '.section-main-products-grid{padding-top:0!important;margin-top:0!important}',
+    '.section-page-header .page-header{padding-bottom:4px!important}',
+    '.category-controls .category-filter-button,.category-controls .category-sort-button{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border:1px solid #ddd5cc!important;border-radius:10px!important;background:#fff!important;font-family:' + I + ';font-size:14px;font-weight:600;color:#141414}',
+    '.category-controls .category-sort-button-text{display:flex;align-items:baseline;gap:4px;white-space:nowrap}',
+    '.category-controls .category-sort-button-text .category-controls-label{font-weight:600}',
+    '.category-controls .category-sort-selected{font-size:14px;font-weight:600;text-transform:lowercase}',
+    '@media (min-width:768px){#dkl-ch{margin:0;padding-left:0;padding-right:0;flex-wrap:wrap;overflow:visible}h1.page-header-title{font-size:44px!important}}'
+  ].join('');
+  var st = document.createElement('style'); st.id = 'dk-li-css'; st.textContent = css; document.head.appendChild(st);
+
+  function armar() {
+    var row = document.querySelector('.page-header-title-row'); if (!row || document.getElementById('dkl-ch')) return;
+    if (!document.querySelector('.js-category-controls, .js-product-table, .js-product-container')) return;
+    var aqui = location.pathname.replace(/\/page\/\d+\/?$/, '/');
+    var ch = document.createElement('nav'); ch.id = 'dkl-ch'; ch.setAttribute('aria-label', 'Categorías');
+    ch.innerHTML = CATS.map(function (c) {
+      return '<a href="' + c[1] + '"' + (aqui === c[1] ? ' class="on" aria-current="page"' : '') + '>' + c[0] + '</a>';
+    }).join('');
+    row.parentNode.insertBefore(ch, row.nextSibling);
+    var on = ch.querySelector('.on'); if (on) ch.scrollLeft = Math.max(0, on.offsetLeft - 16);
+    var ord = document.querySelector('.category-sort-button .category-controls-label');
+    if (ord && /Ordenar por:/.test(ord.textContent)) ord.textContent = 'Ordenar:';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', armar); else armar();
+  setTimeout(armar, 1200);
 })();
 
 /* Drakofit · script propio del borrador Ipanema (NO es el de la tienda publicada).

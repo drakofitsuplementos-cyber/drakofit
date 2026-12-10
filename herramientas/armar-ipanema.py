@@ -4,6 +4,7 @@
    - ipanema/src/diseno.js    -> encabezado, beneficios, categorías con foto y tarjetas del diseño
    - ipanema/src/carrito.js   -> carrito lateral del diseño
    - ipanema/src/ficha.js     -> ficha de producto del diseño
+   - ipanema/src/listado.js   -> páginas de categoría / listado
    - ipanema/src/funciones.js -> carteles de combos, reloj, barra del dragón, solicitar stock
    En el tema, cada sección del inicio es un bloque de código con <div data-drk="NOMBRE"></div>,
    y el pie carga este archivo desde jsDelivr fijado a un commit."""
@@ -35,6 +36,7 @@ fun = open(os.path.join(R, 'src', 'funciones.js'), encoding='utf-8').read()
 dis = open(os.path.join(R, 'src', 'diseno.js'), encoding='utf-8').read()
 car = open(os.path.join(R, 'src', 'carrito.js'), encoding='utf-8').read()
 fic = open(os.path.join(R, 'src', 'ficha.js'), encoding='utf-8').read()
-out = '/* ARCHIVO ARMADO con herramientas/armar-ipanema.py: no editar a mano (editar ipanema/bloques y ipanema/src). */\n' + filler + '\n' + dis + '\n' + car + '\n' + fic + '\n' + fun
+lis = open(os.path.join(R, 'src', 'listado.js'), encoding='utf-8').read()
+out = '/* ARCHIVO ARMADO con herramientas/armar-ipanema.py: no editar a mano (editar ipanema/bloques y ipanema/src). */\n' + filler + '\n' + dis + '\n' + car + '\n' + fic + '\n' + lis + '\n' + fun
 open(os.path.join(R, 'drakofit.js'), 'w', encoding='utf-8').write(out)
 print('ok', len(out), 'bytes,', ', '.join(bloques))

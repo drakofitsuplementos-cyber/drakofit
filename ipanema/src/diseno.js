@@ -226,6 +226,7 @@
     '.dkp .product-item-image-container{border-bottom:1px solid #e6e6e6;background:#fff;margin:0!important;border-radius:0!important}',
     '.dkp .product-item-image-container>div[style*="padding-bottom"]{padding-bottom:150%!important}',
     '.dkp .product-item-image{object-fit:contain!important;width:100%!important;height:100%!important;top:0!important;left:0!important;transform:none!important;max-width:none!important;max-height:none!important}',
+    '.dkp .product-item-image{clip-path:inset(3.4% 4.4% 5% 4.4%);scale:1.08}',
     '.dkp .dkp-off{position:absolute;z-index:5;top:8px;left:8px;background:#800020;color:#fff;font-family:' + F + ';font-weight:600;font-size:11.5px;letter-spacing:.5px;padding:3px 7px;line-height:1.3;pointer-events:none}',
     '.dkp .product-item-information{display:flex;flex-direction:column;flex:1;padding:10px 9px 10px!important;text-align:left!important}',
     '.dkp .product-item-link{display:flex;flex-direction:column;flex:1;color:#141414}',
@@ -537,6 +538,7 @@
         pd.appendChild(con);
       }
     });
+    [].forEach.call(document.querySelectorAll('.dkp .payment-discount-price-product, .dkp .product-installment-value'), function (e) { if (/,\d\d\s*$/.test(e.textContent)) e.textContent = e.textContent.replace(/,\d\d\s*$/, ''); });
     [].forEach.call(document.querySelectorAll('.dkp .js-open-quickshop-wording'), function (w) { if (w.textContent !== 'Agregar al carrito') w.textContent = 'Agregar al carrito'; });
     [].forEach.call(document.querySelectorAll('.dkp input.js-addtocart'), function (b) { if (b.value === 'Comprar') b.value = 'Agregar al carrito'; });
     [].forEach.call(document.querySelectorAll('.dkp .js-addtocart-text .btn'), function (b) { if (b.textContent.trim() === 'Comprar') b.textContent = 'Agregar al carrito'; });
