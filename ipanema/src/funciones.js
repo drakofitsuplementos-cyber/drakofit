@@ -65,20 +65,41 @@
   }
 
   /* ---------- 1) Combos ---------- */
-  // Ahorrás = precio de los productos sueltos − combo, con transferencia (calculado el 09/12/2026). Rinde = una toma por día.
+  // Ahorrás = precio de los productos sueltos − combo, con transferencia (recalculado el 10/12/2026 con los precios de la tienda;
+  // si cambian los precios hay que recalcular). Rinde = una toma por día. Ahorros menores a $1.000 no se muestran.
   var COMBOS = {
-    'of-prot-crea': { ah: '$2.800', r: 'Rinde 1 mes' },
+    /* proteína + creatina */
+    '1-proteina-one-fit-1-creatina-ena-doypack-1ehtq': { ah: '$3.100', r: 'Rinde 1 mes' },
+    '1-proteina-one-fit-1-creatina-star-nutrition-doypack-1b2q4': { ah: '$1.600', r: 'Rinde 1 mes' },
+    '2-porteinas-one-fit-1-creatina-ena-doypack-1ywei': { ah: '$6.600', r: 'Rinde 2 meses' },
+    '2-porteinas-one-fit-1-creatina-star-nutrition-doypack-wmd4j': { ah: '$4.100', r: 'Rinde 2 meses' },
+    'combo-masa-muscular': { ah: '$9.500', r: 'Rinde 1 mes' },
+    'combo-proteina-creatina-ena': { ah: '$8.500', r: 'Rinde 1 mes' },
+    'combo-fuerza-premium': { ah: '$3.100', r: 'Rinde 1 mes' },
     'combo-body-advance-creatina-one-fit': { ah: '$1.600', r: 'Rinde 1 mes' },
-    'of-prot-2crea': { ah: '$3.800', r: 'Creatina para 2½ meses' },
-    'combo-2x-creatina-ena-monohidrato-300g': { ah: '$1.100', r: 'Rinde 4 meses', cu: 2 },
-    'of-2xprot': { ah: '$3.900', r: 'Rinde 2 meses', cu: 2 },
+    'combo-ena-truemade-whey-2lb-creatina-monohidrato-300g': { ah: '$2.500', r: 'Rinde 1 mes' },
     'combo-proteina-vegana-creatina': { r: 'Rinde 1 mes' },
-    'combo-ena-truemade-whey-2lb-creatina-monohidrato-300g': { r: 'Rinde 1 mes' },
-    'combo-proteina-creatina-ena': { r: 'Rinde 1 mes' },
-    '2-proteinas-body-advance-5p6oo': { r: 'Rinde 2 meses', cu: 2 },
+    'of-prot-crea': { ah: '$2.800', r: 'Rinde 1 mes' },
+    'of-prot-2crea': { ah: '$3.800', r: 'Creatina para 2½ meses' },
+    'of-2xprot-2xcrea': { ah: '$5.800', r: 'Rinde 2 meses' },
+    'of-prot-crea-mag': { ah: '$4.000', r: 'Rinde 1 mes' },
+    /* proteínas */
+    'combo-duo-whey-ena': { ah: '$14.900', r: 'Rinde 2 meses', cu: 2 },
+    'of-2xprot': { ah: '$3.900', r: 'Rinde 2 meses', cu: 2 },
+    'of-prot-mag': { ah: '$3.100', r: 'Rinde 1 mes' },
+    'combo-shaker-proteina-gold': { ah: '$1.100', r: 'Rinde 1 mes' },
+    /* creatinas */
+    '3-creatinas-one-fit-200g-pote-13lj4': { ah: '$9.200', r: 'Rinde 4 meses', cu: 3 },
+    'combo-2x-creatina-ena-monohidrato-300g': { ah: '$1.100', r: 'Rinde 4 meses', cu: 2 },
+    'of-crea-mag': { ah: '$2.000' },
+    /* otros */
+    'combo-performance': { ah: '$4.100' },
+    'combo-recuperacion-articular': { ah: '$1.700' },
+    /* hoy salen más caros que sueltos (10/12/2026): sin "Ahorrás" hasta que el dueño decida */
+    '2-proteinas-body-advance-5p6oo': { r: 'Rinde 2 meses' },
     '2-proteinas-body-advance-1-creatina-ena-1b76s': { r: 'Rinde 2 meses' },
-    'of-prot-crea-mag': { r: 'Rinde 1 mes' },
-    'of-2xprot-2xcrea': { r: 'Rinde 2 meses' }
+    '2-proteinas-body-advance-1-creatina-star-nutrition-doypack-1uhlp': { r: 'Rinde 2 meses' },
+    '3-creatinas-star-nutrition-300g-doypack-1v499': { r: 'Rinde 6 meses' }
   };
   function slugDe(card) {
     var a = card.querySelector('a[href*="/productos/"]'); if (!a) return '';
