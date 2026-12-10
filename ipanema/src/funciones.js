@@ -2,7 +2,7 @@
    Se carga desde un bloque de código del pie del borrador. Funciones:
    1) Carteles en combos (Ahorrás / Rinde / c/u / Envío gratis CABA)
    2) Reloj de despacho real en la franja negra de arriba (hora Argentina, corte 11:00 lun a vie)
-   3) Barra del dragón (envío gratis) + despacho dentro del carrito
+   3) (el carrito ahora vive en carrito.js)
    4) Solicitar stock por WhatsApp en la ficha cuando el sabor está agotado */
 (function () {
   if (window.__drkIpa) return; window.__drkIpa = 1;
@@ -20,27 +20,11 @@
     /* reloj en la franja */
     '.dkd-r{display:inline-flex;gap:3px;margin-left:8px;vertical-align:middle;font-variant-numeric:tabular-nums}',
     '.dkd-r b{background:#c9a227;color:#141414;border-radius:4px;padding:0 5px;font-weight:700}',
-    /* carrito */
-    '#dkg{margin:12px 0;padding:12px 14px 10px;border:1px solid #eee7dc;border-radius:12px;background:#fff;font-family:Inter,system-ui,sans-serif;color:#141414}',
-    '#dkg .dkg-t{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;color:#800020;font-size:15px;line-height:1.25}',
-    '#dkg .dkg-t b{color:#141414}',
-    '#dkg .dkg-z{position:relative;height:92px}',
-    '#dkg .dkg-tr{position:absolute;left:0;right:0;bottom:22px;height:26px;border:2px solid #800020;border-radius:13px;background:#fff;overflow:hidden}',
-    '#dkg .dkg-f{height:100%;width:0;background:linear-gradient(90deg,#5c0017,#800020 60%,#a3122f);transition:width .7s cubic-bezier(.2,.7,.2,1)}',
-    '#dkg.ok .dkg-f{background:linear-gradient(90deg,#1F6F3F,#36d36a)}#dkg.ok .dkg-tr{border-color:#1F6F3F}',
-    '#dkg .dkg-d{position:absolute;top:6px;left:0;transition:left .7s cubic-bezier(.2,.7,.2,1);pointer-events:none;animation:dkgFl 1.4s ease-in-out infinite}',
-    '#dkg .dkg-d span{display:block;width:110px;height:60px;background:url(' + CDN + 'dragon-sprite.webp) no-repeat 0 0/4620px 60px;animation:dkgV 1.4s steps(42) infinite}',
-    '#dkg .dkg-ll{position:absolute;left:0;right:0;bottom:46px;height:40px;opacity:0;transition:opacity .4s;pointer-events:none;background:url(' + CDN + 'llamas.webp) repeat-x 0 100%/auto 100%;transform-origin:50% 100%;animation:dkgLl .9s ease-in-out infinite}',
-    '#dkg.ok .dkg-ll{opacity:1}',
-    '#dkg .dkg-dp{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;border-top:1px dashed #e6e1da;margin-top:2px;padding-top:9px;font-size:13px;font-weight:600;text-align:center}',
-    '#dkg .dkg-dp b{background:#141414;color:#e3c562;border-radius:4px;padding:1px 6px;font-family:Oswald,sans-serif;font-variant-numeric:tabular-nums}',
-    '@keyframes dkgV{to{background-position:-4620px 0}}@keyframes dkgFl{0%,100%{translate:0 0}50%{translate:0 -4px}}@keyframes dkgLl{0%,100%{transform:scaleY(1)}35%{transform:scaleY(1.14)}70%{transform:scaleY(.94)}}',
-    '.cart-summary-free-shipping-bar{display:none!important}',
     /* solicitar stock */
     '.dks-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:14px 16px;border-radius:8px;background:#25D366;color:#fff!important;font-weight:700;font-size:15px;text-decoration:none;border:0;box-shadow:0 0 12px rgba(37,211,102,.35)}',
     '.dks-btn:hover{filter:brightness(1.05)}',
     '.dks-nota{margin:8px 0 14px;font-size:13px;color:#4a4540;text-align:center}',
-    '@media (prefers-reduced-motion:reduce){#dkg .dkg-d,#dkg .dkg-d span,#dkg .dkg-ll{animation:none}}'
+    ''
   ].join('');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -119,39 +103,6 @@
     });
   }
 
-  /* ---------- 3) Carrito: barra del dragón + despacho ---------- */
-  function subtotal() {
-    var el = document.querySelector('.js-subtotal-price[data-priceraw]');
-    if (el) { var raw = parseFloat(el.getAttribute('data-priceraw')); if (!isNaN(raw)) return raw / 100; }
-    var t = document.querySelector('.js-cart-total');
-    return t ? (num(t.textContent) || 0) : 0;
-  }
-  function barra() {
-    var list = document.querySelector('.js-ajax-cart-list'); if (!list) return;
-    var box = document.getElementById('dkg');
-    var sub = subtotal(), lleno = list.children.length > 0 && sub > 0;
-    if (!lleno) { if (box) box.style.display = 'none'; return; }
-    if (!box) {
-      box = document.createElement('div'); box.id = 'dkg';
-      box.innerHTML = '<div class="dkg-t" aria-live="polite"></div><div class="dkg-z" aria-hidden="true"><div class="dkg-ll"></div><div class="dkg-tr"><div class="dkg-f"></div></div><div class="dkg-d"><span></span></div></div><div class="dkg-dp"></div>';
-      list.parentNode.insertBefore(box, list.nextSibling);
-    }
-    box.style.display = '';
-    var meta = sub < GRATIS_CABA ? GRATIS_CABA : GRATIS_PAIS, pct = Math.min(100, sub / meta * 100), txt;
-    if (sub < GRATIS_CABA) txt = 'Te faltan <b>' + plata(GRATIS_CABA - sub) + '</b> para envío gratis en CABA';
-    else if (sub < GRATIS_PAIS) txt = '¡Ya tenés envío gratis en CABA! Te faltan <b>' + plata(GRATIS_PAIS - sub) + '</b> para todo el país';
-    else txt = '¡Tenés envío gratis a todo el país!';
-    box.classList.toggle('ok', sub >= GRATIS_PAIS);
-    pon(box.querySelector('.dkg-t'), txt);
-    box.querySelector('.dkg-f').style.width = pct + '%';
-    var w = box.querySelector('.dkg-z').clientWidth || 300;
-    box.querySelector('.dkg-d').style.left = Math.max(-18, Math.min(w - 92, w * pct / 100 - 86)) + 'px';
-    var x = despacho();
-    pon(box.querySelector('.dkg-dp'), x.hoy
-      ? 'Si comprás ahora, <span style="color:#1F6F3F">despachamos hoy</span> · cierra en <b>' + x.hh + ':' + x.mm + ':' + x.ss + '</b>'
-      : 'Si comprás ahora, despachamos <span style="color:#800020">' + x.prox + '</span>');
-  }
-
   /* ---------- 4) Solicitar stock ---------- */
   var WA = '<svg viewBox="0 0 24 24" fill="#fff" width="19" height="19" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.98-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.47c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.03s.87 2.35.99 2.51c.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>';
   function stock() {
@@ -180,9 +131,9 @@
     a.href = href;
   }
 
-  function todo() { try { carteles(); } catch (e) {} try { barra(); } catch (e) {} try { stock(); } catch (e) {} }
+  function todo() { try { carteles(); } catch (e) {} try { stock(); } catch (e) {} }
   todo(); pintarFranja();
-  setInterval(function () { try { pintarFranja(); } catch (e) {} try { barra(); } catch (e) {} }, 1000);
+  setInterval(function () { try { pintarFranja(); } catch (e) {} }, 1000);
   var pend = 0;
   new MutationObserver(function () { if (pend) return; pend = setTimeout(function () { pend = 0; todo(); }, 120); })
     .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled', 'value', 'class'] });
