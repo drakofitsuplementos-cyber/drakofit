@@ -90,6 +90,9 @@
     ['Ganadores de peso', 'ganadores-de-peso'], ['Colágenos', 'colagenos'], ['Magnesios', 'magnesios'], ['Vitaminas y minerales', 'vitaminas-y-minerales'],
     ['Omega 3', 'omega-3'], ['Energía y carbohidratos', 'energia-y-carbohidratos'], ['Salud y definición', 'salud-y-definicion'],
     ['Barritas proteicas', 'barritas-proteicas'], ['Accesorios', 'accesorios'], ['Combos y promos', 'combos-y-promos'], ['Optimum Nutrition', 'optimum-nutrition']];
+  var MEGA = [['Rendimiento', [['Proteínas', 'proteinas'], ['Creatinas', 'creatinas'], ['Pre-entrenos', 'pre-entrenos'], ['Aminoácidos', 'aminoacidos'], ['Ganadores de peso', 'ganadores-de-peso']]],
+    ['Salud y bienestar', [['Colágenos', 'colagenos'], ['Magnesios', 'magnesios'], ['Vitaminas y minerales', 'vitaminas-y-minerales'], ['Omega 3', 'omega-3'], ['Salud y definición', 'salud-y-definicion']]],
+    ['Más', [['Energía y carbohidratos', 'energia-y-carbohidratos'], ['Barritas proteicas', 'barritas-proteicas'], ['Accesorios', 'accesorios'], ['Optimum Nutrition', 'optimum-nutrition']]]];
   var MARCAS = [['ENA', 'ENA'], ['Star Nutrition', 'Star Nutrition'], ['Gold Nutrition', 'Gold Nutrition'], ['One Fit', 'One Fit'],
     ['Body Advance', 'Body Advance'], ['Gentech', 'Gentech'], ['Optimum Nutrition', 'Optimum'], ['BSN', 'BSN']];
   var OBJ = [['01', 'Ganar músculo', 'proteinas'], ['02', 'Fuerza y rendimiento', 'creatinas'], ['03', 'Energía para entrenar', 'pre-entrenos'],
@@ -158,6 +161,18 @@
     ' .dkh-dd a:hover{color:#800020!important}',
     ' .dkh-dd-cat{width:920px;max-width:92vw;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 24px;padding:22px 28px}',
     ' .dkh-dd-cat .dkh-todo{grid-column:1/-1;border:0;margin-top:8px;color:#800020!important;font-weight:600}',
+    ' .dkh-mega{width:1080px;max-width:96vw;grid-template-columns:repeat(3,minmax(0,1fr)) 250px;gap:4px 28px;padding:24px 28px 18px}',
+    ' .dkh-mt{display:block;font-family:' + F + ';font-weight:600;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#a8862a;margin:0 0 6px}',
+    ' .dkh-mp{grid-row:1/3;grid-column:4;display:flex;flex-direction:column;gap:10px}',
+    ' .dkh-dd .dkh-mcard{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;border:0;border-radius:14px;padding:16px;background:#141414;color:#fff!important}',
+    ' .dkh-dd .dkh-mcard2{background:#800020}',
+    ' .dkh-mcard span{font-size:12.5px;color:#e3c562}.dkh-mcard b{font-family:' + F + ';font-weight:600;font-size:22px;text-transform:uppercase;line-height:1.05}.dkh-mcard i{font-style:normal;font-size:13px;opacity:.85;margin-top:6px}',
+    ' .dkh-dd .dkh-mcard:hover{color:#fff!important;filter:brightness(1.12)}',
+    ' .dkh-mm{grid-column:1/4;margin-top:12px;padding-top:14px;border-top:1px solid #f0ece6}',
+    ' .dkh-mm div{display:flex;flex-wrap:wrap;gap:8px}',
+    ' .dkh-dd .dkh-mm a{border:1px solid #e6dfd5;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600}',
+    ' .dkh-dd .dkh-mm a:hover{border-color:#800020}',
+    ' .dkh-mega .dkh-todo{grid-column:1/-1}',
     ' .dkh-dd-mar{width:600px;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 28px;padding:20px 28px}',
     ' .dkh-dd-obj{width:760px;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:18px}',
     ' .dkh-dd-obj a{border:0;border-radius:14px;background:#141414;color:#fff!important;padding:14px 16px;flex-direction:column;align-items:flex-start;gap:2px}',
@@ -367,7 +382,12 @@
       '  <button type="button" data-dd="mar" aria-expanded="false">Marcas' + ic(P.abajo, 14, '#e3c562', 2.4) + '</button>' +
       '  <button type="button" data-dd="obj" aria-expanded="false">Objetivos' + ic(P.abajo, 14, '#e3c562', 2.4) + '</button>' +
       navLinks.map(function (l) { return '<a href="' + l[1] + '"' + (path === l[1] ? ' class="on"' : '') + '>' + l[0] + '</a>'; }).join('') +
-      '  <div class="dkh-dd dkh-dd-cat" data-ddp="cat">' + CATS.map(function (c) { return '<a href="/' + c[1] + '/">' + c[0] + ic(P.flecha, 14, '#c9a227', 2.2) + '</a>'; }).join('') + '<a class="dkh-todo" href="/productos/">Ver todos los productos →</a></div>' +
+      '  <div class="dkh-dd dkh-dd-cat dkh-mega" data-ddp="cat">' +
+      MEGA.map(function (g) { return '<div class="dkh-mc"><b class="dkh-mt">' + g[0] + '</b>' + g[1].map(function (c) { return '<a href="/' + c[1] + '/">' + c[0] + ic(P.flecha, 14, '#c9a227', 2.2) + '</a>'; }).join('') + '</div>'; }).join('') +
+      '<div class="dkh-mp"><a class="dkh-mcard" href="/combos-y-promos/"><span>Ahorrá llevando más</span><b>Combos y promos</b><i>Ver combos →</i></a>' +
+      '<a class="dkh-mcard dkh-mcard2" href="#test"><span>¿No sabés qué tomar?</span><b>Hacé el test</b><i>3 preguntas →</i></a></div>' +
+      '<div class="dkh-mm"><b class="dkh-mt">Marcas</b><div>' + MARCAS.map(function (m) { return '<a href="/search/?q=' + encodeURIComponent(m[1]) + '">' + m[0] + '</a>'; }).join('') + '</div></div>' +
+      '<a class="dkh-todo" href="/productos/">Ver todos los productos →</a></div>' +
       '  <div class="dkh-dd dkh-dd-mar" data-ddp="mar">' + MARCAS.map(function (m) { return '<a href="/search/?q=' + encodeURIComponent(m[1]) + '">' + m[0] + ic(P.flecha, 14, '#c9a227', 2.2) + '</a>'; }).join('') + '</div>' +
       '  <div class="dkh-dd dkh-dd-obj" data-ddp="obj">' + OBJ.map(function (o) { return '<a href="/' + o[2] + '/"><span>' + o[0] + '</span><b>' + o[1] + '</b></a>'; }).join('') + '</div>' +
       ' </nav>' +
@@ -1585,7 +1605,7 @@
    por el diseño, según la dirección:
    - /quienes-somos/          → historia, valores y contacto (fotos: se suman cuando el dueño las pase).
    - /preguntas-frecuentes/   → preguntas en acordeón + datos para Google (FAQPage).
-   - /solicitar-stock/        → armador del mensaje de WhatsApp (producto, sabor, cantidad).
+   - /solicitar-stock1/ (o /solicitar-stock/) → armador del mensaje de WhatsApp (producto, sabor, cantidad).
    Si la página no existe en el admin, no se ve nada (hay que crearla con ese título). */
 (function () {
   if (window.__drkPag) return; window.__drkPag = 1;
@@ -1698,7 +1718,7 @@
       ['¿Los productos son originales?', 'Sí, 100%. Trabajamos solo con marcas reconocidas y los productos llegan sellados de fábrica, con su lote y fecha de vencimiento.'],
       ['¿Cómo sé qué suplemento me conviene?', 'Podés hacer el <a href="/#test">test de 3 preguntas</a> o escribirnos por WhatsApp. Te recomendamos según tu objetivo, sin venderte de más. Ante cualquier duda de salud, consultá con un profesional.'],
       ['¿Cuántas porciones trae cada producto?', 'En cada ficha te mostramos cuántas porciones trae y cuánto te sale cada una, así comparás fácil.'],
-      ['¿Qué hago si el sabor que quiero está agotado?', 'Tocá "Solicitar stock" en el producto o entrá a <a href="/solicitar-stock/">Solicitar stock</a>. Te escribimos apenas vuelve.']
+      ['¿Qué hago si el sabor que quiero está agotado?', 'Tocá "Solicitar stock" en el producto o entrá a <a href="/solicitar-stock1/">Solicitar stock</a>. Te escribimos apenas vuelve.']
     ]],
     ['Cambios y devoluciones', [
       ['¿Puedo devolver un producto?', 'Sí. Tenés 10 días corridos desde que lo recibís para arrepentirte, con el producto sin usar y sellado. El costo de la devolución lo cubrimos nosotros. Más detalles en <a href="/politica-de-devolucion/">Política de devolución</a>.'],
@@ -1749,7 +1769,7 @@
     });
   }
 
-  var PAGS = { '/quienes-somos/': quienes, '/preguntas-frecuentes/': preguntas, '/solicitar-stock/': solicitar };
+  var PAGS = { '/quienes-somos/': quienes, '/preguntas-frecuentes/': preguntas, '/solicitar-stock/': solicitar, '/solicitar-stock1/': solicitar };
   var fn = PAGS[ruta]; if (!fn) return;
   function armar() {
     var box = document.querySelector('.section-main-page .page-content, .page-content.user-content'); if (!box || box.dataset.dkp) return !!box;

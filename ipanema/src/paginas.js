@@ -3,7 +3,7 @@
    por el diseño, según la dirección:
    - /quienes-somos/          → historia, valores y contacto (fotos: se suman cuando el dueño las pase).
    - /preguntas-frecuentes/   → preguntas en acordeón + datos para Google (FAQPage).
-   - /solicitar-stock/        → armador del mensaje de WhatsApp (producto, sabor, cantidad).
+   - /solicitar-stock1/ (o /solicitar-stock/) → armador del mensaje de WhatsApp (producto, sabor, cantidad).
    Si la página no existe en el admin, no se ve nada (hay que crearla con ese título). */
 (function () {
   if (window.__drkPag) return; window.__drkPag = 1;
@@ -116,7 +116,7 @@
       ['¿Los productos son originales?', 'Sí, 100%. Trabajamos solo con marcas reconocidas y los productos llegan sellados de fábrica, con su lote y fecha de vencimiento.'],
       ['¿Cómo sé qué suplemento me conviene?', 'Podés hacer el <a href="/#test">test de 3 preguntas</a> o escribirnos por WhatsApp. Te recomendamos según tu objetivo, sin venderte de más. Ante cualquier duda de salud, consultá con un profesional.'],
       ['¿Cuántas porciones trae cada producto?', 'En cada ficha te mostramos cuántas porciones trae y cuánto te sale cada una, así comparás fácil.'],
-      ['¿Qué hago si el sabor que quiero está agotado?', 'Tocá "Solicitar stock" en el producto o entrá a <a href="/solicitar-stock/">Solicitar stock</a>. Te escribimos apenas vuelve.']
+      ['¿Qué hago si el sabor que quiero está agotado?', 'Tocá "Solicitar stock" en el producto o entrá a <a href="/solicitar-stock1/">Solicitar stock</a>. Te escribimos apenas vuelve.']
     ]],
     ['Cambios y devoluciones', [
       ['¿Puedo devolver un producto?', 'Sí. Tenés 10 días corridos desde que lo recibís para arrepentirte, con el producto sin usar y sellado. El costo de la devolución lo cubrimos nosotros. Más detalles en <a href="/politica-de-devolucion/">Política de devolución</a>.'],
@@ -167,7 +167,7 @@
     });
   }
 
-  var PAGS = { '/quienes-somos/': quienes, '/preguntas-frecuentes/': preguntas, '/solicitar-stock/': solicitar };
+  var PAGS = { '/quienes-somos/': quienes, '/preguntas-frecuentes/': preguntas, '/solicitar-stock/': solicitar, '/solicitar-stock1/': solicitar };
   var fn = PAGS[ruta]; if (!fn) return;
   function armar() {
     var box = document.querySelector('.section-main-page .page-content, .page-content.user-content'); if (!box || box.dataset.dkp) return !!box;
