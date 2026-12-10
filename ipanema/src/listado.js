@@ -34,6 +34,7 @@
   function armar() {
     var row = document.querySelector('.page-header-title-row'); if (!row || document.getElementById('dkl-ch')) return;
     if (!document.querySelector('.js-category-controls, .js-product-table, .js-product-container')) return;
+    if (document.querySelector('.section-main-page, .section-main-blog, .section-main-blog-post, .section-main-contact')) return;
     var aqui = location.pathname.replace(/\/page\/\d+\/?$/, '/');
     var ch = document.createElement('nav'); ch.id = 'dkl-ch'; ch.setAttribute('aria-label', 'Categorías');
     ch.innerHTML = CATS.map(function (c) {
