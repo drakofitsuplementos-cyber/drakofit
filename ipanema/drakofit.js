@@ -1063,6 +1063,8 @@
     '#dkfp .dkfp-tab>div{padding:9px 12px;font-size:13px}',
     '#dkfp .dkfp-tab .dkfp-lt{color:#1f6f3f!important}#dkfp .dkfp-tab .dkfp-lc{color:#800020!important}',
     '#dkfp .dkfp-mp{color:#6b665f}',
+    '#dkfp .dkf-por{margin-top:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:#4a4540;padding:8px 12px;background:#f6f4f1;border-radius:10px}',
+    '#dkfp .dkf-por b{color:#141414}#dkfp .dkf-por span{color:#8a847c}',
     SP + ' .product-free-shipping,' + SP + ' .product-price-without-taxes,' + SP + ' .js-price-without-taxes-container{display:none!important}',
     /* sabores */
     SP + ' .js-product-variants-group{display:grid;grid-template-columns:1fr 1fr;gap:8px}',
@@ -1259,6 +1261,36 @@
     };
   }
 
+
+  /* Porciones por envase: [porciones, gramos por porción]. Fuente: etiqueta / nuestra ficha /
+     Proteviking y Recoleta al Fallo (10/12/2026). Si no está acá, no se muestra nada. */
+  var POR = {
+    'ena-whey-protein-truemade-2lb': [30, 31], 'ena-whey-protein-truemade-1lb': [14, 31],
+    'ena-isoprot-2lb-1hl7t': [28, 32],
+    'star-nutrition-just-whey-2lb-1ke13': [30, 30],
+    'star-nutrition-platinum-whey-protein-1kg-doypack': [33, 30], 'star-nutrition-whey-protein-platinum-1kg-pote': [33, 30],
+    'star-nutrition-platinum-whey-protein-3kg': [100, 30], 'star-whey-protein-isolate-2lb': [30, 30],
+    'gold-100-whey-protein-2lbs-1or33': [26, 35],
+    'body-advance-whey-protein-2lb': [22, 40], 'body-advance-whey-protein-2lb-doypack-1wi5n': [22, 40],
+    'ena-creatina-150grs-11gpe': [30, 5], 'ena-creatina-doypack-300g': [60, 5], 'ena-creatina-1kg-14hrj': [200, 5],
+    'ena-creatina-monodosis-15-sobres-1w458': [15, 5],
+    'star-nutrition-creatina-150g': [30, 5], 'star-nutrition-creatina-monohidratada-300g-doypack': [60, 5],
+    'star-nutrition-creatina-monohidratada-300g-pote': [60, 5], 'star-nutrition-creatina-500grs-1ozci': [100, 5],
+    'star-nutrition-creatina-1kg': [200, 5],
+    'gold-nutrition-creatina-300g-doypack': [60, 5], 'gold-creatina-monohydrate-1kg-1dmls': [200, 5],
+    'one-fit-creatina-200g-vsn6v': [40, 5], 'one-fit-creatina-500g': [100, 5],
+    'body-advance-creatina-doypack-300g-j8ebd': [60, 5], 'gentech-creatina-doypack-250g-1svau': [50, 5],
+    'bsn-creatina-309g-1h485': [60, 5], 'optimum-nutrition-creatina-monohidrato-300g': [60, 5]
+  };
+  function porcion() {
+    var d = POR[slug()], box = document.getElementById('dkfp'); if (!d || !box) return;
+    var big = box.querySelector('.dkfp-big'), pr = big ? num(big.textContent) : 0; if (!pr) return;
+    var el = box.querySelector('.dkf-por');
+    if (!el) { el = document.createElement('div'); el.className = 'dkf-por'; box.appendChild(el); }
+    var h = 'Te sale <b>' + plata(pr / d[0]) + '</b> por porción <span>· ' + d[0] + (d[1] === 5 && d[0] === 15 ? ' sobres' : ' porciones de ' + d[1] + ' g') + '</span>';
+    if (el._h !== h) { el._h = h; el.innerHTML = h; }
+  }
+
   function pintar(sp) {
     /* % OFF y sabor sobre la foto */
     var of = sp.querySelector('.product-price-main .js-offer-percentage'), off = sp.querySelector('.dkf-off2');
@@ -1294,6 +1326,7 @@
         var jj = lt.querySelector('.lt-j'); if (jj._h !== h) { jj._h = h; jj.innerHTML = h; }
       }
     }
+    porcion();
     aclarar(sp);
   }
 
