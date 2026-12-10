@@ -558,8 +558,8 @@
       }
       var box = document.createElement('div'); box.id = 'dkfp';
       box.innerHTML = '<div class="dkfp-top"><span class="dkfp-big"></span><span class="dkfp-con">con transferencia</span><s></s><span class="dkfp-off"></span></div>' +
-        '<div class="dkfp-tab"><div><span>' + ic(P.banco, 17, '#1f6f3f', 2) + 'Transferencia <b style="color:#1f6f3f">-15%</b></span><span><b class="dkfp-t"></b> · <span class="dkfp-ah"></span></span></div>' +
-        '<div><span>' + ic(P.tarjeta, 17, '#4a4540', 2) + 'Tarjeta</span><span><b class="dkfp-l"></b> · <span class="dkfp-c"></span></span></div></div>' +
+        '<div class="dkfp-tab"><div><span class="dkfp-lt">' + ic(P.banco, 15, '#1f6f3f', 2) + 'Transferencia · 15% OFF</span><span><b class="dkfp-t"></b> · <span class="dkfp-ah"></span></span></div>' +
+        '<div><span class="dkfp-lc">' + ic(P.tarjeta, 15, '#800020', 2) + 'Tarjeta</span><span><b class="dkfp-l"></b> · <span class="dkfp-c"></span></span></div></div>' +
         '<button type="button" class="dkfp-mp">Ver todos los medios de pago</button>';
       pc.parentNode.insertBefore(box, pc);
       box.querySelector('.dkfp-mp').onclick = function () { var c = sp.querySelector('.js-product-payments-container'); if (c) c.click(); };
@@ -568,7 +568,7 @@
       var act = sp.querySelector('.product-actions');
       if (act) {
         var ya = document.createElement('button'); ya.type = 'button'; ya.className = 'dkf-ya';
-        ya.innerHTML = ic('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', 22, '#e3c562', 2) + '<span><b>Comprar ahora</b><small>Lo sumamos al carrito y vas directo a finalizar la compra</small></span>' + ic(P.flecha, 16, '#e3c562', 2.4);
+        ya.innerHTML = '<i>' + ic('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', 16, '#e3c562', 2) + '</i>' + '<span><b>Comprar ahora</b><small>Directo al pago, sin pasar por el carrito</small></span>' + ic(P.flecha, 18, '#141414', 2.4);
         act.parentNode.insertBefore(ya, act.nextSibling);
         ya.onclick = function () {
           var b = sp.querySelector('.product-actions input.js-addtocart'); if (!b || b.disabled) return;

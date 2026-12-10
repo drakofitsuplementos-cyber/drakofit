@@ -575,8 +575,8 @@
       }
       var box = document.createElement('div'); box.id = 'dkfp';
       box.innerHTML = '<div class="dkfp-top"><span class="dkfp-big"></span><span class="dkfp-con">con transferencia</span><s></s><span class="dkfp-off"></span></div>' +
-        '<div class="dkfp-tab"><div><span>' + ic(P.banco, 17, '#1f6f3f', 2) + 'Transferencia <b style="color:#1f6f3f">-15%</b></span><span><b class="dkfp-t"></b> · <span class="dkfp-ah"></span></span></div>' +
-        '<div><span>' + ic(P.tarjeta, 17, '#4a4540', 2) + 'Tarjeta</span><span><b class="dkfp-l"></b> · <span class="dkfp-c"></span></span></div></div>' +
+        '<div class="dkfp-tab"><div><span class="dkfp-lt">' + ic(P.banco, 15, '#1f6f3f', 2) + 'Transferencia · 15% OFF</span><span><b class="dkfp-t"></b> · <span class="dkfp-ah"></span></span></div>' +
+        '<div><span class="dkfp-lc">' + ic(P.tarjeta, 15, '#800020', 2) + 'Tarjeta</span><span><b class="dkfp-l"></b> · <span class="dkfp-c"></span></span></div></div>' +
         '<button type="button" class="dkfp-mp">Ver todos los medios de pago</button>';
       pc.parentNode.insertBefore(box, pc);
       box.querySelector('.dkfp-mp').onclick = function () { var c = sp.querySelector('.js-product-payments-container'); if (c) c.click(); };
@@ -585,7 +585,7 @@
       var act = sp.querySelector('.product-actions');
       if (act) {
         var ya = document.createElement('button'); ya.type = 'button'; ya.className = 'dkf-ya';
-        ya.innerHTML = ic('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', 22, '#e3c562', 2) + '<span><b>Comprar ahora</b><small>Lo sumamos al carrito y vas directo a finalizar la compra</small></span>' + ic(P.flecha, 16, '#e3c562', 2.4);
+        ya.innerHTML = '<i>' + ic('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', 16, '#e3c562', 2) + '</i>' + '<span><b>Comprar ahora</b><small>Directo al pago, sin pasar por el carrito</small></span>' + ic(P.flecha, 18, '#141414', 2.4);
         act.parentNode.insertBefore(ya, act.nextSibling);
         ya.onclick = function () {
           var b = sp.querySelector('.product-actions input.js-addtocart'); if (!b || b.disabled) return;
@@ -717,7 +717,7 @@
     M + ' .cart-item-info-container,' + M + ' .cart-item-product-info,' + M + ' .cart-item-totals-container{display:contents}',
     M + ' .cart-item-image-container{grid-area:img;width:76px;height:92px;border:1px solid #ece6df;border-radius:10px;background:#fff;overflow:hidden;margin:0;padding:0}',
     M + ' .cart-item-image-container a{display:block;width:100%;height:100%}',
-    M + ' .cart-item-image{width:100%!important;height:100%!important;object-fit:contain;max-width:none}',
+    M + ' .cart-item-image{display:block;width:auto!important;height:100%!important;margin:0 auto;max-width:none;clip-path:inset(3% 4.4%);scale:1.06}',
     M + ' .cart-item-name-container{grid-area:nom;min-width:0;margin:0;padding:0}',
     M + ' .cart-item-name{display:block;font-size:14px;font-weight:600;line-height:1.3;color:#141414;text-decoration:none}',
     M + ' .cart-item-variant{display:block;margin-top:2px;font-size:12.5px;color:#6b665f}',
@@ -963,6 +963,294 @@
   }
   ciclo();
   setInterval(ciclo, 500);
+})();
+
+/* Drakofit · ficha de producto como el diseño (tablero: M-Ficha / Web-ficha / Cel-ficha).
+   Se suma a lo que ya arma diseno.js (marca, caja de precios, Comprar ahora, ¿Dudas?, barra fija):
+   - Foto en caja gris con % OFF, chip del sabor elegido y sellos abajo (se tapa el marco bordó de las fotos).
+   - Estrellas y opiniones reales de resenas.json (las mismas que usa la tienda publicada).
+   - Sabores en grilla con color, el elegido en negro y los agotados tachados con "AVISAME".
+   - Cantidad negra + Agregar bordó + Comprar ahora dorado.
+   - Calculá tu envío en tarjeta, ¿Dudas? gris, "Llevá también" (primer producto parecido).
+   - La descripción (que está armada en negro) se muestra en claro, como el resto del diseño. */
+(function () {
+  if (window.__drkFi) return; window.__drkFi = 1;
+  var RES = 'https://raw.githubusercontent.com/drakofitsuplementos-cyber/drakofit/main/resenas.json';
+  var F = 'Oswald,"Arial Narrow",sans-serif', I = 'Inter,Arial,sans-serif';
+  var SP = '#single-product';
+  var COL = [[/choco|cacao|brownie/i, '#5a3a22'], [/vainill/i, '#efe2b0'], [/frutill|strawberr/i, '#d9425b'], [/frutos rojos|berr|cereza/i, '#9b1b30'],
+    [/dulce de leche|caramel|toffee/i, '#c8955f'], [/lim[oó]n|lemon/i, '#f2dc6b'], [/banana/i, '#f3d55b'], [/cookie|galle/i, '#8b6b4f'],
+    [/naranja|orange|mango|durazno/i, '#f29a3a'], [/uva|grape|acai/i, '#6b2d6b'], [/manzana|apple|verde/i, '#8cc152'], [/coco/i, '#efe9dc'],
+    [/caf[eé]|capuch|moka/i, '#6f4e37'], [/sand[ií]a|watermelon|tutti|frambu/i, '#e8506a'], [/blue|azul/i, '#3a6fd8']];
+  function color(t) { for (var i = 0; i < COL.length; i++) if (COL[i][0].test(t)) return COL[i][1]; return '#d9d2c8'; }
+
+  var css = [
+    /* foto en caja gris */
+    SP + ' .product-images-slider{position:relative;background:#f6f4f1;border-radius:16px;overflow:hidden;padding-bottom:34px}',
+    SP + ' .js-product-slide,' + SP + ' .product-slide-link{background:#f6f4f1;overflow:hidden}',
+    SP + ' .js-product-slide-img{mix-blend-mode:multiply;clip-path:inset(3.2% 4.6%);scale:1.04}',
+    SP + ' .js-product-slider-pagination{display:none!important}',
+    SP + ' .product-thumb{background:#f6f4f1;border-radius:10px;overflow:hidden;border:1.5px solid transparent!important}',
+    SP + ' .product-thumb img{mix-blend-mode:multiply;clip-path:inset(3.2% 4.6%);scale:1.08}',
+    SP + ' .product-thumb.selected{border-color:#141414!important}',
+    '.dkf-off2{position:absolute;z-index:3;left:14px;top:14px;background:#800020;color:#fff;font-family:' + F + ';font-weight:600;font-size:15px;letter-spacing:.3px;padding:3px 9px;border-radius:4px;pointer-events:none}',
+    '.dkf-sab{position:absolute;z-index:3;right:14px;top:14px;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #ece6df;border-radius:999px;padding:5px 12px 5px 8px;font-family:' + I + ';font-size:12.5px;font-weight:600;color:#141414;pointer-events:none}',
+    '.dkf-sab i,.dkf-dot{flex:none;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}',
+    SP + ' .product-images-slider .dkf-sellos{position:absolute;z-index:3;left:0;right:0;bottom:8px;margin:0;padding:0;background:none;justify-content:center;gap:4px 12px;font-size:11.5px;font-weight:500;color:#6b665f}',
+    SP + ' .product-images-slider .dkf-sellos span{color:#6b665f}',
+    SP + ' .product-labels .js-stock-label-private{display:none!important}',
+    /* título, marca, estrellas */
+    SP + ' .dkf-marca{color:#a8841f!important;letter-spacing:.18em!important;font-size:12.5px!important}',
+    '.dkf-est{display:flex;align-items:center;gap:6px;margin:-4px 0 8px;font-family:' + I + ';font-size:13px;color:#6b665f}',
+    '.dkf-est b{color:#c9a227;letter-spacing:1px;font-size:14px}.dkf-est a{color:#6b665f;text-decoration:underline}',
+    /* precios */
+    '#dkfp .dkfp-big{color:#800020!important;font-size:40px!important}',
+    '#dkfp .dkfp-con{color:#1f6f3f}#dkfp s{color:#a39d95}',
+    '#dkfp .dkfp-off{display:none!important}',
+    '#dkfp .dkfp-tab{border-color:#ece6df;border-radius:10px}',
+    '#dkfp .dkfp-tab>div:first-child{background:#f3faf5}',
+    '#dkfp .dkfp-tab>div{padding:9px 12px;font-size:13px}',
+    '#dkfp .dkfp-tab .dkfp-lt{color:#1f6f3f!important}#dkfp .dkfp-tab .dkfp-lc{color:#800020!important}',
+    '#dkfp .dkfp-mp{color:#6b665f}',
+    SP + ' .product-free-shipping,' + SP + ' .product-price-without-taxes,' + SP + ' .js-price-without-taxes-container{display:none!important}',
+    /* sabores */
+    SP + ' .js-product-variants-group{display:grid;grid-template-columns:1fr 1fr;gap:8px}',
+    SP + ' .js-product-variants-group>.form-label{grid-column:1/-1;display:flex;align-items:center;gap:4px;margin:12px 0 2px!important;font-size:14px;color:#141414}',
+    SP + ' .js-product-variants-group>.form-label strong{font-weight:700}',
+    '.dkf-st{margin-left:auto;font-size:13px;font-weight:700;color:#1f6f3f}.dkf-st.no{color:#800020}',
+    SP + ' .js-variant-button.btn-variant{display:flex!important;align-items:center;justify-content:flex-start;gap:10px;height:46px;margin:0!important;padding:0 12px!important;border-radius:10px!important;border:1px solid #ddd5cc!important;background:#fff!important;color:#141414!important;box-shadow:none!important;font-size:14px!important;font-weight:600;text-align:left;white-space:nowrap;overflow:hidden}',
+    SP + ' .js-variant-button.btn-variant::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:var(--dkc,#d9d2c8);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}',
+    SP + ' .js-variant-button.btn-variant.selected{background:#141414!important;border-color:#141414!important;color:#fff!important}',
+    SP + ' .js-variant-button.btn-variant-no-stock{color:#a39d95!important;background:#fff!important;border-style:solid!important}',
+    SP + ' .js-variant-button.btn-variant-no-stock .btn-variant-content{text-decoration:line-through;overflow:hidden;text-overflow:ellipsis}',
+    SP + ' .js-variant-button.btn-variant-no-stock::after{content:"AVISAME"!important;position:static!important;transform:none!important;background:none!important;width:auto!important;height:auto!important;border:0!important;margin-left:auto!important;font-size:9.5px!important;font-weight:800!important;letter-spacing:.3px;color:#800020!important;opacity:1!important}',
+    SP + ' .js-variant-button.btn-variant-no-stock.selected{background:#f6f4f1!important;color:#6b665f!important;border-color:#141414!important}',
+    SP + ' .product-stock-alert{font-size:12.5px;color:#800020;margin:8px 0 0}',
+    /* cantidad + agregar */
+    SP + ' .product-actions{display:grid!important;grid-template-columns:122px 1fr!important;gap:10px!important;margin-top:14px!important}',
+    SP + ' .product-actions .form-quantity{background:#141414!important;border:0!important;border-radius:10px!important;height:52px;color:#fff}',
+    SP + ' .product-actions .form-quantity *{color:#fff!important;fill:#fff}',
+    SP + ' .product-actions .form-quantity input{background:transparent!important;border:0!important;font-weight:700;font-size:16px}',
+    SP + ' .product-actions input.js-addtocart{border-radius:10px!important;font-size:17px!important;letter-spacing:.8px!important;white-space:nowrap;padding:0 8px!important;box-shadow:0 6px 16px rgba(128,0,32,.22)}',
+    /* comprar ahora dorado */
+    SP + ' .dkf-ya{background:#c9a227!important;border:0!important;color:#141414!important;border-radius:10px!important;padding:10px 14px!important}',
+    SP + ' .dkf-ya:hover{background:#b8922a!important}',
+    SP + ' .dkf-ya>i{flex:none;width:30px;height:30px;border-radius:50%;background:#141414;display:grid;place-items:center}',
+    SP + ' .dkf-ya b{font-size:18px!important}',
+    SP + ' .dkf-ya small{color:#3d3626!important;font-size:12px!important}',
+    /* calcular envío en tarjeta */
+    SP + ' .product-shipping-wrapper{width:auto!important;max-width:none!important;margin:14px 0 0;padding:14px;border:1px solid #ece6df;border-radius:12px;background:#fff}',
+    '.dkf-eh{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-family:' + I + ';font-size:14px;font-weight:700;color:#141414}',
+    SP + ' .product-shipping-wrapper .js-shipping-calculator-form .form-label{display:none}',
+    SP + ' .product-shipping-wrapper .input-append{display:flex;gap:8px}',
+    SP + ' .product-shipping-wrapper .js-shipping-input{flex:1;min-width:0;height:46px;box-sizing:border-box;padding:0 12px;border:1px solid #ddd5cc;border-radius:8px;font-size:15px;background:#fff}',
+    SP + ' .product-shipping-wrapper .js-calculate-shipping{height:46px;padding:0 18px;border:0!important;border-radius:8px!important;background:#141414!important;color:#fff!important;font-weight:700;position:static;text-transform:none;letter-spacing:0}',
+    SP + ' .product-shipping-wrapper .js-calculate-shipping:hover{background:#800020!important}',
+    SP + ' .product-shipping-wrapper a.btn-link{font-size:12px;color:#6b665f}',
+    SP + ' .product-shipping-wrapper .form-swap{height:auto!important;min-height:0!important}',
+    SP + ' .product-shipping-wrapper .form-swap.with-form .form-swap-input,' + SP + ' .product-shipping-wrapper .form-swap:not(.with-form) .form-swap-value{position:relative!important}',
+    /* dudas gris */
+    SP + ' .dkf-dud{background:#f6f4f1!important;border-radius:12px!important;margin:12px 0 14px!important}',
+    SP + ' .dkf-dud em{color:#141414!important}',
+    /* llevá también */
+    '#dkf-lt{margin:6px 0 18px;padding:16px;border:1px solid #ece6df;border-radius:14px;background:#fff;font-family:' + I + '}',
+    '#dkf-lt h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:' + F + ';font-size:15px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#a8841f}',
+    '#dkf-lt h3:before{content:"";width:18px;height:2px;background:#c9a227}',
+    '#dkf-lt .lt-r{display:flex;gap:12px;align-items:center}',
+    '#dkf-lt .lt-i{flex:none;width:70px;height:70px;border-radius:10px;background:#f6f4f1;overflow:hidden;display:grid;place-items:center}',
+    '#dkf-lt .lt-i img{width:auto;height:auto;max-width:100%;max-height:100%;mix-blend-mode:multiply;clip-path:inset(3% 4.4%);scale:1.06}',
+    '#dkf-lt .lt-t{flex:1;min-width:0}',
+    '#dkf-lt .lt-t a{display:block;font-size:14px;font-weight:700;color:#141414;text-decoration:none;line-height:1.3}',
+    '#dkf-lt .lt-t span{display:block;margin-top:3px;font-size:13px;color:#1f6f3f}#dkf-lt .lt-t span b{color:#800020;font-size:14px}',
+    '#dkf-lt .lt-b{display:block;width:100%;margin-top:12px;height:44px;border:1.5px solid #141414;border-radius:10px;background:#fff;font-family:' + I + ';font-size:14px;font-weight:700;color:#141414;cursor:pointer}',
+    '#dkf-lt .lt-b:hover{background:#141414;color:#fff}',
+    '#dkf-lt .lt-j{margin-top:10px;font-size:12.5px;color:#4a4540}',
+    /* opiniones */
+    '#dkf-op{margin:8px 0 26px;font-family:' + I + '}',
+    '#dkf-op .op-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}',
+    '#dkf-op h2{margin:0;font-family:' + F + ';font-size:22px;font-weight:600;text-transform:uppercase;color:#141414}',
+    '#dkf-op .op-h span{font-size:12.5px;color:#6b665f}#dkf-op .op-h b{color:#c9a227;letter-spacing:1px}',
+    '#dkf-op .op-r{padding:12px 14px;margin-bottom:8px;border-radius:12px;background:#f6f4f1}',
+    '#dkf-op .op-r p{margin:0 0 6px;font-size:14px;line-height:1.45;color:#141414}',
+    '#dkf-op .op-r small{font-size:12px;color:#8a847c}#dkf-op .op-r small b{color:#141414}#dkf-op .op-r small em{font-style:normal;color:#1f6f3f}',
+    '#dkf-op .op-m{display:inline-block;margin-top:4px;padding:0;border:0;background:none;font-size:13px;font-weight:600;color:#800020;text-decoration:underline;cursor:pointer}',
+    /* descripción en claro */
+    SP + ' .js-product-description>div:first-child{border:0!important;border-radius:0!important;box-shadow:none!important}',
+    '@media (max-width:767px){' + SP + ' .js-product-description [style*="padding:"]{padding-left:0!important;padding-right:0!important}' +
+      SP + ' .js-product-description [style*="background:#14"],' + SP + ' .js-product-description [style*="background:#15"]{padding-left:14px!important;padding-right:14px!important}}',
+    /* barra fija */
+    '#dkfb .dkfb-p b{color:#800020!important}#dkfb .dkfb-p small{color:#1f6f3f!important;font-weight:600}',
+    '#dkfb button{border-radius:10px!important;flex:1;max-width:240px}#dkfb a{border-radius:10px!important}',
+    /* compu */
+    '@media (min-width:768px){' + SP + ' .js-product-variants-group{display:flex;flex-wrap:wrap}' +
+      SP + ' .product-images-slider .swiper-wrapper{grid-template-columns:repeat(4,1fr)!important;gap:8px!important}' +
+      SP + ' .product-images-slider .js-product-slide:first-child{grid-column:1/-1!important}' +
+      SP + ' .product-images-slider .js-product-slide:not(:first-child),' + SP + ' .product-images-slider .js-product-slide:not(:first-child) .product-slide-link{border-radius:10px}' +
+      SP + ' .js-product-variants-group>.form-label{flex-basis:100%}' +
+      SP + ' .js-variant-button.btn-variant{width:auto}' +
+      '#dkfp .dkfp-tab{display:grid;grid-template-columns:1fr 1fr}#dkfp .dkfp-tab>div{flex-direction:column;align-items:flex-start;gap:2px}' +
+      '#dkfp .dkfp-tab>div+div{border-top:0;border-left:1px solid #ece6df}#dkfp .dkfp-tab span:last-child{text-align:left}}'
+  ].join('');
+  var st = document.createElement('style'); st.id = 'dk-fi-css'; st.textContent = css; document.head.appendChild(st);
+
+  function num(t) { var l = (t || '').replace(/[^\d.,]/g, '').replace(/\./g, '').replace(',', '.'); var n = parseFloat(l); return isNaN(n) ? 0 : n; }
+  function plata(n) { return '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; }
+  function ic(d, w, col, sw) { return '<svg width="' + w + '" height="' + w + '" viewBox="0 0 24 24" fill="none" stroke="' + col + '" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+  function slug() { var m = location.pathname.match(/\/productos\/([^/?#]+)/); return m ? m[1] : ''; }
+
+  /* reseñas */
+  var RV = null, pidiendo = false;
+  function reseñas(cb) {
+    if (RV) return cb(RV); if (pidiendo) return; pidiendo = true;
+    fetch(RES, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { RV = j || {}; cb(RV); }).catch(function () { RV = {}; });
+  }
+  function estrellas(n) { var r = Math.round(n); return '★★★★★'.slice(0, r) + '☆☆☆☆☆'.slice(0, 5 - r); }
+  function opiniones(sp) {
+    reseñas(function (all) {
+      var r = all[slug()]; if (!r || !r.cnt || sp.querySelector('.dkf-est')) return;
+      var prom = (+r.prom || 5).toFixed(1).replace('.', ',');
+      var h1 = sp.querySelector('.js-product-name');
+      if (h1) {
+        var e = document.createElement('div'); e.className = 'dkf-est';
+        e.innerHTML = '<b aria-hidden="true">' + estrellas(+r.prom || 5) + '</b><span>' + prom + ' ·</span><a href="#dkf-op">' + r.cnt + ' opiniones</a>';
+        h1.parentNode.insertBefore(e, h1.nextSibling);
+      }
+      var desc = sp.querySelector('#ns-block-description, .product-info-description');
+      if (desc && !document.getElementById('dkf-op')) {
+        var o = document.createElement('section'); o.id = 'dkf-op';
+        var revs = (r.reviews || []).slice(0, 12);
+        o.innerHTML = '<div class="op-h"><h2>Opiniones</h2><span><b aria-hidden="true">' + estrellas(+r.prom || 5) + '</b> ' + prom + ' · ' + r.cnt + '</span></div>' +
+          revs.map(function (v, i) {
+            return '<div class="op-r"' + (i > 2 ? ' hidden' : '') + '><p>“' + esc(v.t) + '”</p><small><b>' + esc(v.n) + '</b> · ' + esc(v.d) + ' · <em>Compra verificada</em></small></div>';
+          }).join('') + (revs.length > 3 ? '<button type="button" class="op-m">Ver más opiniones</button>' : '');
+        desc.parentNode.insertBefore(o, desc);
+        var mb = o.querySelector('.op-m');
+        if (mb) mb.onclick = function () { o.querySelectorAll('.op-r[hidden]').forEach(function (x) { x.hidden = false; }); mb.remove(); };
+      }
+    });
+  }
+
+  /* descripción oscura → clara (solo cambia colores, no el texto) */
+  var MAPA = [
+    [/background:\s*radial-gradient\([^;]*\)/gi, 'background:#fff'],
+    [/background:\s*linear-gradient\(90deg,\s*#d4a[^;]*\)/gi, 'background:#c9a227'],
+    [/background:\s*#(0f0f0f|0c0c0c|0d0d0d|111111?|101010)\b/gi, 'background:#fff'],
+    [/background:\s*#(141414|151515|161616|181818|1a1a1a)\b/gi, 'background:#f6f4f1'],
+    [/border(-top|-bottom|-left|-right)?:\s*1px solid #(2a2a2a|262626|222222|222|333333|333|1f1f1f|2b2b2b|303030|1c1c1c)\b/gi, 'border$1:1px solid #ece6df'],
+    [/color:\s*#(fff|ffffff)\b/gi, 'color:#141414'],
+    [/color:\s*#(c7c7c7|b5b5b5|cfcfcf|c2c2c2|cccccc?|d0d0d0|bdbdbd|e0e0e0|dddddd?)\b/gi, 'color:#4a4540'],
+    [/color:\s*#(9a9a9a|8a8a8a|6f6f6f|777777?|999999?|888888?)\b/gi, 'color:#6b665f']
+  ];
+  function aclarar(sp) {
+    var d = sp.querySelector('.js-product-description'); if (!d || d.dataset.dkl) return;
+    d.dataset.dkl = 1;
+    d.querySelectorAll('[style]').forEach(function (e) {
+      var s = e.getAttribute('style'), o = s;
+      var bordo = /background:\s*#800020/i.test(s);
+      MAPA.forEach(function (m) { if (!(bordo && /color/.test(m[1]) && m[1].indexOf('background') < 0)) s = s.replace(m[0], m[1]); });
+      /* números de "Cómo tomarlo": círculo negro con número blanco, como el diseño */
+      if (/border-radius:\s*50%/.test(s) && /background:\s*#800020/i.test(s)) s = s.replace(/background:\s*#800020/i, 'background:#141414').replace(/color:\s*#d4af37/i, 'color:#fff');
+      if (s !== o) e.setAttribute('style', s);
+    });
+  }
+
+  function armar(sp) {
+    sp.dataset.dkfi = 1;
+    var gal = sp.querySelector('.product-images-slider');
+    if (gal) {
+      var off = document.createElement('span'); off.className = 'dkf-off2'; off.style.display = 'none'; gal.appendChild(off);
+      var sab = document.createElement('span'); sab.className = 'dkf-sab'; sab.style.display = 'none'; sab.innerHTML = '<i></i><span></span>'; gal.appendChild(sab);
+    }
+    var sh = sp.querySelector('.product-shipping-wrapper');
+    if (sh && !sh.querySelector('.dkf-eh')) {
+      var h = document.createElement('div'); h.className = 'dkf-eh';
+      h.innerHTML = ic('<path d="M1 6h13v10H1z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="5.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>', 20, '#800020') + 'Calculá tu envío';
+      sh.insertBefore(h, sh.firstChild);
+      var cp = ''; try { cp = localStorage.getItem('dkCP') || ''; } catch (e) { }
+      var inp = sh.querySelector('.js-shipping-input'); if (inp && cp && !inp.value) inp.value = cp;
+    }
+    opiniones(sp);
+  }
+
+  /* "Llevá también": el primer producto parecido que tenga precio */
+  function llevá(sp) {
+    if (document.getElementById('dkf-lt')) return;
+    var du = sp.querySelector('.dkf-dud'), sh = sp.querySelector('.product-shipping-wrapper');
+    var ref = sh || du; if (!ref) return;
+    var me = slug(), card = null, cands = [];
+    document.querySelectorAll('.js-item-product, .js-product-container.product-item').forEach(function (c) {
+      if (sp.contains(c)) return;
+      var a = c.querySelector('a[href*="/productos/"]'); if (!a || a.getAttribute('href').indexOf(me) >= 0) return;
+      if (c.querySelector('.js-payment-discount-price-product, .js-price-display')) cands.push(c);
+    });
+    /* que combine: con proteína sugerimos creatina y al revés */
+    var tit = ((sp.querySelector('.js-product-name') || {}).textContent || '') + ' ' + me;
+    var busco = /prote|whey/i.test(tit) ? /creatin/i : /creatin/i.test(tit) ? /prote|whey/i : null;
+    if (busco) cands.forEach(function (c) { if (!card && busco.test(c.textContent)) card = c; });
+    card = card || cands[0];
+    if (!card) return;
+    var a = card.querySelector('a[href*="/productos/"]'), img = card.querySelector('img');
+    var nom = (card.querySelector('.js-item-name, .product-item-name') || a).textContent.trim();
+    var tr = card.querySelector('.js-payment-discount-price-product'), lp = card.querySelector('.js-price-display');
+    var precio = tr ? num(tr.textContent) : (lp ? num(lp.textContent) * 0.85 : 0); if (!precio) return;
+    var src = img ? (img.getAttribute('data-srcset') || img.getAttribute('srcset') || img.currentSrc || img.src || '') : '';
+    src = src.split(',').pop().trim().split(' ')[0] || (img && img.src) || '';
+    var box = document.createElement('section'); box.id = 'dkf-lt';
+    box.innerHTML = '<h3>Llevá también</h3><div class="lt-r"><span class="lt-i">' + (src ? '<img src="' + esc(src) + '" alt="">' : '') + '</span>' +
+      '<div class="lt-t"><a href="' + esc(a.getAttribute('href')) + '">' + esc(nom) + '</a><span><b>' + plata(precio) + '</b> con transferencia</span></div></div>' +
+      '<button type="button" class="lt-b">+ Sumar al pedido</button><div class="lt-j"></div>';
+    (du || ref).parentNode.insertBefore(box, (du || ref).nextSibling);
+    box._precio = precio;
+    box.querySelector('.lt-b').onclick = function () {
+      var b = card.querySelector('.js-quickshop-modal-open, input.js-addtocart, .js-addtocart:not(.js-addtocart-placeholder)');
+      if (b) b.click(); else location.href = a.getAttribute('href');
+    };
+  }
+
+  function pintar(sp) {
+    /* % OFF y sabor sobre la foto */
+    var of = sp.querySelector('.product-price-main .js-offer-percentage'), off = sp.querySelector('.dkf-off2');
+    if (off) { var o = of ? parseInt(of.textContent, 10) : 0; off.style.display = o > 0 ? '' : 'none'; var tx = o + '% OFF'; if (off.textContent !== tx) off.textContent = tx; }
+    var sel = sp.querySelector('.js-variant-button.selected .btn-variant-content'), sab = sp.querySelector('.dkf-sab');
+    if (sab) {
+      var nombre = sel ? sel.textContent.trim() : '';
+      sab.style.display = nombre ? '' : 'none';
+      if (nombre && sab.lastChild.textContent !== nombre) { sab.lastChild.textContent = nombre; sab.firstChild.style.background = color(nombre); }
+    }
+    /* sellos adentro de la caja gris */
+    var se = sp.querySelector('.dkf-sellos'), gal = sp.querySelector('.product-images-slider');
+    if (se && gal && se.parentNode !== gal) gal.appendChild(se);
+    /* sabores con su color + En stock */
+    sp.querySelectorAll('.js-variant-button').forEach(function (b) {
+      if (b.dataset.dkc) return; var t = b.textContent.trim(); b.dataset.dkc = 1; b.style.setProperty('--dkc', color(t));
+    });
+    var lab = sp.querySelector('.js-product-variants-group>.form-label');
+    if (lab) {
+      var stx = lab.querySelector('.dkf-st');
+      if (!stx) { stx = document.createElement('span'); stx.className = 'dkf-st'; lab.appendChild(stx); }
+      var add = sp.querySelector('.product-actions input.js-addtocart'), sin = !add || add.disabled || /sin stock/i.test(add.value || '');
+      var t2 = sin ? 'Sin stock' : 'En stock';
+      if (stx.textContent !== t2) stx.textContent = t2; stx.classList.toggle('no', sin);
+    }
+    /* llevá también: juntos */
+    var lt = document.getElementById('dkf-lt');
+    if (lt) {
+      var big = document.querySelector('#dkfp .dkfp-big'), yo = big ? num(big.textContent) : 0;
+      if (yo) {
+        var j = yo + lt._precio, falta = 80000 - j;
+        var h = 'Juntos: <b>' + plata(j) + '</b> con transferencia · ' + (falta > 0 ? 'te faltan ' + plata(falta) + ' para el envío gratis en CABA' : '¡envío gratis en CABA!');
+        var jj = lt.querySelector('.lt-j'); if (jj._h !== h) { jj._h = h; jj.innerHTML = h; }
+      }
+    }
+    aclarar(sp);
+  }
+
+  function ciclo() {
+    var sp = document.querySelector(SP); if (!sp || !sp.querySelector('.js-product-name')) return;
+    try { if (!sp.dataset.dkfi) armar(sp); llevá(sp); pintar(sp); } catch (e) { }
+  }
+  ciclo(); setInterval(ciclo, 700);
 })();
 
 /* Drakofit · script propio del borrador Ipanema (NO es el de la tienda publicada).
