@@ -11,7 +11,7 @@ respaldos, datos a confirmar) y valen también acá.
 - Vista previa: pedir la URL con la herramienta de preview del tema y pasársela al dueño después de cada cambio.
 - No está "forkeado": solo se pueden editar `templates/**` y `config/settings_data.json`.
   Para elementos nuevos (barras, carteles, widgets) usar la sección `custom` con un bloque `code`.
-- Hay una actualización del tema disponible (v1 → v2): consultarlo con el dueño antes de hacerla.
+- Actualización v1 → v2: el dueño dijo que sí (10/12/2026). No hay herramienta para aplicarla: la aplica el dueño desde el admin. Respaldo completo de `templates/` y `config/settings_data.json` en `tema/` (las de cuenta son de fábrica). Después de actualizar: revisar el borrador con Playwright.
 - **Nunca publicar el tema**: lo publica el dueño desde el admin cuando lo apruebe.
 
 ## Carpeta `tema/`
@@ -28,6 +28,8 @@ Flujo para cada cambio:
 El `drakofit.js` de la raíz está hecho para el HTML de Toluca y **no** se carga en este borrador.
 Lo de Ipanema vive en:
 - `ipanema/bloques/*.html`: secciones nuevas del inicio (portada rotativa, objetivos, reseñas de Google, retiro).
+- `ipanema/src/paginas.js`: Quiénes somos, Preguntas frecuentes (FAQPage para Google) y Solicitar stock (`/solicitar-stock1/`) con diseño. "Preguntas frecuentes" hay que crearla en el admin (Páginas) para que exista `/preguntas-frecuentes/`.
+- `ipanema/bloques/marcas.html`: carrusel de logos clickeable (logos en `prediseno/assets/marcas/`).
 - `ipanema/src/funciones.js`: carteles de combos, reloj de despacho en la franja, barra del dragón en el carrito, Solicitar stock.
 - `herramientas/armar-ipanema.py` junta todo en `ipanema/drakofit.js` (no editarlo a mano).
 
