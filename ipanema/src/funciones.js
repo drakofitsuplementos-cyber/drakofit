@@ -126,18 +126,28 @@
 
   /* ---------- 4) Solicitar stock ---------- */
   var WA = '<svg viewBox="0 0 24 24" fill="#fff" width="19" height="19" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.98-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.47c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.03s.87 2.35.99 2.51c.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>';
+  /* Solicitar stock: en la ficha y en la ventanita "Agregar al carrito" de los listados */
   function stock() {
-    var form = document.querySelector('form.js-product-form'); if (!form) return;
-    var btn = form.querySelector('.js-addtocart'); if (!btn) return;
+    document.querySelectorAll('#single-product form.js-product-form, #quickshop-modal form.js-product-form').forEach(stock1);
+  }
+  var ultimo = '';
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('.js-quickshop-modal-open'); if (!t) return;
+    var c = t.closest('.js-item-product'), l = c && c.querySelector('a[href*="/productos/"]'); ultimo = l ? l.href : '';
+  }, true);
+  function stock1(form) {
+    var btn = form.querySelector('input.js-addtocart:not(.js-addtocart-placeholder), button.js-addtocart:not(.js-addtocart-placeholder)') || form.querySelector('.js-addtocart'); if (!btn) return;
     var sin = btn.disabled || btn.classList.contains('nostock') || /sin stock/i.test(btn.value || btn.textContent || '');
     var a = form.querySelector('.dks-btn'), nota = form.querySelector('.dks-nota');
     if (!sin) { if (a) a.remove(); if (nota) nota.remove(); return; }
-    var nombre = (document.querySelector('.js-product-name') || {}).textContent || document.title;
+    var qs = form.closest('#quickshop-modal');
+    var nombre = ((qs ? qs.querySelector('.js-item-name, .js-quickshop-modal-title, h2, h3') : document.querySelector('.js-product-name')) || {}).textContent || document.title;
+    var link = qs ? ((qs.querySelector('a[href*="/productos/"]') || {}).href || ultimo) : location.href;
     var vars = [].map.call(form.querySelectorAll('select.js-variation-option'), function (s) {
-      var lab = form.querySelector('label[for="' + s.id + '"]'); return (lab ? lab.textContent.trim() + ': ' : '') + s.value;
+      var lab = form.querySelector('label[for="' + s.id + '"]'); return (lab ? lab.textContent.replace(/:.*$/, '').trim() + ': ' : '') + s.value;
     }).join(' / ');
     var cant = (form.querySelector('input[name="quantity"]') || {}).value || '1';
-    var msg = 'Hola! Quería consultar stock de: ' + nombre.trim() + (vars ? ' / ' + vars : '') + ' / Cantidad: ' + cant + ' / ' + location.href.split('?')[0];
+    var msg = 'Hola! Quería consultar stock de: ' + nombre.trim() + (vars ? ' / ' + vars : '') + ' / Cantidad: ' + cant + (link ? ' / ' + link.split('?')[0] : '');
     var href = 'https://wa.me/' + WSP + '?text=' + encodeURIComponent(msg);
     if (!a) {
       a = document.createElement('a'); a.className = 'dks-btn'; a.target = '_blank'; a.rel = 'noopener';

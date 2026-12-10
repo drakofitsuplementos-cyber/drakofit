@@ -28,6 +28,9 @@
     SP + ' .product-thumb.selected{border-color:#141414!important}',
     '.dkf-off2{position:absolute;z-index:3;left:14px;top:14px;background:#800020;color:#fff;font-family:' + F + ';font-weight:600;font-size:15px;letter-spacing:.3px;padding:3px 9px;border-radius:4px;pointer-events:none}',
     '.dkf-sab{position:absolute;z-index:3;right:14px;top:14px;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #ece6df;border-radius:999px;padding:5px 12px 5px 8px;font-family:' + I + ';font-size:12.5px;font-weight:600;color:#141414;pointer-events:none}',
+    '.dkf-sab{max-width:calc(100% - 28px);box-sizing:border-box}.dkf-sab span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    SP + ' .js-product-variants-group.dkf-larga{grid-template-columns:1fr}',
+    SP + ' .js-product-variants-group.dkf-larga .btn-variant-content{overflow:hidden;text-overflow:ellipsis}',
     '.dkf-sab i,.dkf-dot{flex:none;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}',
     SP + ' .product-images-slider .dkf-sellos{position:absolute;z-index:3;left:0;right:0;bottom:8px;margin:0;padding:0;background:none;justify-content:center;gap:4px 12px;font-size:11.5px;font-weight:500;color:#6b665f}',
     SP + ' .product-images-slider .dkf-sellos span{color:#6b665f}',
@@ -47,6 +50,8 @@
     '#dkfp .dkfp-mp{color:#6b665f}',
     '#dkfp .dkf-por{margin-top:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:#4a4540;padding:8px 12px;background:#f6f4f1;border-radius:10px}',
     '#dkfp .dkf-por b{color:#141414}#dkfp .dkf-por span{color:#8a847c}',
+    '#dkfp .dkf-env{margin-top:8px;display:flex;align-items:center;gap:8px;font-size:13px;color:#4a4540;line-height:1.35}',
+    '#dkfp .dkf-env svg{flex:none}#dkfp .dkf-env b{color:#141414}#dkfp .dkf-env.ok b{color:#1f6f3f}#dkfp .dkf-env span{color:#8a847c}',
     SP + ' .product-free-shipping,' + SP + ' .product-price-without-taxes,' + SP + ' .js-price-without-taxes-container{display:none!important}',
     /* sabores */
     SP + ' .js-product-variants-group{display:grid;grid-template-columns:1fr 1fr;gap:8px}',
@@ -274,15 +279,37 @@
     if (el._h !== h) { el._h = h; el.innerHTML = h; }
   }
 
+  /* envío gratis con este producto solo (mismo tope y misma zona que el carrito: precio de lista) */
+  function envio(sp) {
+    var box = document.getElementById('dkfp'); if (!box) return;
+    var pe = sp.querySelector('.js-price-display'), pr = pe ? num(pe.textContent) : 0; if (!pr) return;
+    var z = 'caba'; try { var zz = localStorage.getItem('dkZona'), cp = +localStorage.getItem('dkCP'); z = zz === 'pais' || zz === 'caba' ? zz : (cp && !(cp >= 1000 && cp <= 1499) ? 'pais' : 'caba'); } catch (e) { }
+    var tope = z === 'pais' ? 140000 : 80000, donde = z === 'pais' ? 'a todo el país' : 'en CABA', falta = tope - pr;
+    var el = box.querySelector('.dkf-env');
+    if (!el) { el = document.createElement('div'); el.className = 'dkf-env'; var po = box.querySelector('.dkf-por'); box.insertBefore(el, po ? po.nextSibling : null); }
+    var cam = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>';
+    var h = cam + (falta > 0
+      ? '<div>Te faltan <b>' + plata(falta) + '</b> para el envío gratis ' + donde + ' <span>· desde ' + plata(tope) + '</span></div>'
+      : '<div><b>Con este producto tenés envío gratis ' + donde + '</b></div>');
+    el.classList.toggle('ok', falta <= 0);
+    if (el._h !== h) { el._h = h; el.innerHTML = h; }
+  }
+
   function pintar(sp) {
     /* % OFF y sabor sobre la foto */
     var of = sp.querySelector('.product-price-main .js-offer-percentage'), off = sp.querySelector('.dkf-off2');
     if (off) { var o = of ? parseInt(of.textContent, 10) : 0; off.style.display = o > 0 ? '' : 'none'; var tx = o + '% OFF'; if (off.textContent !== tx) off.textContent = tx; }
-    var sel = sp.querySelector('.js-variant-button.selected .btn-variant-content'), sab = sp.querySelector('.dkf-sab');
+    /* puede haber 1, 2 o 3 grupos de variantes (combos: Proteína / Proteína 2 / Creatina) */
+    var grupos = sp.querySelectorAll('.js-product-variants-group'), sels = [];
+    grupos.forEach(function (g) {
+      var s1 = g.querySelector('.js-variant-button.selected .btn-variant-content'); if (s1) sels.push(s1.textContent.trim());
+      if (!g.dataset.dkl) { g.dataset.dkl = 1; var lg = 0; g.querySelectorAll('.btn-variant-content').forEach(function (c) { lg = Math.max(lg, c.textContent.trim().length); }); if (lg > 17) g.classList.add('dkf-larga'); }
+    });
+    var sab = sp.querySelector('.dkf-sab');
     if (sab) {
-      var nombre = sel ? sel.textContent.trim() : '';
+      var nombre = sels.join(' + ');
       sab.style.display = nombre ? '' : 'none';
-      if (nombre && sab.lastChild.textContent !== nombre) { sab.lastChild.textContent = nombre; sab.firstChild.style.background = color(nombre); }
+      if (nombre && sab.lastChild.textContent !== nombre) { sab.lastChild.textContent = nombre; sab.firstChild.style.background = color(sels[0]); }
     }
     /* sellos adentro de la caja gris */
     var se = sp.querySelector('.dkf-sellos'), gal = sp.querySelector('.product-images-slider');
@@ -310,6 +337,7 @@
       }
     }
     porcion();
+    envio(sp);
     aclarar(sp);
   }
 
