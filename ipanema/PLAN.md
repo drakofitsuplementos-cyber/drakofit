@@ -61,7 +61,7 @@ Prioridad media
 8. ✅ Franja "5 estrellas" + tarjetas "Compró: producto" con reseñas reales de `resenas.json` (`C-Opiniones`). Hecho 09/12/2026.
 9. Marcas oficiales (logos) — al publicar, junto con Instagram.
 10. Bloque Instagram con reels — al publicar: lo trae el tema con el token de Instagram.
-11. Seguí tu pedido, Preguntas frecuentes. (La página 404 se sacó del plan a pedido del dueño, 09/12/2026.)
+11. Seguí tu pedido, Preguntas frecuentes, Quiénes somos, Solicitar stock: el dueño quiere verlas en detalle, con muy buen diseño (10/12/2026). (La página 404 se sacó del plan a pedido del dueño, 09/12/2026.)
 
 Prioridad baja
 12. Guías / blog (sirve también para SEO).
@@ -78,7 +78,7 @@ Prioridad baja
 6. "Quedan pocas unidades" solo con stock real (nada de contadores inventados).
 7. Pedido de opinión después de la compra para sumar reseñas verificadas.
 8. ✅ Precio por porción en la ficha (32 productos). Hecho 10/12/2026.
-9. Test "¿Qué suplemento me conviene?" que termina en WhatsApp — refuerza que asesoramos.
+9. ✅ Test "¿Qué suplemento me conviene?" (10/12/2026): tarjeta en el inicio debajo de Objetivos o link `#test`; 3 preguntas → 2 productos (precio en vivo) + WhatsApp. `ipanema/src/test.js`.
 10. Recompra: aviso cuando se le está por terminar el producto (evaluar app de suscripción de Tienda Nube).
 11. Captura de contacto suave (newsletter / primera compra), sin pop-ups invasivos.
 12. Checkout: colores de marca, mensaje en "compra confirmada", campos mínimos.
