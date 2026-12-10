@@ -67,6 +67,7 @@ Salir del modo prueba: `?drk=normal`.
 - Mantenerlo simple: el dueño pasa captura o texto de reseñas nuevas → se agregan **arriba** de
   `reviews` en `resenas-google.json` con `n` (nombre), `s` (estrellas), `f` (fecha AAAA-MM-DD), `t` (texto textual).
 - Actualizar `total`, `promedio_real` y `actualizado`. Nunca inventar ni editar reseñas.
+- Forma rápida (10/12/2026): Firecrawl → proveedor `firecrawl-maps`, `businesses/reviews` con `feature_id` `0x95bccb8b55883675:0x2f7669e842ffe7f0`, `sort: newest`, `count: 60`, `language: es` (10 créditos). Agregar solo las que tienen texto y no están; `total` sale de `businesses/search`. Después copiar el archivo también a `main` (la web lo lee de ahí).
 
 ## Identidad visual
 
