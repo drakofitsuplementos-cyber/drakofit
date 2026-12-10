@@ -83,6 +83,11 @@ Salir del modo prueba: `?drk=normal`.
 - **Horario del local:** lunes a viernes 9:00–17:30 · sábados y domingos 9:00–20:00
   (confirmado 03/12/2026; es el de las historias de Instagram). El borrador Ipanema todavía dice otra cosa.
 
+## Aviso de recompra (10/12/2026)
+
+- Tarea programada diaria 8:43 (hora AR) `trig_011dkTYhRG6Ka4pjnuxpyF7w`: lee pedidos pagados, calcula a quién le quedan ~5 días de proteína/creatina y manda un mail a drakofitsuplementos@gmail.com con botón de WhatsApp por cliente. Si no hay nadie, no manda nada.
+- Necesita los conectores Tienda Nube y Gmail en la tarea (se agregan desde claude.ai, en las tareas programadas). Los datos de clientes van solo en el mail, nunca al repo.
+
 ## Fuera de alcance
 
 - El repo `drakofit-bot` (bot de WhatsApp) **no** se integra ni se toca.
