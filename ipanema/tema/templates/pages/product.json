@@ -1,1 +1,295 @@
-{"sections": {"main_product": {"type": "main-product", "settings": {"section_width": "full"}, "blocks": {"product_media": {"type": "product-media", "settings": {"show_thumbnails": true, "thumbnail_position": "left", "format": "grid", "columns": "1_and_2", "gap": 8}}, "product_info": {"type": "product-info", "settings": {"gap": 40, "vertical_padding": 8, "horizontal_padding": 0}, "blocks": {"description": {"type": "description", "settings": {"show_title": true, "show_social": true}}, "purchase_info": {"type": "purchase-info", "settings": {"icon_size": 24, "title_size": "paragraph", "description_size": "paragraph_small", "gap": 24}, "blocks": {"icon_returns": {"type": "icon-text-item", "settings": {"icon": "returns", "title": "Cambios y devoluciones", "description": "Si hay un problema con tu pedido, escribinos y lo resolvemos."}}, "icon_security": {"type": "icon-text-item", "settings": {"icon": "security", "title": "Compra segura", "description": "Productos 100% originales y tus datos protegidos."}}}, "block_order": ["icon_returns", "icon_security"]}}, "block_order": ["description", "purchase_info"]}}, "block_order": ["product_media", "product_info"]}, "product_description": {"type": "product-description", "disabled": true, "settings": {"show_title": true, "show_social": true, "section_width": "page", "vertical_padding": 8, "horizontal_padding": 0}}, "complementary_products": {"type": "related-products", "settings": {"products_source": "complementary", "section_width": "page", "gap": 32, "vertical_padding": 0, "horizontal_padding": 0}, "blocks": {"complementary_heading": {"type": "heading", "settings": {"title": "t:defaults.complementary_products.heading", "size": "h2"}}, "complementary_products_block": {"type": "product-recommendations", "settings": {"columns": "4", "columns_mobile": "2"}}}, "block_order": ["complementary_heading", "complementary_products_block"]}, "alternative_products": {"type": "related-products", "settings": {"products_source": "alternative", "section_width": "page", "gap": 32, "vertical_padding": 0, "horizontal_padding": 0}, "blocks": {"alternative_heading": {"type": "heading", "settings": {"title": "t:defaults.alternative_products.heading", "size": "h2"}}, "alternative_products_block": {"type": "product-recommendations", "settings": {"columns": "4", "columns_mobile": "2"}}}, "block_order": ["alternative_heading", "alternative_products_block"]}}, "order": ["main_product", "product_description", "complementary_products", "alternative_products"]}
+{
+  "sections": {
+    "main_product": {
+      "type": "main-product",
+      "blocks": {
+        "product_media": {
+          "type": "product-media",
+          "settings": {
+            "show_thumbnails": true,
+            "thumbnail_position": "left",
+            "format": "grid",
+            "columns": "1_and_2",
+            "gap": 8
+          }
+        },
+        "product_info": {
+          "type": "product-info",
+          "settings": {
+            "gap": 24,
+            "vertical_padding": 8,
+            "horizontal_padding": 0
+          },
+          "blocks": {
+            "product_header": {
+              "type": "product-header",
+              "blocks": {
+                "product_sold_count": {
+                  "type": "product-sold-count",
+                  "settings": {},
+                  "disabled": true
+                },
+                "product_sku": {
+                  "type": "product-sku",
+                  "disabled": true,
+                  "settings": {}
+                },
+                "product_name": {
+                  "type": "product-name",
+                  "settings": {}
+                }
+              },
+              "block_order": [
+                "product_sold_count",
+                "product_sku",
+                "product_name"
+              ]
+            },
+            "product_prices": {
+              "type": "product-prices",
+              "blocks": {
+                "product_price": {
+                  "type": "product-price",
+                  "settings": {}
+                },
+                "product_payment_methods": {
+                  "type": "product-payment-methods",
+                  "settings": {}
+                },
+                "product_discounts": {
+                  "type": "product-discounts"
+                }
+              },
+              "block_order": [
+                "product_price",
+                "product_payment_methods",
+                "product_discounts"
+              ]
+            },
+            "product_purchase_form": {
+              "type": "product-form",
+              "blocks": {
+                "product_variants": {
+                  "type": "product-variants",
+                  "settings": {}
+                },
+                "product_stock_alert": {
+                  "type": "product-stock-alert",
+                  "settings": {
+                    "latest_products_available": 5,
+                    "last_product_text": "t:defaults.last_product_text"
+                  }
+                },
+                "product_buy_button": {
+                  "type": "product-buy-button",
+                  "settings": {
+                    "show_quantity_field": true
+                  }
+                },
+                "product_shipping_calculator": {
+                  "type": "product-shipping-calculator"
+                }
+              },
+              "block_order": [
+                "product_variants",
+                "product_stock_alert",
+                "product_buy_button",
+                "product_shipping_calculator"
+              ]
+            },
+            "product_details": {
+              "type": "product-details",
+              "settings": {
+                "gap": 32,
+                "vertical_padding": 8
+              },
+              "blocks": {
+                "description": {
+                  "type": "description",
+                  "settings": {
+                    "show_title": true,
+                    "show_social": true
+                  }
+                },
+                "purchase_info": {
+                  "type": "purchase-info",
+                  "settings": {
+                    "icon_size": 24,
+                    "title_size": "paragraph",
+                    "description_size": "paragraph_small",
+                    "gap": 24
+                  },
+                  "blocks": {
+                    "icon_returns": {
+                      "type": "icon-text-item",
+                      "settings": {
+                        "icon": "returns",
+                        "title": "Cambios y devoluciones",
+                        "description": "Si hay un problema con tu pedido, escribinos y lo resolvemos."
+                      }
+                    },
+                    "icon_security": {
+                      "type": "icon-text-item",
+                      "settings": {
+                        "icon": "security",
+                        "title": "Compra segura",
+                        "description": "Productos 100% originales y tus datos protegidos."
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "icon_returns",
+                    "icon_security"
+                  ]
+                }
+              },
+              "block_order": [
+                "description",
+                "purchase_info"
+              ]
+            }
+          },
+          "block_order": [
+            "product_header",
+            "product_prices",
+            "product_purchase_form",
+            "product_details"
+          ]
+        }
+      },
+      "block_order": [
+        "product_media",
+        "product_info"
+      ],
+      "settings": {
+        "section_width": "full"
+      }
+    },
+    "buy_together": {
+      "type": "buy-together",
+      "settings": {
+        "section_width": "page",
+        "gap": 32,
+        "vertical_padding": 32,
+        "horizontal_padding": 32
+      },
+      "blocks": {
+        "buy_together_heading": {
+          "type": "heading",
+          "settings": {
+            "title": "t:defaults.buy_together.heading",
+            "size": "h3"
+          }
+        },
+        "buy_together_form": {
+          "type": "buy-together-form",
+          "blocks": {
+            "buy_together_button": {
+              "type": "buy-together-button",
+              "settings": {
+                "variant": "primary"
+              }
+            }
+          },
+          "block_order": [
+            "buy_together_button"
+          ]
+        }
+      },
+      "block_order": [
+        "buy_together_heading",
+        "buy_together_form"
+      ]
+    },
+    "complementary_products": {
+      "type": "related-products",
+      "settings": {
+        "_custom_name": "t:names.complementary",
+        "products_source": "complementary",
+        "section_width": "page",
+        "gap": 32,
+        "vertical_padding": 0,
+        "horizontal_padding": 0
+      },
+      "blocks": {
+        "complementary_heading": {
+          "type": "heading",
+          "settings": {
+            "title": "t:defaults.complementary_products.heading",
+            "size": "h2"
+          }
+        },
+        "complementary_products_block": {
+          "type": "product-recommendations",
+          "settings": {
+            "columns": "4",
+            "columns_mobile": "2"
+          }
+        }
+      },
+      "block_order": [
+        "complementary_heading",
+        "complementary_products_block"
+      ]
+    },
+    "alternative_products": {
+      "type": "related-products",
+      "settings": {
+        "_custom_name": "t:names.alternative",
+        "products_source": "alternative",
+        "section_width": "page",
+        "gap": 32,
+        "vertical_padding": 0,
+        "horizontal_padding": 0
+      },
+      "blocks": {
+        "alternative_heading": {
+          "type": "heading",
+          "settings": {
+            "title": "t:defaults.alternative_products.heading",
+            "size": "h2"
+          }
+        },
+        "alternative_products_block": {
+          "type": "product-recommendations",
+          "settings": {
+            "columns": "4",
+            "columns_mobile": "2"
+          }
+        }
+      },
+      "block_order": [
+        "alternative_heading",
+        "alternative_products_block"
+      ]
+    },
+    "product_details": {
+      "type": "product-details",
+      "disabled": true,
+      "settings": {
+        "section_width": "page",
+        "vertical_padding": 8,
+        "horizontal_padding": 0
+      },
+      "blocks": {
+        "description": {
+          "type": "description",
+          "settings": {
+            "show_title": true,
+            "show_social": true
+          }
+        }
+      },
+      "block_order": [
+        "description"
+      ]
+    }
+  },
+  "order": [
+    "main_product",
+    "product_details",
+    "buy_together",
+    "complementary_products",
+    "alternative_products"
+  ]
+}

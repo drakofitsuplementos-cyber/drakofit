@@ -1600,7 +1600,8 @@
   var n = 0, iv = setInterval(function () { tarjeta(); if (++n > 20 || document.getElementById('dkt-card')) clearInterval(iv); }, 500);
 })();
 
-/* Drakofit · páginas de contenido con diseño propio (Quiénes somos, Preguntas frecuentes, Solicitar stock).
+/* Drakofit · páginas de contenido con diseño propio (Quiénes somos, Preguntas frecuentes, Solicitar stock,
+   Política de devolución: /politica-de-devolucion/, mismo contenido que la página del admin con los plazos completos).
    Tienda Nube arma estas páginas desde el admin (Páginas). Acá se reemplaza el contenido de la página
    por el diseño, según la dirección:
    - /quienes-somos/          → historia, valores y contacto (fotos: se suman cuando el dueño las pase).
@@ -1671,6 +1672,16 @@
     '.dkp-form input:focus,.dkp-form select:focus{outline:2px solid #c9a227;outline-offset:1px}',
     '.dkp-row{display:grid;grid-template-columns:1fr 110px;gap:10px}',
     '.dkp-nota{font-size:12.5px;color:#8a847c;text-align:center;margin:4px 0 0}',
+    /* política de devolución */
+    '.dkp-ok{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}',
+    '.dkp-ok li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:#3d3934}',
+    '.dkp-ok li svg{flex:none;margin-top:3px}',
+    '.dkp-card h3{margin-bottom:4px}',
+    '.dkp-v{grid-template-columns:1fr!important;margin:10px 0 0}.dkp-v .dkp-paso{background:#fff}',
+    '.dkp-dark{background:#141414}.dkp-dark p,.dkp-dark li{color:#e9e4dc!important}.dkp-dark b{color:#fff}.dkp-dark li svg{stroke:#E3C562}',
+    '.dkp-ley{display:inline-block;margin-top:14px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#E3C562}',
+    '.dkp-hora{display:flex;gap:12px;align-items:center;background:#141414;color:#fff;border-radius:12px;padding:14px 16px;margin:0 0 12px;font-size:15px}',
+    '.dkp-hora svg{flex:none}.dkp-hora b{color:#E3C562}',
     '@media (min-width:768px){.dkp-g{grid-template-columns:repeat(3,1fr)}.dkp-duo{grid-template-columns:1fr 1fr}.dkp-hero{padding:44px 40px}.dkp-hero h2{font-size:44px}' +
       '.dkp-cta{flex-direction:row}.dkp-cta .dkp-btn{flex:1}.dkp-pasos{grid-template-columns:repeat(3,1fr)}.dkp-tabs{margin:16px 0 4px;padding:0;flex-wrap:wrap}.dkp-nums b{font-size:32px}}'
   ].join('');
@@ -1769,7 +1780,42 @@
     });
   }
 
-  var PAGS = { '/quienes-somos/': quienes, '/preguntas-frecuentes/': preguntas, '/solicitar-stock/': solicitar, '/solicitar-stock1/': solicitar };
+  /* ---------- POLÍTICA DE DEVOLUCIÓN ---------- */
+  function politica() {
+    var ok = ic('<path d="M20 6L9 17l-5-5"/>', 16, '#800020', 2.5);
+    function li(t) { return '<li>' + ok + '<span>' + t + '</span></li>'; }
+    return '<div class="dkp"><div class="dkp-hero"><span class="dkp-kick">Compra protegida</span><h2>Cambios y devoluciones</h2>' +
+      '<p>Queremos que compres tranquilo. Estas son nuestras reglas, claras y sin letra chica.</p></div>' +
+      '<div class="dkp-nums"><div><b>48 hs</b><span>para avisar fallas</span></div><div><b>10 días</b><span>para arrepentirte</span></div><div><b>$0</b><span>de envío si es error nuestro</span></div></div>' +
+      '<h2>Garantía en tus productos</h2>' +
+      '<p>Si tu producto llega con una <b>falla de fábrica</b>, el <b>envase dañado</b> o con <b>faltantes</b>, podés pedir el cambio o la devolución.</p>' +
+      '<div class="dkp-duo"><div class="dkp-card"><h3>Para que podamos aceptarlo</h3><ul class="dkp-ok">' +
+      li('El producto debe estar <b>sin usar</b>.') + li('Con su <b>envase original sellado</b>, sin aberturas ni signos de manipulación.') + li('Nos mandás <b>fotos o videos</b> del estado del producto.') + '</ul></div>' +
+      '<div class="dkp-card"><h3>Cómo lo resolvemos</h3><div class="dkp-pasos dkp-v">' +
+      '<div class="dkp-paso"><b>1</b>Escribinos dentro de las 48 hs (2 días hábiles) de recibido el pedido.</div>' +
+      '<div class="dkp-paso"><b>2</b>Coordinamos el retiro o la devolución del producto.</div>' +
+      '<div class="dkp-paso"><b>3</b>Verificamos su estado y te reintegramos por el mismo medio de pago.</div></div></div></div>' +
+      '<p style="margin-top:14px">El <b>costo de envío</b> del cambio o la devolución lo <b>cubre Drakofit</b> cuando la falla es de origen o un error nuestro.</p>' +
+      '<h2>Derecho de arrepentimiento</h2>' +
+      '<div class="dkp-card dkp-dark"><p>Por ley, tenés <b>10 días corridos</b> desde que recibís el pedido para arrepentirte de tu compra online, <b>sin tener que dar explicaciones</b>.</p><ul class="dkp-ok">' +
+      li('El producto debe estar <b>sin usar y en su envase original sellado</b>.') + li('Te reintegramos el <b>total</b> por el <b>mismo medio de pago</b>.') + li('El <b>costo de la devolución lo cubrimos nosotros</b>.') +
+      li('Podés iniciarlo desde el <b>"Botón de arrepentimiento"</b> que está al pie de la tienda; dentro de las 24 hs te damos un código de seguimiento.') +
+      '</ul><span class="dkp-ley">Ley 24.240 · Art. 34 · Res. 424/2020</span></div>' +
+      '<h2>Garantía en la entrega</h2>' +
+      '<div class="dkp-hora">' + ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 22, '#E3C562') + '<span>Pedí <b>antes de las 11</b> (lunes a viernes) y tu pedido sale <b>ese mismo día</b>.</span></div>' +
+      '<div class="dkp-duo">' +
+      '<div class="dkp-card"><div class="dkp-ico">' + ic('<circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h7M3.5 17V8h9l3 4h3l2 3v2"/>', 20, '#800020') + '</div><h3>CABA y AMBA</h3><p>Lo más probable es que te llegue <b>hoy</b>. Si no llega en el día, te llega al <b>día hábil siguiente</b>.</p></div>' +
+      '<div class="dkp-card"><div class="dkp-ico">' + ic('<path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>', 20, '#800020') + '</div><h3>Resto del país</h3><p>Sale el mismo día. El plazo de entrega depende de tu localidad y <b>te lo informamos al despachar</b>.</p></div>' +
+      '</div>' +
+      '<p style="margin-top:14px">Si tu pedido <b>no llega en el plazo informado</b>, podés solicitar el <b>reembolso del 100%</b> por el mismo medio de pago que usaste.</p>' +
+      '<h2>Cómo iniciar tu solicitud</h2>' +
+      '<p>Escribinos y lo resolvemos a la brevedad. Tené a mano tu <b>número de pedido</b> y las <b>fotos o videos</b> si corresponde.</p>' +
+      '<div class="dkp-cta"><a class="dkp-btn wa" target="_blank" rel="noopener" href="' + wa('Hola! Quiero hacer un cambio o devolución. Mi número de pedido es: ') + '">' + WA + ' Escribinos por WhatsApp</a>' +
+      '<a class="dkp-btn li" href="mailto:drakofitsuplementos@gmail.com">drakofitsuplementos@gmail.com</a></div>' +
+      '<div class="dkp-quote" style="margin-top:30px">Tu compra, siempre protegida.</div></div>';
+  }
+
+  var PAGS = { '/politica-de-devolucion/': politica, '/quienes-somos/': quienes, '/preguntas-frecuentes/': preguntas, '/solicitar-stock/': solicitar, '/solicitar-stock1/': solicitar };
   var fn = PAGS[ruta]; if (!fn) return;
   function armar() {
     var box = document.querySelector('.section-main-page .page-content, .page-content.user-content'); if (!box || box.dataset.dkp) return !!box;
