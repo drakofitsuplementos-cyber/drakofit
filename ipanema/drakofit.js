@@ -97,7 +97,7 @@
     ['Body Advance', 'Body Advance'], ['Gentech', 'Gentech'], ['Optimum Nutrition', 'Optimum'], ['BSN', 'BSN']];
   var OBJ = [['01', 'Ganar músculo', 'proteinas'], ['02', 'Fuerza y rendimiento', 'creatinas'], ['03', 'Energía para entrenar', 'pre-entrenos'],
     ['04', 'Recuperarte mejor', 'aminoacidos'], ['05', 'Subir de peso', 'ganadores-de-peso'], ['06', 'Bienestar diario', 'vitaminas-y-minerales']];
-  var LINKS = [['Combos y promos', '/combos-y-promos/', 1], ['Solicitar stock', '/solicitar-stock1/'], ['Quiénes somos', '/quienes-somos/'],
+  var LINKS = [['Combos y promos', '/combos-y-promos/', 1], ['Solicitar stock', '/solicitar-stock1/'], ['Quiénes somos', '/quienes-somos/'], ['Guías', '/blog/'],
     ['Política de devolución', '/politica-de-devolucion/'], ['Contacto', '/contacto/']];
 
   /* ======================= CSS ======================= */
@@ -346,7 +346,7 @@
     document.documentElement.classList.add('dkh');
     var cp = leerCP(), zona = zonaDe(cp);
     var path = location.pathname;
-    var navLinks = [['Inicio', '/'], ['Productos', '/productos/'], ['Combos', '/combos-y-promos/'], ['Quiénes somos', '/quienes-somos/'],
+    var navLinks = [['Inicio', '/'], ['Productos', '/productos/'], ['Combos', '/combos-y-promos/'], ['Quiénes somos', '/quienes-somos/'], ['Guías', '/blog/'],
       ['Solicitar stock', '/solicitar-stock1/'], ['Política de devolución', '/politica-de-devolucion/']];
     var h = '' +
       '<div class="dkh-fr"><div class="dkh-an"></div><span class="dkh-pts"><i></i><i></i><i></i><i></i></span><span class="dkh-bar"></span></div>' +
