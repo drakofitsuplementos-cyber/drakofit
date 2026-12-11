@@ -83,7 +83,7 @@ Salir del modo prueba: `?drk=normal`.
   (confirmado por el dueño el 03/12/2026; el de $140.000 es una promoción nativa de Tienda Nube).
 - Descuento por transferencia/efectivo: **15%**.
 - **Horario del local:** lunes a viernes 9:00–17:30 · sábados y domingos 9:00–20:00
-  (confirmado 03/12/2026; es el de las historias de Instagram). El borrador Ipanema todavía dice otra cosa.
+  (confirmado 03/12/2026; es el de las historias de Instagram).
 
 ## Aviso de recompra (10/12/2026)
 

@@ -5,7 +5,21 @@
     },
     "contact_form": {
       "type": "main-contact",
-      "settings": {}
+      "settings": {},
+      "blocks": {
+        "contact_info": {
+          "type": "contact-info",
+          "settings": {}
+        },
+        "contact_form": {
+          "type": "contact-form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "contact_info",
+        "contact_form"
+      ]
     }
   },
   "order": [
