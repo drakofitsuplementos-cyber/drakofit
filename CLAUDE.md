@@ -88,7 +88,7 @@ Salir del modo prueba: `?drk=normal`.
 ## Aviso de recompra (10/12/2026)
 
 - Tarea programada diaria 8:43 (hora AR) `trig_011dkTYhRG6Ka4pjnuxpyF7w`: lee pedidos pagados, calcula a quién le quedan ~5 días de proteína/creatina y manda un mail a drakofitsuplementos@gmail.com con botón de WhatsApp por cliente. Si no hay nadie, no manda nada.
-- Necesita los conectores Tienda Nube y Gmail en la tarea (se agregan desde claude.ai, en las tareas programadas). Los datos de clientes van solo en el mail, nunca al repo.
+- Conectores Tienda Nube y Gmail agregados por el dueño (11/12/2026). Los datos de clientes van solo en el mail, nunca al repo.
 - **Pendiente (el dueño lo pidió dejar para más adelante):** además del mail, crear cada mañana un evento en su Google Calendar con la lista y los links de WhatsApp. Necesita el conector Google Calendar en la tarea; después actualizar el texto de la tarea.
 
 ## Fuera de alcance
