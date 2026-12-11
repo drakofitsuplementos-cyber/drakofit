@@ -102,7 +102,7 @@ def combo(marca, titulo, intro, partes, datos=None, extra=None, leche=True, sin_
         ben.append([('%dx ' % n if n > 1 else '') + nom, txt])
         if uso not in vistos: pasos.append(uso); vistos.add(uso)
         inc.append('%d %s.' % (n, linea))
-    ben.append(['Todo junto, mejor precio', 'Te llega todo en un mismo envío y pagás menos que comprando cada uno.'])
+    ben.append(['Todo junto, en un envío', 'Te llega todo en el mismo paquete, sin armar el pedido producto por producto.'])
     if not datos:
         datos = [[('%d x ' % n if n > 1 else '') + C[k][4], C[k][5]] for k, n in partes][:3]
         datos.append([str(sum(n for _, n in partes)), 'Productos'])
@@ -127,11 +127,11 @@ D['359801884'] = combo('Star Nutrition + Gold Nutrition', 'Articulaciones de ace
 D['359801886'] = combo('ENA + Star Nutrition', 'Bestia', 'Para entrenar al máximo: <b>pre-entreno</b> para la energía y el foco, <b>beta alanina</b> para aguantar más series y <b>creatina</b> para la fuerza.',
                        [('prewar', 1), ('beta', 1), ('cre_star', 1)], leche=False,
                        extra={'aviso_extra': 'El Pre War contiene cafeína: no recomendado para personas sensibles a la cafeína.'})
-D['359801893'] = combo('ENA', 'Dúo Proteico ENA', '<b>Dos ENA 100% Whey de 2 lb</b>: tu proteína de todos los días asegurada por más tiempo y a mejor precio.',
+D['359801893'] = combo('ENA', 'Dúo Proteico ENA', '<b>Dos ENA 100% Whey de 2 lb</b>: tu proteína de todos los días asegurada por más tiempo.',
                        [('ena_whey2', 2)], datos=[['2 x 2 lb', 'ENA 100% Whey'], ['20 g', 'Proteína / porción'], ['4,5 g', 'BCAA'], ['2', 'Productos']])
 D['359801889'] = combo('Gold + ENA + Star Nutrition', 'Escudo diario', 'Tres básicos para el día a día: <b>Omega 3</b>, <b>multivitamínico</b> y <b>vitamina C</b>, para acompañar tu alimentación y tus defensas.',
                        [('omega_gold', 1), ('multi_ena', 1), ('vitc', 1)], leche=False)
-D['359801897'] = combo('Star Nutrition', 'Dúo Colágeno', '<b>Dos colágenos hidrolizados Star</b> para sostener la toma diaria por más tiempo, a mejor precio.',
+D['359801897'] = combo('Star Nutrition', 'Dúo Colágeno', '<b>Dos colágenos hidrolizados Star</b> para sostener la toma diaria por más tiempo.',
                        [('col_star', 2)], datos=[['2 x 210 g', 'Colágeno'], ['Star', 'Nutrition'], ['Hidrolizado', 'Alta absorción'], ['2', 'Productos']], leche=False)
 D['359801905'] = combo('Star Nutrition', 'Piel firme Sport', '<b>Collagen Sport</b> con magnesio, cúrcuma y ácido hialurónico, más <b>vitamina C</b>, que es necesaria para formar colágeno.',
                        [('col_sport', 1), ('vitc', 1)], leche=False)
@@ -158,19 +158,19 @@ D['364184314'] = combo('Star Nutrition', 'Whey + Creatina', '<b>Dos productos se
 D['364184314']['intro'] = D['364184314']['intro'].replace('&amp;', '&')
 D['365361497'] = combo('One Fit', 'Proteína + Magnesio', '<b>Classic Whey One Fit</b> para la recuperación + <b>citrato de magnesio</b> para la función muscular y el descanso.',
                        [('onefit_whey', 1), ('mag_onefit', 1)])
-D['365361510'] = combo('One Fit', '2 Proteínas', '<b>Dos Classic Whey One Fit de 907 g</b>: tu proteína asegurada por más tiempo y a mejor precio. Podés elegir el sabor.',
+D['365361510'] = combo('One Fit', '2 Proteínas', '<b>Dos Classic Whey One Fit de 907 g</b>: tu proteína asegurada por más tiempo. Podés elegir el sabor.',
                        [('onefit_whey', 2)], datos=[['2 x 907 g', 'Classic Whey'], ['24 g', 'Proteína / porción'], ['BCAA', '+ Glutamina'], ['2', 'Productos']])
 D['365361503'] = combo('One Fit', 'Proteína + Creatina', 'La base para entrenar, toda de One Fit: <b>Classic Whey</b> para la recuperación y <b>creatina micronizada</b> para la fuerza.',
                        [('onefit_whey', 1), ('cre_onefit', 1)])
 D['365361520'] = combo('One Fit', 'Proteína + Creatina + Magnesio', 'El trío completo de One Fit: <b>proteína</b> para recuperarte, <b>creatina</b> para la fuerza y <b>magnesio</b> para la función muscular y el descanso.',
                        [('onefit_whey', 1), ('cre_onefit', 1), ('mag_onefit', 1)])
-D['365361513'] = combo('One Fit', '2 Proteínas + 2 Creatinas', 'Para tener stock para rato: <b>dos Classic Whey</b> y <b>dos creatinas</b> One Fit, a mejor precio que sueltas.',
+D['365361513'] = combo('One Fit', '2 Proteínas + 2 Creatinas', 'Para tener stock para rato: <b>dos Classic Whey</b> y <b>dos creatinas</b> One Fit, todo en un mismo pedido.',
                        [('onefit_whey', 2), ('cre_onefit', 2)])
 D['365361526'] = combo('One Fit', 'Creatina + Magnesio', '<b>Creatina micronizada</b> para la fuerza + <b>citrato de magnesio</b> para la función muscular y el descanso.',
                        [('cre_onefit', 1), ('mag_onefit', 1)], leche=False)
 D['365361527'] = combo('One Fit', 'Proteína + 2 Creatinas', '<b>Una Classic Whey</b> y <b>dos creatinas</b> One Fit: la creatina se toma todos los días, así no te quedás sin.',
                        [('onefit_whey', 1), ('cre_onefit', 2)])
-D['370982512'] = combo('ENA', '2x Creatina ENA', '<b>Dos creatinas ENA micronizadas de 300 g</b>: 120 tomas en total, stock para varios meses y a mejor precio que llevando una.',
+D['370982512'] = combo('ENA', '2x Creatina ENA', '<b>Dos creatinas ENA micronizadas de 300 g</b>: 120 tomas en total, stock para varios meses.',
                        [('cre_ena', 2)], datos=[['2 x 300 g', 'Creatina ENA'], ['120', 'Tomas en total'], ['5 g', 'Por toma'], ['Sin sabor', 'Se disuelve']], leche=False)
 D['357209801'] = combo('One Fit + Star Nutrition', 'Proteína + Creatina', '<b>Classic Whey One Fit</b> para la recuperación + <b>creatina Star Nutrition 300 g</b> para la fuerza.',
                        [('onefit_whey', 1), ('cre_star', 1)])
