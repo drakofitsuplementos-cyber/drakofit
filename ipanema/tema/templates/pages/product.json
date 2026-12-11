@@ -216,7 +216,7 @@
           "type": "heading",
           "settings": {
             "title": "t:defaults.complementary_products.heading",
-            "size": "h2"
+            "size": "h4"
           }
         },
         "complementary_products_block": {
@@ -247,7 +247,7 @@
           "type": "heading",
           "settings": {
             "title": "t:defaults.alternative_products.heading",
-            "size": "h2"
+            "size": "h4"
           }
         },
         "alternative_products_block": {

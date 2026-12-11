@@ -1088,6 +1088,8 @@
     '#dkfp .dkfp-mp{color:#6b665f}',
     '#dkfp .dkf-por{margin-top:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:#4a4540;padding:8px 12px;background:#f6f4f1;border-radius:10px}',
     '#dkfp .dkf-por b{color:#141414}#dkfp .dkf-por span{color:#8a847c}',
+    /* v2: el bloque de precios tiene huecos (precio original oculto y promos vacías) */
+    'html.dkf .product-group-prices{row-gap:0!important}html.dkf .product-group-prices>.product-promotions-block:not(:empty){margin-top:14px}',
     '#dkfp .dkf-env{margin-top:8px;display:flex;align-items:center;gap:8px;font-size:13px;color:#4a4540;line-height:1.35}',
     '#dkfp .dkf-env svg{flex:none}#dkfp .dkf-env b{color:#141414}#dkfp .dkf-env.ok b{color:#1f6f3f}#dkfp .dkf-env span{color:#8a847c}',
     SP + ' .product-free-shipping,' + SP + ' .product-price-without-taxes,' + SP + ' .js-price-without-taxes-container{display:none!important}',
