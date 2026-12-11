@@ -14,7 +14,7 @@ C = {
  'onefit_whey': ('One Fit Classic Whey Protein 907 g', '24 g de proteína por porción, con BCAA y glutamina. Instantánea, se mezcla fácil.',
                  '<b>Proteína:</b> 1 scoop (40 g) en 200 ml de agua o leche, ideal después de entrenar.',
                  'One Fit Classic Whey Protein 907 g (2 lb) — elegís el sabor', '907 g', 'Proteína One Fit'),
- 'body_whey': ('Body Advance Whey Protein 2 lb', 'Proteína de suero práctica y económica para completar tu proteína del día.',
+ 'body_whey': ('Body Advance Whey Protein 2 lb', 'Proteína de suero práctica para completar tu proteína del día.',
                '<b>Proteína:</b> 1 medida en 200 ml de agua o leche descremada, ideal después de entrenar.',
                'Body Advance Whey Protein 2 lb (910 g) — elegís el sabor', '2 lb', 'Body Advance'),
  'just_whey': ('Star Just Whey 2 lb', 'Ultraconcentrado de suero grass fed: 25 g de proteína por porción, 30 servicios.',
@@ -149,7 +149,7 @@ D['359801910'] = combo('ENA + Star Nutrition', 'Piel firme by ENA', '<b>ENA Pure
                        [('col_ena', 1), ('vitc', 1)], leche=False)
 D['359801916'] = combo('Gold Nutrition', 'Arranque', 'Para empezar con todo: <b>Gold 100% Whey</b> y su <b>shaker con compartimento</b> para llevarla a donde vayas.',
                        [('gold_whey2', 1), ('shaker_gold', 1)])
-D['359801922'] = combo('Body Advance + One Fit', 'Fuerza', '<b>Proteína Body Advance</b> para completar tu proteína diaria + <b>creatina One Fit</b> para la fuerza, a un precio accesible.',
+D['359801922'] = combo('Body Advance + One Fit', 'Fuerza', '<b>Proteína Body Advance</b> para completar tu proteína diaria + <b>creatina One Fit</b> para la fuerza.',
                        [('body_whey', 1), ('cre_onefit', 1)])
 D['359801926'] = combo('Star Nutrition + Optimum Nutrition', 'Fuerza premium', '<b>Just Whey</b>, ultraconcentrado grass fed de Star, + <b>creatina Optimum Nutrition</b>, una de las marcas de referencia en el mundo.',
                        [('just_whey', 1), ('cre_on', 1)])
