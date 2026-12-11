@@ -73,6 +73,10 @@ Orden acordado con el dueño (08/12/2026): **1) diseño → 2) funciones → 3) 
 - Reseñas de Google en tiempo real (10/12/2026): `.github/workflows/resenas-google.yml` (en `main`) corre 2 veces por día `herramientas/resenas-google.py`, que suma arriba las reseñas nuevas (textuales) y actualiza promedio y total. Necesita el secreto `GOOGLE_PLACES_KEY` en GitHub; sin él no hace nada. Google devuelve hasta 5 reseñas por consulta.
 - Botón flotante de WhatsApp (ya lo tiene la tienda; mantenerlo al publicar).
 
+### Recordatorios para el dueño
+- Fotos de portada para las 3 guías del blog (opcional, el dueño lo pidió para más adelante; recordárselo al publicar la web nueva).
+- El blog está en `/blog/`; en la web nueva el link "Guías" ya está en el menú (no hace falta agregarlo al menú de la tienda).
+
 ### Legales
 - Hecho (revisado 10/12/2026): el pie del borrador ya trae Botón de arrepentimiento, Defensa del Consumidor y Data fiscal (QR AFIP), igual que la tienda publicada.
 
