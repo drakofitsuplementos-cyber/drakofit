@@ -1,0 +1,52 @@
+# Publica las historias de Instagram todos los días, sin depender de nadie.
+# Horarios en UTC (Argentina = UTC-3). GitHub a veces arranca tarde o se saltea una corrida,
+# por eso hay varias por franja: el programa ("auto") se fija la hora de Argentina y
+# publica solo si en esa franja todavía no salió ninguna historia. Nunca repite.
+#   Horarios de retiro: 8:45 a 11:30 AR · Dato curioso: 12:45 a 15:30 AR · Noche: 19:45 a 22:30 AR
+name: Historias de Instagram
+
+on:
+  schedule:
+    # Horarios de retiro y Noche: PAUSADAS a pedido del dueño (07/12/2026). Solo sale el dato curioso.
+    # Dato curioso (12:52 AR y reintentos hasta las 15:07)
+    - cron: '52 15 * * *'
+    - cron: '7,22,37,52 16 * * *'
+    - cron: '22 17 * * *'
+    - cron: '7 18 * * *'
+  workflow_dispatch:
+    inputs:
+      tipo:
+        description: 'Qué historia (auto = la que toca ahora, si no salió)'
+        type: choice
+        options: [auto, horarios, dato, noche]
+        default: auto
+      probar:
+        description: 'Solo probar (no publica)'
+        type: boolean
+        default: true
+
+# Una corrida por vez, así dos no publican al mismo tiempo
+concurrency:
+  group: historias
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Publicar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          TIPO: ${{ github.event.inputs.tipo || 'auto' }}
+          PROBAR: ${{ github.event.inputs.probar }}
+        run: |
+          if [ "$PROBAR" = "true" ]; then
+            node historias/src/publicar.js "$TIPO" --probar
+          else
+            node historias/src/publicar.js "$TIPO"
+          fi
