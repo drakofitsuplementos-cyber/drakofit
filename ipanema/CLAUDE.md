@@ -84,3 +84,11 @@ Orden acordado con el dueño (08/12/2026): **1) diseño → 2) funciones → 3) 
 - Confirmado por el dueño (04/12/2026): 3 cuotas sin interés. Envío gratis CABA desde $80.000 y todo el país desde $140.000. Drakofit es tienda online (asesoramiento por chat), no local a la calle.
 - Decidir qué funciones del script actual se pasan a Ipanema (despacho, cuotas, envío progresivo,
   reseñas, barra fija en celular, solicitar stock por WhatsApp).
+
+### Descripciones de productos — tanda 2 (11/12/2026)
+- Aplicadas EN VIVO las 49 descripciones de `herramientas/descripciones/tanda-2.json` (con OK del dueño), todas sin errores. Respaldo previo: `respaldos/tienda/2026-12-11_1900_descripciones-tanda-2.json`.
+- Varias fichas "rotas" en realidad estaban vacías; ahora tienen texto.
+- Se sacaron las frases de precio ("mejor precio", "más barato", etc.) y "Nova Fortis" de la ficha del Combo 3x Creatina One Fit. Ojo: 4 combos salen más caros que comprar suelto; no decir que conviene.
+- Combos: cada ficha dice "Qué trae el combo" según la foto. El par Star (2 productos separados) quedó identificado aparte del todo-en-uno.
+- Pendiente del dueño: la etiqueta de la foto de Colágeno Star + Vit C está mal (la corrige él; no toco fotos).
+- La tienda tiene 181 productos en total; las otras fichas ya tenían descripción de la tanda 1 o no entraron en esta tanda.
