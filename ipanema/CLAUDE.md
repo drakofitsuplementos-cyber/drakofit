@@ -6,12 +6,14 @@ respaldos, datos a confirmar) y valen también acá.
 
 ## El tema borrador
 
-- Nombre en Tienda Nube: **"Drakofit — web nueva (Ipanema)"** — `theme_id` **14894938**.
+- Borrador actual (versión 2, creado 11/12/2026): nombre "Ipanema" — `theme_id` **15094961**. Tiene todo el diseño pasado.
+- Borrador viejo (versión 1, ya no se usa): "Drakofit — web nueva (Ipanema)" — `theme_id` 14894938. Se puede borrar desde el admin.
+- En v2 cambiaron nombres de ajustes (botones `primary_button_*`, etiquetas `primary_label_*`, fuentes `headings_font`/`body_font`) y la ficha se arma con bloques (`product-header`, `product-prices`, `product-form`). Copia de fábrica en `tema-v2-fabrica/`.
 - Tema publicado hoy: Toluca (`theme_id` 13965883, clásico, no editable por herramientas). **No tocarlo.**
 - Vista previa: pedir la URL con la herramienta de preview del tema y pasársela al dueño después de cada cambio.
 - No está "forkeado": solo se pueden editar `templates/**` y `config/settings_data.json`.
   Para elementos nuevos (barras, carteles, widgets) usar la sección `custom` con un bloque `code`.
-- Actualización v1 → v2: el dueño dijo que sí (10/12/2026). No hay herramienta para aplicarla: la aplica el dueño desde el admin. Respaldo completo de `templates/` y `config/settings_data.json` en `tema/` (las de cuenta son de fábrica). Después de actualizar: revisar el borrador con Playwright.
+- Actualización v1 → v2: hecha el 11/12/2026 (borrador nuevo 15094961). `tema/` ahora refleja el v2.
 - **Nunca publicar el tema**: lo publica el dueño desde el admin cuando lo apruebe.
 
 ## Carpeta `tema/`
@@ -28,7 +30,7 @@ Flujo para cada cambio:
 El `drakofit.js` de la raíz está hecho para el HTML de Toluca y **no** se carga en este borrador.
 Lo de Ipanema vive en:
 - `ipanema/bloques/*.html`: secciones nuevas del inicio (portada rotativa, objetivos, reseñas de Google, retiro).
-- `ipanema/src/paginas.js`: Quiénes somos, Preguntas frecuentes (FAQPage para Google) y Solicitar stock (`/solicitar-stock1/`) con diseño. "Preguntas frecuentes" hay que crearla en el admin (Páginas) para que exista `/preguntas-frecuentes/`.
+- `ipanema/src/paginas.js`: Quiénes somos, Preguntas frecuentes (FAQPage para Google), Política de devolución (con plazos de entrega del 11/12/2026) y Solicitar stock (`/solicitar-stock1/`) con diseño. "Preguntas frecuentes" hay que crearla en el admin (Páginas) para que exista `/preguntas-frecuentes/`.
 - `ipanema/bloques/marcas.html`: carrusel de logos clickeable (logos en `prediseno/assets/marcas/`).
 - `ipanema/src/funciones.js`: carteles de combos, reloj de despacho en la franja, barra del dragón en el carrito, Solicitar stock.
 - `herramientas/armar-ipanema.py` junta todo en `ipanema/drakofit.js` (no editarlo a mano).

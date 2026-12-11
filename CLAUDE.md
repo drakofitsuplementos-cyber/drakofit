@@ -77,6 +77,8 @@ Salir del modo prueba: `?drk=normal`.
 
 ## Datos del negocio
 
+- **Despacho y entrega** (confirmado 11/12/2026): pidiendo antes de las 11 (lun a vie) sale ese día. CABA/AMBA: casi siempre llega el mismo día, si no al día hábil siguiente. Resto del país: plazo según localidad (sin número confirmado).
+
 - **Envío gratis:** CABA desde **$80.000** · resto del país desde **$140.000**
   (confirmado por el dueño el 03/12/2026; el de $140.000 es una promoción nativa de Tienda Nube).
 - Descuento por transferencia/efectivo: **15%**.
@@ -87,6 +89,7 @@ Salir del modo prueba: `?drk=normal`.
 
 - Tarea programada diaria 8:43 (hora AR) `trig_011dkTYhRG6Ka4pjnuxpyF7w`: lee pedidos pagados, calcula a quién le quedan ~5 días de proteína/creatina y manda un mail a drakofitsuplementos@gmail.com con botón de WhatsApp por cliente. Si no hay nadie, no manda nada.
 - Necesita los conectores Tienda Nube y Gmail en la tarea (se agregan desde claude.ai, en las tareas programadas). Los datos de clientes van solo en el mail, nunca al repo.
+- **Pendiente (el dueño lo pidió dejar para más adelante):** además del mail, crear cada mañana un evento en su Google Calendar con la lista y los links de WhatsApp. Necesita el conector Google Calendar en la tarea; después actualizar el texto de la tarea.
 
 ## Fuera de alcance
 

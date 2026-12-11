@@ -1811,7 +1811,7 @@
       '<h2>Cómo iniciar tu solicitud</h2>' +
       '<p>Escribinos y lo resolvemos a la brevedad. Tené a mano tu <b>número de pedido</b> y las <b>fotos o videos</b> si corresponde.</p>' +
       '<div class="dkp-cta"><a class="dkp-btn wa" target="_blank" rel="noopener" href="' + wa('Hola! Quiero hacer un cambio o devolución. Mi número de pedido es: ') + '">' + WA + ' Escribinos por WhatsApp</a>' +
-      '<a class="dkp-btn li" href="mailto:drakofitsuplementos@gmail.com">drakofitsuplementos@gmail.com</a></div>' +
+      '<a class="dkp-btn li" href="mailto:drakofitsuplementos@gmail.com">Escribinos por mail</a></div>' +
       '<div class="dkp-quote" style="margin-top:30px">Tu compra, siempre protegida.</div></div>';
   }
 
