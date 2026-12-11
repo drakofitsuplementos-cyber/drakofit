@@ -127,16 +127,21 @@ button.s{background:#fff;color:var(--n);border:1px solid #ccc}
 <script>
 document.querySelectorAll('article').forEach(function(a){
   var ok=a.querySelector('.ok');
+  function marcar(t){var r=document.createRange();r.selectNodeContents(t);var s=getSelection();s.removeAllRanges();s.addRange(r);}
+  function aviso(m){ok.textContent=m;clearTimeout(ok._t);ok._t=setTimeout(function(){ok.textContent='';},6000);}
   a.querySelectorAll('button').forEach(function(b){
     b.addEventListener('click',function(){
       var t=b.dataset.c==='t'?a.querySelector('.t'):a.querySelector('.cuerpo');
+      marcar(t);
+      var hecho=false;
+      try{hecho=document.execCommand('copy');}catch(e){}
+      if(hecho){aviso('¡Copiado! Ya lo podés pegar.');return;}
+      var p;
       try{
-        if(b.dataset.c==='n'&&window.ClipboardItem){
-          navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([t.innerHTML],{type:'text/html'}),'text/plain':new Blob([t.innerText],{type:'text/plain'})})]);
-        }else{navigator.clipboard.writeText(t.innerText);}
-        ok.textContent='¡Copiado!';
-      }catch(e){var r=document.createRange();r.selectNodeContents(t);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');ok.textContent='¡Copiado!';}
-      setTimeout(function(){ok.textContent='';},1800);
+        if(b.dataset.c==='n'&&window.ClipboardItem){p=navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([t.innerHTML],{type:'text/html'}),'text/plain':new Blob([t.innerText],{type:'text/plain'})})]);}
+        else{p=navigator.clipboard.writeText(t.innerText);}
+      }catch(e){p=Promise.reject(e);}
+      Promise.resolve(p).then(function(){aviso('¡Copiado! Ya lo podés pegar.');},function(){marcar(t);aviso('No se pudo copiar solo: el texto ya quedó marcado en azul. Mantené apretado (o clic derecho) y tocá "Copiar".');});
     });
   });
 });
