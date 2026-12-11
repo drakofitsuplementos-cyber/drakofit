@@ -4,6 +4,7 @@
    - ipanema/src/diseno.js    -> encabezado, beneficios, categorías con foto y tarjetas del diseño
    - ipanema/src/carrito.js   -> carrito lateral del diseño
    - ipanema/src/ficha.js     -> ficha de producto del diseño
+   - ipanema/src/descripcion.js -> descripción del producto con tarjetas y pestañas
    - ipanema/src/listado.js   -> páginas de categoría / listado
    - ipanema/src/test.js      -> test "¿Qué suplemento me conviene?"
    - ipanema/src/paginas.js   -> Quiénes somos, Preguntas frecuentes y Solicitar stock con diseño
@@ -38,6 +39,7 @@ fun = open(os.path.join(R, 'src', 'funciones.js'), encoding='utf-8').read()
 dis = open(os.path.join(R, 'src', 'diseno.js'), encoding='utf-8').read()
 car = open(os.path.join(R, 'src', 'carrito.js'), encoding='utf-8').read()
 fic = open(os.path.join(R, 'src', 'ficha.js'), encoding='utf-8').read()
+fic += '\n' + open(os.path.join(R, 'src', 'descripcion.js'), encoding='utf-8').read()
 lis = open(os.path.join(R, 'src', 'listado.js'), encoding='utf-8').read()
 tes = open(os.path.join(R, 'src', 'test.js'), encoding='utf-8').read()
 pag = open(os.path.join(R, 'src', 'paginas.js'), encoding='utf-8').read()
