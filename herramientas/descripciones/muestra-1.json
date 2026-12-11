@@ -1,0 +1,77 @@
+{
+ "357209814": {
+  "marca": "One Fit + Star Nutrition",
+  "titulo": "Combo", "titulo_dorado": "Fuerza completa",
+  "intro": "<b>2 proteínas One Fit</b>, un <b>Omega 3 One Fit</b> y una <b>creatina Star Nutrition 300 g</b>: la base para entrenar, recuperarte y cuidarte, todo en un solo pedido y a mejor precio que por separado.",
+  "datos": [["2 x 907 g", "Proteína One Fit"], ["30 caps", "Omega 3 One Fit"], ["300 g", "Creatina Star"], ["4", "Productos"]],
+  "t_beneficios": "Qué trae el combo",
+  "beneficios": [
+   ["2x Classic Whey Protein One Fit 907 g", "24 g de proteína por porción, con BCAA y glutamina. Instantánea, se mezcla fácil."],
+   ["Omega 3 One Fit · 30 cápsulas", "Ácidos grasos esenciales EPA y DHA, que la dieta muchas veces no cubre."],
+   ["Creatina Monohidrato Star Nutrition 300 g", "Pura y sin sabor. Mejora el rendimiento en esfuerzos de alta intensidad."],
+   ["Todo junto, mejor precio", "Te llega todo en un mismo envío y pagás menos que comprando cada uno."]
+  ],
+  "t_pasos": "Cómo se toma",
+  "pasos": [
+   "<b>Proteína:</b> 1 scoop (40 g) en 200 ml de agua o leche, ideal después de entrenar.",
+   "<b>Creatina:</b> 3 a 5 g por día, en agua, jugo o en tu batido. Todos los días, entrenes o no.",
+   "<b>Omega 3:</b> 1 cápsula por día con una comida principal."
+  ],
+  "t_aporta": "Qué incluye",
+  "aporta": [
+   "2 Classic Whey Protein One Fit 907 g (2 lb) — elegís el sabor.",
+   "1 Omega 3 One Fit, 30 cápsulas.",
+   "1 Creatina Monohidrato Star Nutrition 300 g, doypack.",
+   "Productos 100% originales, sellados y con vencimiento vigente."
+  ],
+  "aviso_extra": "Contiene derivados de leche."
+ },
+ "370983196": {
+  "marca": "ENA",
+  "titulo": "Combo", "titulo_dorado": "Truemade + Creatina",
+  "intro": "La <b>whey premium de ENA</b> junto con su <b>creatina micronizada</b>: proteína de alta gama para recuperarte y creatina para rendir más, aprovechando el precio promo de la proteína.",
+  "datos": [["2 lb", "Truemade Whey"], ["25 g", "Proteína / toma"], ["300 g", "Creatina"], ["60", "Tomas de creatina"]],
+  "t_beneficios": "Qué trae el combo",
+  "beneficios": [
+   ["ENA Truemade Whey Protein 2 lb", "Blend de aislado + concentrado de suero: 25 g de proteína y 6 g de BCAA por toma."],
+   ["ENA Creatina Monohidrato 300 g", "Micronizada, 100% pura y sin sabor: 5 g por toma, 60 tomas."],
+   ["Recuperación + rendimiento", "La dupla más elegida para quienes entrenan fuerza."],
+   ["Respaldo ENA", "Proveedor oficial de la Unión Argentina de Rugby."]
+  ],
+  "t_pasos": "Cómo se toma",
+  "pasos": [
+   "<b>Proteína:</b> 1 medida en 200 ml de agua o leche fría. Agitá en shaker y tomá, ideal después de entrenar.",
+   "<b>Creatina:</b> 5 g por día en agua, jugo o en tu batido de proteína.",
+   "La creatina se toma <b>todos los días</b>, entrenes o no: la constancia es lo que suma."
+  ],
+  "t_aporta": "Qué incluye",
+  "aporta": [
+   "1 ENA Truemade Whey Protein 2 lb (30 tomas) — elegís el sabor.",
+   "1 ENA Creatina Monohidrato Micronizada 300 g (60 tomas).",
+   "Productos 100% originales, sellados y con vencimiento vigente."
+  ],
+  "aviso_extra": "Contiene derivados de leche."
+ },
+ "360581526": {
+  "marca": "ENA",
+  "titulo": "Vitamina", "titulo_dorado": "D3 + K2",
+  "intro": "Vitamina <b>D3</b> (colecalciferol) y Vitamina <b>K2 MK-7</b>, dos nutrientes que trabajan juntos: la D3 ayuda a absorber el calcio y la K2 a que llegue a los huesos. Pensada para quienes entrenan o toman poco sol.",
+  "datos": [["60", "Cápsulas"], ["4.000 UI", "Vitamina D3"], ["100 mcg", "Vitamina K2"], ["1 por día", "Toma"]],
+  "beneficios": [
+   ["Huesos", "Favorece la absorción y fijación del calcio."],
+   ["Defensas", "Acompaña el sistema inmune."],
+   ["Músculos", "Contribuye a la función muscular."],
+   ["Poco sol", "Ideal para la vida en la ciudad, con poca exposición solar."]
+  ],
+  "pasos": [
+   "Tomá <b>1 cápsula por día</b> con agua.",
+   "Mejor con una comida que tenga grasas (ayuda a absorberla).",
+   "Un frasco rinde <b>2 meses</b>."
+  ],
+  "aporta": [
+   "4.000 UI de Vitamina D3 (colecalciferol) por cápsula.",
+   "100 mcg de Vitamina K2 (MK-7) por cápsula.",
+   "60 cápsulas."
+  ]
+ }
+}

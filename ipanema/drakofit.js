@@ -1416,6 +1416,13 @@
     camion: svg('<path d="M1 6h13v10H1z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="5.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>')
   };
   var CLAVES = [
+    [/whey|prote[ií]na|proteico/i, 'sube'],
+    [/creatina/i, 'rayo'],
+    [/omega|card[ií]o|coraz/i, 'corazon'],
+    [/hueso|[oó]se[ao]|calcio/i, 'escudo'],
+    [/defensa|inmun/i, 'corazon'],
+    [/mejor precio|todo junto|un solo pedido|mismo env[ií]o/i, 'paquete'],
+    [/\bsol\b|solar/i, 'hoja'],
     [/fuerza|potencia|energ|rendim|intens|explosi/i, 'rayo'],
     [/m[uú]scul|volumen|recuper|desarroll|crecim|masa|tono/i, 'sube'],
     [/cient|estudi|respaldo|calidad|original|confian|certific|garant/i, 'escudo'],
@@ -1485,7 +1492,7 @@
   }
 
   function sello(t) {
-    if (/env[ií]o\s*24/i.test(t)) return { t: 'Sale hoy pidiendo antes de las 11', i: IC.camion };
+    if (/env[ií]o\s*24|sale hoy/i.test(t)) return { t: 'Sale hoy pidiendo antes de las 11', i: IC.camion };
     if (/original/i.test(t)) return { t: t, i: IC.escudo };
     if (/sellado/i.test(t)) return { t: t, i: IC.paquete };
     if (/vencim/i.test(t)) return { t: t, i: IC.reloj };
