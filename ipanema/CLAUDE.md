@@ -34,6 +34,8 @@ Lo de Ipanema vive en:
 - `ipanema/bloques/marcas.html`: carrusel de logos clickeable (logos en `prediseno/assets/marcas/`).
 - `ipanema/src/descripcion.js`: descripción del producto con tarjetas de beneficios deslizables, pestañas (Cómo tomarlo / Lo que aporta / Importante) y sellos. Lee la descripción cargada en Tienda Nube (no la cambia). 131 productos tienen el formato armado; Faltan reescribir 52: 42 con texto simple + 10 combos que decían "Nova Fortis" y textos genéricos. Se arman con `herramientas/descripciones.py` (datos en `herramientas/descripciones/*.json`, revisando la foto de cada combo). Muestra 1 aplicada 11/12/2026 (D3+K2 ENA, combo Truemade, combo 2 One Fit + Omega 3 + Creatina Star, que antes no nombraba el Omega).
 - `ipanema/src/funciones.js`: carteles de combos, reloj de despacho en la franja, barra del dragón en el carrito, Solicitar stock.
+- `ipanema/src/sumar.js`: sumar al carrito con un toque (usa `LS.addToCartEnhanced` del tema). Llevá también: proteína → Creatina Star 300 g; creatina → Platinum Whey Star 1 kg (mejor ganancia, 12/12/2026). Sumale del carrito: Creatina One Fit / Platinum Whey. Ojo: agregar al carrito no se puede probar con navegador automático (la tienda responde 403); lo prueba el dueño.
+- Sin stock: el botón gris se reemplaza por "Solicitar stock" (WhatsApp) + aviso bordó "Este sabor está agotado…". Concepto: lo conseguimos del distribuidor, no "te avisamos".
 - `herramientas/armar-ipanema.py` junta todo en `ipanema/drakofit.js` (no editarlo a mano).
 
 En el tema: cada sección nueva del inicio es un bloque `code` con `<div data-drk="portada"></div>` (etc.) y el pie
