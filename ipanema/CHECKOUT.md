@@ -41,3 +41,10 @@ Lo que copiamos de la competencia era la vidriera (inicio, ficha, carrito), que 
 - Checkout en blanco con letra negra como la web nueva: propuesta en la página "Checkout" del lienzo (Checkout-blanco.dc.html).
   En el tema Ipanema se pueden configurar: fondo, texto, color de acento, botón (fondo y texto) y encabezado (fondo y texto).
   La estructura (pasos, orden de campos, lugar del cupón) la fija Tienda Nube.
+
+## Actualización 12/12/2026
+- Colores del checkout en el borrador Ipanema: blanco, letra negra, botón bordó con letra blanca, encabezado negro (hecho).
+- Campo de cupón del carrito: apagado en el borrador. El del checkout no se puede sacar.
+- Mensaje de compra confirmada con despacho antes de las 11 y WhatsApp: cargado por el dueño.
+- Envíos por correo en CABA: se quedan. Sacarlos solo de CABA pide subir de plan y el dueño no lo va a hacer. Destildar las modalidades los sacaría de todo el país: no hacerlo.
+- Nombres y horarios de los envíos: el dueño decidió no cambiarlos.
