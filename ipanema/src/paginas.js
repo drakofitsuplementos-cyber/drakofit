@@ -18,6 +18,8 @@
   var css = [
     '.dkp{font-family:' + I + ';color:#141414;max-width:880px;margin:0 auto;padding:0 0 40px}',
     '.dkp *{box-sizing:border-box}',
+    /* el título del tema se repite con el de la portada de la página: queda solo para Google */
+    '.page-header-title{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
     '.dkp h2{font-family:' + F + ';font-weight:700;text-transform:uppercase;letter-spacing:.3px;font-size:26px;line-height:1.1;margin:34px 0 12px}',
     '.dkp h3{font-family:' + F + ';font-weight:600;text-transform:uppercase;letter-spacing:.3px;font-size:18px;margin:0 0 6px}',
     '.dkp p{font-size:15.5px;line-height:1.65;color:#3d3934;margin:0 0 12px}',
