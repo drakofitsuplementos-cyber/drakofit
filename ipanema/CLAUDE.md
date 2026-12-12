@@ -92,3 +92,12 @@ Orden acordado con el dueño (08/12/2026): **1) diseño → 2) funciones → 3) 
 - Combos: cada ficha dice "Qué trae el combo" según la foto. El par Star (2 productos separados) quedó identificado aparte del todo-en-uno.
 - Pendiente del dueño: la etiqueta de la foto de Colágeno Star + Vit C está mal (la corrige él; no toco fotos).
 - La tienda tiene 181 productos en total; las otras fichas ya tenían descripción de la tanda 1 o no entraron en esta tanda.
+
+### Descripciones de productos — tanda 3 (12/12/2026)
+- Revisadas y reescritas EN VIVO las 122 descripciones visibles (con OK del dueño), sin errores. Respaldo previo: `respaldos/tienda/2026-12-11_2330_descripciones-tanda-3.json`.
+- En todas: el sello "Envío 24-48 h" pasó a "Sale hoy pidiendo antes de las 11". Se sacaron frases de precio. Se corrigió el error de tipeo "Ideál" → "Ideal".
+- Se suavizaron promesas de salud: Arginina (circulación), K2+D3 (huesos), Magnesio x6 (se sacó todo "descanso"/sueño, ahora "músculos y nervios" y "metabolismo energético"), Pre Work Gold. Arreglos: Colágeno 60 caps (decía otra presentación), Shaker (es un accesorio, no suplemento).
+- El dueño aceptó dejar frases suaves: colágeno (articulaciones, piel, pelo, uñas), sistema inmune/defensas, "reduce el cansancio", termogénico "tasa metabólica", creatina "fuerza, potencia y volumen", pump/vasodilatación, "acompaña el descenso de grasa".
+- La foto de Colágeno + Vit C queda como está (decisión del dueño).
+- 8 productos ocultos no se tocaron: 357209636, 357209222, 357209269, 357209410, 357209530, 357209646, 357209660, 357209693. Ojo: el 636 está oculto pero tiene stock; el 646 tiene nombre y dirección web que no coinciden.
+- Precio "promo clientes" restaurado: 357209772 → 43411.76 y 357209468 → 27058.82.
