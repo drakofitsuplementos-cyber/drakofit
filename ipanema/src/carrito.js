@@ -152,8 +152,9 @@
     '#dkcar-sug .s-t small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a8841f}',
     '#dkcar-sug .s-t b{display:block;font-size:13px;color:#141414;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '#dkcar-sug .s-t em{font-style:normal;color:#1f6f3f;font-weight:600}',
-    '#dkcar-sug a.s-b{flex:none;height:32px;padding:0 12px;border:1.5px solid #141414;border-radius:8px;display:flex;align-items:center;font-size:12.5px;font-weight:700;color:#141414;text-decoration:none}',
-    '#dkcar-sug a.s-b:hover{background:#141414;color:#fff}',
+    '#dkcar-sug .s-b{flex:none;min-width:40px;height:40px;padding:0 10px;border:0;border-radius:50%;background:#800020;color:#fff;font-size:24px;font-weight:600;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 12px rgba(128,0,32,.25)}',
+    '#dkcar-sug .s-b:disabled{border-radius:20px;font-size:12px;width:auto;background:#1f6f3f}',
+    '#dkcar-sug .s-sel{display:block;margin-top:5px;width:100%;max-width:200px;height:30px;padding:0 8px;border:1px solid #d9d2c8;border-radius:7px;background:#fff;font-size:12.5px;color:#141414}',
     /* vacío */
     '#dkcar-v{display:flex;flex-direction:column}',
     '#dkcar-v .v-a{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid #ece6df;border-radius:12px;background:#fbf8f4;font-size:13px;color:#4a4540}',
@@ -261,40 +262,29 @@
     }
   }
 
-  /* "Sumale": si llevás proteína sin creatina (o al revés) sugerimos la otra, en una fila chiquita */
-  var SUG = { crea: '/productos/one-fit-creatina-200g-vsn6v/', prot: '/productos/body-advance-whey-protein-2lb/' };
-  var sugCache = {};
-  function datosProducto(url, cb) {
-    if (sugCache[url]) { if (sugCache[url] !== 'cargando') cb(sugCache[url]); return; }
-    try { var g = JSON.parse(sessionStorage.getItem('dkSug' + url) || 'null'); if (g && Date.now() - g.t < 3600000) { sugCache[url] = g; return cb(g); } } catch (e) { }
-    sugCache[url] = 'cargando';
-    fetch(url, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
-      var d = new DOMParser().parseFromString(h, 'text/html');
-      var n = d.querySelector('.js-product-name'), tr = d.querySelector('.js-payment-discount-price-product'), pr = d.querySelector('#price_display');
-      var im = d.querySelector('.js-product-slide-img'), src = '';
-      if (im) { src = (im.getAttribute('data-srcset') || im.getAttribute('srcset') || '').split(',')[0].trim().split(' ')[0] || im.getAttribute('data-src') || im.getAttribute('src') || ''; }
-      var precio = tr ? num(tr.textContent) : (pr ? num(pr.textContent) * (1 - DESC) : 0);
-      var add = d.querySelector('.js-addtocart'), sin = !add || add.disabled || /sin stock/i.test(add.value || '');
-      if (!n || !precio || sin) { sugCache[url] = 'cargando'; return; }
-      var nom = n.textContent.trim(), k = nom.indexOf(' - '); if (k > 0 && k < 30) nom = nom.slice(k + 3);
-      var o = { t: Date.now(), nombre: nom, precio: precio, img: src };
-      sugCache[url] = o; try { sessionStorage.setItem('dkSug' + url, JSON.stringify(o)); } catch (e) { }
-      cb(o);
-    }).catch(function () { });
-  }
+  /* "Sumale": si llevás proteína sin creatina sugerimos la Creatina One Fit (sin sabores, se suma con un toque);
+     si llevás creatina sin proteína, la Platinum Whey Star 1 kg (buena ganancia, 12/12/2026) con selector de sabor. */
+  var SUG = { crea: '/productos/one-fit-creatina-200g-vsn6v/', prot: '/productos/star-nutrition-platinum-whey-protein-1kg-doypack/' };
   function sugerir(m, items) {
     var txt = [].map.call(items, function (it) { var a = it.querySelector('.cart-item-name'); return a ? a.textContent : ''; }).join(' ').toLowerCase();
     var tieneP = /prote|whey/.test(txt), tieneC = /creatin/.test(txt);
     var url = tieneP && !tieneC ? SUG.crea : tieneC && !tieneP ? SUG.prot : (!tieneP && !tieneC ? SUG.crea : '');
     var box = document.getElementById('dkcar-sug');
-    if (!url) { if (box) box.style.display = 'none'; return; }
-    datosProducto(url, function (o) {
+    if (!url || !window.drkSumar) { if (box) box.style.display = 'none'; return; }
+    drkSumar.datos(url, function (o) {
       var list = m.querySelector('.js-ajax-cart-list'); if (!list) return;
+      if (!o) { if (box) box.style.display = 'none'; return; }
       if (!box) { box = document.createElement('div'); box.id = 'dkcar-sug'; list.parentNode.insertBefore(box, list.nextSibling); }
-      var h = '<span class="s-i">' + (o.img ? '<img src="' + o.img.replace(/"/g, '') + '" alt="">' : '') + '</span>' +
-        '<span class="s-t"><small>' + (url === SUG.crea ? 'Sumale creatina' : 'Sumale proteína') + '</small><b>' + o.nombre.replace(/</g, '&lt;') + '</b><em>' + plata(o.precio) + '</em> con transferencia</span>' +
-        '<a class="s-b" href="' + url + '">Ver</a>';
-      if (box._h !== h) { box._h = h; box.innerHTML = h; }
+      if (box._url !== url) {
+        box._url = url;
+        box.innerHTML = '<span class="s-i">' + (o.img ? '<img src="' + o.img.replace(/"/g, '') + '" alt="">' : '') + '</span>' +
+          '<span class="s-t"><small>' + (url === SUG.crea ? 'Sumale creatina' : 'Sumale proteína') + '</small><b>' + o.nombre.replace(/</g, '&lt;') + '</b><em>' + plata(o.variantes[0].precio) + '</em> con transferencia' +
+          drkSumar.selector(o, 's-sel') + '</span>' +
+          '<button type="button" class="s-b" aria-label="Sumar ' + o.nombre.replace(/"/g, '') + ' al carrito">+</button>';
+        var se = box.querySelector('select'), em = box.querySelector('em');
+        if (se) se.onchange = function () { var v = o.variantes.filter(function (x) { return String(x.id) === se.value; })[0]; if (v) em.textContent = plata(v.precio); };
+        box.querySelector('.s-b').onclick = function () { drkSumar.agregar(o, se ? se.value : o.variantes[0].id, this); };
+      }
       box.style.display = '';
     });
   }

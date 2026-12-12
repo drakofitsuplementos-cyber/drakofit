@@ -296,7 +296,7 @@
     '#single-product .js-variant-button.btn-variant.selected{border-color:#800020!important;background:#fbf1f3!important;color:#800020!important;box-shadow:0 0 0 1px #800020}',
     '#single-product .js-variant-button.btn-variant-no-stock{color:#a39d95!important;background:#faf8f5!important;border-style:dashed!important}',
     '#single-product .js-variant-button.btn-variant-no-stock .btn-variant-content{text-decoration:line-through}',
-    '#single-product .js-variant-button.btn-variant-no-stock::after{content:"Avisame";margin-left:6px;position:static;font-size:10.5px;font-weight:700;color:#1f6f3f;text-decoration:none}',
+    '#single-product .js-variant-button.btn-variant-no-stock::after{content:"Solicitar";margin-left:6px;position:static;font-size:10.5px;font-weight:700;color:#1f6f3f;text-decoration:none}',
     '#single-product .product-actions{gap:10px!important;margin-top:8px}',
     '#single-product .product-actions .form-quantity{border:1.5px solid #d9d2c8;border-radius:12px;height:52px;overflow:hidden}',
     '#single-product .product-actions input.js-addtocart{height:52px;border-radius:12px!important;background:#800020!important;border:0!important;color:#fff!important;font-family:' + F + '!important;font-size:17px!important;letter-spacing:1px;text-transform:uppercase;font-weight:600!important}',

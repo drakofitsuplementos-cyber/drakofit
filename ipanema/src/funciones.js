@@ -147,15 +147,15 @@
       var lab = form.querySelector('label[for="' + s.id + '"]'); return (lab ? lab.textContent.replace(/:.*$/, '').trim() + ': ' : '') + s.value;
     }).join(' / ');
     var cant = (form.querySelector('input[name="quantity"]') || {}).value || '1';
-    var msg = 'Hola! Quería consultar stock de: ' + nombre.trim() + (vars ? ' / ' + vars : '') + ' / Cantidad: ' + cant + (link ? ' / ' + link.split('?')[0] : '');
+    var msg = 'Hola! Quiero solicitar: ' + nombre.trim() + (vars ? ' / ' + vars : '') + ' / Cantidad: ' + cant + (link ? ' / ' + link.split('?')[0] : '');
     var href = 'https://wa.me/' + WSP + '?text=' + encodeURIComponent(msg);
     if (!a) {
       a = document.createElement('a'); a.className = 'dks-btn'; a.target = '_blank'; a.rel = 'noopener';
-      a.innerHTML = WA + ' Solicitar stock';
+      a.innerHTML = WA + ' Solicitar este producto';
       a.setAttribute('aria-label', 'Solicitar stock por WhatsApp');
       var ref = btn.closest('.product-actions') || btn.parentNode;
       nota = document.createElement('div'); nota.className = 'dks-nota';
-      nota.textContent = 'Este sabor está agotado. Escribinos y te avisamos cuando vuelva.';
+      nota.textContent = 'No lo tenemos ahora, pero lo podemos pedir para vos. Solicitalo y te confirmamos precio y cuándo llega por WhatsApp.';
       ref.parentNode.insertBefore(nota, ref.nextSibling);
       ref.parentNode.insertBefore(a, nota);
     }

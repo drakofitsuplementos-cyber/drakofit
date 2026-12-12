@@ -2,7 +2,7 @@
    Se suma a lo que ya arma diseno.js (marca, caja de precios, Comprar ahora, ¿Dudas?, barra fija):
    - Foto en caja gris con % OFF, chip del sabor elegido y sellos abajo (se tapa el marco bordó de las fotos).
    - Estrellas y opiniones reales de resenas.json (las mismas que usa la tienda publicada).
-   - Sabores en grilla con color, el elegido en negro y los agotados tachados con "AVISAME".
+   - Sabores en grilla con color, el elegido en negro y los agotados tachados con "SOLICITAR".
    - Cantidad negra + Agregar bordó + Comprar ahora dorado.
    - Calculá tu envío en tarjeta, ¿Dudas? gris, "Llevá también" (primer producto parecido).
    - La descripción (que está armada en negro) se muestra en claro, como el resto del diseño. */
@@ -65,7 +65,7 @@
     SP + ' .js-variant-button.btn-variant.selected{background:#141414!important;border-color:#141414!important;color:#fff!important}',
     SP + ' .js-variant-button.btn-variant-no-stock{color:#a39d95!important;background:#fff!important;border-style:solid!important}',
     SP + ' .js-variant-button.btn-variant-no-stock .btn-variant-content{text-decoration:line-through;overflow:hidden;text-overflow:ellipsis}',
-    SP + ' .js-variant-button.btn-variant-no-stock::after{content:"AVISAME"!important;position:static!important;transform:none!important;background:none!important;width:auto!important;height:auto!important;border:0!important;margin-left:auto!important;font-size:9.5px!important;font-weight:800!important;letter-spacing:.3px;color:#800020!important;opacity:1!important}',
+    SP + ' .js-variant-button.btn-variant-no-stock::after{content:"SOLICITAR"!important;position:static!important;transform:none!important;background:none!important;width:auto!important;height:auto!important;border:0!important;margin-left:auto!important;font-size:9.5px!important;font-weight:800!important;letter-spacing:.3px;color:#800020!important;opacity:1!important}',
     SP + ' .js-variant-button.btn-variant-no-stock.selected{background:#f6f4f1!important;color:#6b665f!important;border-color:#141414!important}',
     SP + ' .product-stock-alert{font-size:12.5px;color:#800020;margin:8px 0 0}',
     /* cantidad + agregar */
@@ -107,6 +107,9 @@
     '#dkf-lt .lt-b{display:block;width:100%;margin-top:12px;height:44px;border:1.5px solid #141414;border-radius:10px;background:#fff;font-family:' + I + ';font-size:14px;font-weight:700;color:#141414;cursor:pointer}',
     '#dkf-lt .lt-b:hover{background:#141414;color:#fff}',
     '#dkf-lt .lt-j{margin-top:10px;font-size:12.5px;color:#4a4540}',
+    '#dkf-lt .lt-s{display:block;width:100%;margin-top:8px;height:36px;padding:0 10px;border:1px solid #d9d2c8;border-radius:8px;background:#fff;font-family:' + I + ';font-size:13px;color:#141414}',
+    /* GRATIS bien visible */
+    '.dkg{display:inline-block;padding:1px 7px;border-radius:5px;background:#1f6f3f;color:#fff!important;font-weight:800;font-size:.92em;letter-spacing:.04em;text-transform:uppercase;line-height:1.5}',
     /* opiniones */
     '#dkf-op{margin:8px 0 26px;font-family:' + I + '}',
     '#dkf-op .op-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}',
@@ -216,19 +219,51 @@
   }
 
   /* "Llevá también": el primer producto parecido que tenga precio */
+  /* Llevá también: con proteína siempre la Creatina Star 300 g; con creatina, la Platinum Whey Star 1 kg
+     (elegida por el dueño / mejor ganancia, 12/12/2026). Si no hay stock o no carga, un producto parecido de la página. */
+  var LT = { crea: '/productos/star-nutrition-creatina-monohidratada-300g-doypack/', prot: '/productos/star-nutrition-platinum-whey-protein-1kg-doypack/' };
+  var ltPidiendo = false;
+  function cajaLT(sp, ref, du, d) {
+    var box = document.createElement('section'); box.id = 'dkf-lt';
+    box.innerHTML = '<h3>Llevá también</h3><div class="lt-r"><span class="lt-i">' + (d.img ? '<img src="' + esc(d.img) + '" alt="">' : '') + '</span>' +
+      '<div class="lt-t"><a href="' + esc(d.href) + '">' + esc(d.nombre) + '</a><span><b>' + plata(d.precio) + '</b> con transferencia</span>' + (d.sel || '') + '</div></div>' +
+      '<button type="button" class="lt-b">+ Sumar al pedido</button><div class="lt-j"></div>';
+    (du || ref).parentNode.insertBefore(box, (du || ref).nextSibling);
+    box._precio = d.precio;
+    box.querySelector('.lt-b').onclick = d.click;
+    var se = box.querySelector('select');
+    if (se) se.onchange = function () { var v = d.o.variantes.filter(function (x) { return String(x.id) === se.value; })[0]; if (v) { box._precio = v.precio; box.querySelector('.lt-t span b').textContent = plata(v.precio); } };
+    return box;
+  }
   function llevá(sp) {
-    if (document.getElementById('dkf-lt')) return;
+    if (document.getElementById('dkf-lt') || ltPidiendo) return;
     var du = sp.querySelector('.dkf-dud'), sh = sp.querySelector('.product-shipping-wrapper');
     var ref = sh || du; if (!ref) return;
-    var me = slug(), card = null, cands = [];
+    var me = slug();
+    var tit = ((sp.querySelector('.js-product-name') || {}).textContent || '') + ' ' + me;
+    var esP = /prote|whey/i.test(tit), esC = /creatin/i.test(tit);
+    var fijo = esP && !esC ? LT.crea : esC && !esP ? LT.prot : '';
+    if (fijo && fijo.indexOf(me) < 0 && window.drkSumar && !sp.dataset.dkltNo) {
+      ltPidiendo = true;
+      drkSumar.datos(fijo, function (o) {
+        ltPidiendo = false;
+        if (document.getElementById('dkf-lt')) return;
+        if (!o) { sp.dataset.dkltNo = 1; return llevá(sp); }
+        var box = cajaLT(sp, ref, du, {
+          o: o, img: o.img, href: o.url, nombre: o.nombre, precio: o.variantes[0].precio, sel: drkSumar.selector(o, 'lt-s'),
+          click: function () { var se = document.querySelector('#dkf-lt select'); drkSumar.agregar(o, se ? se.value : o.variantes[0].id, this); }
+        });
+        box.classList.add('fijo');
+      });
+      return;
+    }
+    var card = null, cands = [];
     document.querySelectorAll('.js-item-product, .js-product-container.product-item').forEach(function (c) {
       if (sp.contains(c)) return;
       var a = c.querySelector('a[href*="/productos/"]'); if (!a || a.getAttribute('href').indexOf(me) >= 0) return;
       if (c.querySelector('.js-payment-discount-price-product, .js-price-display')) cands.push(c);
     });
-    /* que combine: con proteína sugerimos creatina y al revés */
-    var tit = ((sp.querySelector('.js-product-name') || {}).textContent || '') + ' ' + me;
-    var busco = /prote|whey/i.test(tit) ? /creatin/i : /creatin/i.test(tit) ? /prote|whey/i : null;
+    var busco = esP ? /creatin/i : esC ? /prote|whey/i : null;
     if (busco) cands.forEach(function (c) { if (!card && busco.test(c.textContent)) card = c; });
     card = card || cands[0];
     if (!card) return;
@@ -238,16 +273,10 @@
     var precio = tr ? num(tr.textContent) : (lp ? num(lp.textContent) * 0.85 : 0); if (!precio) return;
     var src = img ? (img.getAttribute('data-srcset') || img.getAttribute('srcset') || img.currentSrc || img.src || '') : '';
     src = src.split(',').pop().trim().split(' ')[0] || (img && img.src) || '';
-    var box = document.createElement('section'); box.id = 'dkf-lt';
-    box.innerHTML = '<h3>Llevá también</h3><div class="lt-r"><span class="lt-i">' + (src ? '<img src="' + esc(src) + '" alt="">' : '') + '</span>' +
-      '<div class="lt-t"><a href="' + esc(a.getAttribute('href')) + '">' + esc(nom) + '</a><span><b>' + plata(precio) + '</b> con transferencia</span></div></div>' +
-      '<button type="button" class="lt-b">+ Sumar al pedido</button><div class="lt-j"></div>';
-    (du || ref).parentNode.insertBefore(box, (du || ref).nextSibling);
-    box._precio = precio;
-    box.querySelector('.lt-b').onclick = function () {
+    cajaLT(sp, ref, du, { img: src, href: a.getAttribute('href'), nombre: nom, precio: precio, click: function () {
       var b = card.querySelector('.js-quickshop-modal-open, input.js-addtocart, .js-addtocart:not(.js-addtocart-placeholder)');
       if (b) b.click(); else location.href = a.getAttribute('href');
-    };
+    } });
   }
 
 
@@ -291,8 +320,8 @@
     if (!el) { el = document.createElement('div'); el.className = 'dkf-env'; var po = box.querySelector('.dkf-por'); box.insertBefore(el, po ? po.nextSibling : null); }
     var cam = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>';
     var h = cam + (falta > 0
-      ? '<div>Te faltan <b>' + plata(falta) + '</b> para el envío gratis ' + donde + ' <span>· desde ' + plata(tope) + '</span></div>'
-      : '<div><b>Con este producto tenés envío gratis ' + donde + '</b></div>');
+      ? '<div>Te faltan <b>' + plata(falta) + '</b> para el envío <span class=\"dkg\">GRATIS</span> ' + donde + ' <span>· desde ' + plata(tope) + '</span></div>'
+      : '<div><b>Con este producto tenés envío <span class=\"dkg\">GRATIS</span> ' + donde + '</b></div>');
     el.classList.toggle('ok', falta <= 0);
     if (el._h !== h) { el._h = h; el.innerHTML = h; }
   }
@@ -334,10 +363,14 @@
       var big = document.querySelector('#dkfp .dkfp-big'), yo = big ? num(big.textContent) : 0;
       if (yo) {
         var j = yo + lt._precio, falta = 80000 - j;
-        var h = 'Juntos: <b>' + plata(j) + '</b> con transferencia · ' + (falta > 0 ? 'te faltan ' + plata(falta) + ' para el envío gratis en CABA' : '¡envío gratis en CABA!');
+        var h = 'Juntos: <b>' + plata(j) + '</b> con transferencia · ' + (falta > 0 ? 'te faltan ' + plata(falta) + ' para el envío <span class=\"dkg\">GRATIS</span> en CABA' : '¡envío <span class=\"dkg\">GRATIS</span> en CABA!');
         var jj = lt.querySelector('.lt-j'); if (jj._h !== h) { jj._h = h; jj.innerHTML = h; }
       }
     }
+    /* "Gratis" de las opciones de envío / retiro: bien visible */
+    sp.querySelectorAll('.product-shipping-wrapper *:not(.dkg)').forEach(function (e) {
+      if (e.childElementCount === 0 && /^\s*gratis!?\s*$/i.test(e.textContent)) { e.classList.add('dkg'); e.textContent = 'GRATIS'; }
+    });
     porcion();
     envio(sp);
     aclarar(sp);

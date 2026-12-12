@@ -2,6 +2,7 @@
 """Arma ipanema/drakofit.js (script del borrador Ipanema) a partir de:
    - ipanema/bloques/*.html  -> secciones del inicio (portada, objetivos, reseñas, retiro)
    - ipanema/src/diseno.js    -> encabezado, beneficios, categorías con foto y tarjetas del diseño
+   - ipanema/src/sumar.js     -> sumar un producto al carrito con un toque
    - ipanema/src/carrito.js   -> carrito lateral del diseño
    - ipanema/src/ficha.js     -> ficha de producto del diseño
    - ipanema/src/descripcion.js -> descripción del producto con tarjetas y pestañas
@@ -37,7 +38,7 @@ filler = r'''
 '''.replace('__BLOQUES__', json.dumps(bloques, ensure_ascii=False))
 fun = open(os.path.join(R, 'src', 'funciones.js'), encoding='utf-8').read()
 dis = open(os.path.join(R, 'src', 'diseno.js'), encoding='utf-8').read()
-car = open(os.path.join(R, 'src', 'carrito.js'), encoding='utf-8').read()
+car = open(os.path.join(R, 'src', 'sumar.js'), encoding='utf-8').read() + '\n' + open(os.path.join(R, 'src', 'carrito.js'), encoding='utf-8').read()
 fic = open(os.path.join(R, 'src', 'ficha.js'), encoding='utf-8').read()
 fic += '\n' + open(os.path.join(R, 'src', 'descripcion.js'), encoding='utf-8').read()
 lis = open(os.path.join(R, 'src', 'listado.js'), encoding='utf-8').read()

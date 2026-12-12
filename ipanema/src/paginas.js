@@ -157,15 +157,15 @@
   function solicitar() {
     var q = new URLSearchParams(location.search);
     function v(k) { return (q.get(k) || '').replace(/[<>"]/g, ''); }
-    return '<div class="dkp"><div class="dkp-hero"><span class="dkp-kick">Sin stock no es un no</span><h2>Solicitá stock</h2>' +
-      '<p>¿Se agotó el sabor o el producto que buscás? Avisanos y te escribimos apenas vuelve.</p></div>' +
-      '<div class="dkp-pasos"><div class="dkp-paso"><b>1</b>Contanos qué producto y sabor buscás</div><div class="dkp-paso"><b>2</b>Te confirmamos disponibilidad y precio</div><div class="dkp-paso"><b>3</b>Te avisamos por WhatsApp cuando llega</div></div>' +
+    return '<div class="dkp"><div class="dkp-hero"><span class="dkp-kick">¿No lo tenemos? Lo conseguimos</span><h2>Solicitá tu producto</h2>' +
+      '<p>Trabajamos directo con distribuidores. Si el producto o el sabor que buscás no está en la web o se agotó, decinos cuál es y lo pedimos para vos. Antes de que pagues nada, te confirmamos precio y cuándo llega.</p></div>' +
+      '<div class="dkp-pasos"><div class="dkp-paso"><b>1</b>Contanos qué producto, marca y sabor querés</div><div class="dkp-paso"><b>2</b>Lo consultamos y te pasamos precio y fecha de llegada</div><div class="dkp-paso"><b>3</b>Si te sirve, lo pedimos y te avisamos por WhatsApp apenas llega</div></div>' +
       '<form class="dkp-form" id="dkp-ss" novalidate>' +
       '<label>Producto<input name="p" required placeholder="Ej: Creatina Star Nutrition 300 g" value="' + v('p') + '" autocomplete="off"></label>' +
       '<div class="dkp-row"><label>Sabor o variante<input name="s" placeholder="Ej: Chocolate" value="' + v('s') + '"></label>' +
       '<label>Cantidad<input name="c" type="number" min="1" value="' + (v('c') || '1') + '"></label></div>' +
       '<label>¿Dónde lo recibís?<select name="z"><option>CABA</option><option>Gran Buenos Aires</option><option>Resto del país</option><option>Retiro en Caballito</option></select></label>' +
-      '<button class="dkp-btn wa" type="submit">' + WA + ' Pedir por WhatsApp</button>' +
+      '<button class="dkp-btn wa" type="submit">' + WA + ' Solicitar por WhatsApp</button>' +
       '<p class="dkp-nota">Se abre WhatsApp con el mensaje listo. No te cobramos nada hasta confirmar.</p>' +
       '</form>' +
       '<div class="dkp-cta"><a class="dkp-btn li" href="/productos/">Ver lo que hay en stock</a></div></div>';
@@ -175,7 +175,7 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var p = f.p.value.trim(); if (!p) { f.p.focus(); f.p.style.borderColor = '#800020'; return; }
-      var t = 'Hola! Quería solicitar stock de: ' + p + (f.s.value.trim() ? ' / Sabor: ' + f.s.value.trim() : '') + ' / Cantidad: ' + (f.c.value || 1) + ' / Zona: ' + f.z.value;
+      var t = 'Hola! Quiero solicitar este producto: ' + p + (f.s.value.trim() ? ' / Sabor: ' + f.s.value.trim() : '') + ' / Cantidad: ' + (f.c.value || 1) + ' / Zona: ' + f.z.value;
       window.open(wa(t), '_blank', 'noopener');
     });
   }
