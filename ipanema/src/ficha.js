@@ -109,6 +109,7 @@
     '#dkf-lt .lt-j{margin-top:10px;font-size:12.5px;color:#4a4540}',
     '#dkf-lt .lt-s{display:block;width:100%;margin-top:8px;height:36px;padding:0 10px;border:1px solid #d9d2c8;border-radius:8px;background:#fff;font-family:' + I + ';font-size:13px;color:#141414}',
     /* GRATIS bien visible */
+    '.dkg-t{color:#1f6f3f!important;font-weight:800!important;letter-spacing:.04em;background:none!important}',
     '.dkg{display:inline-block;padding:1px 7px;border-radius:5px;background:#1f6f3f;color:#fff!important;font-weight:800;font-size:.92em;letter-spacing:.04em;text-transform:uppercase;line-height:1.5}',
     /* opiniones */
     '#dkf-op{margin:8px 0 26px;font-family:' + I + '}',
@@ -368,8 +369,8 @@
       }
     }
     /* "Gratis" de las opciones de envío / retiro: bien visible */
-    sp.querySelectorAll('.product-shipping-wrapper *:not(.dkg)').forEach(function (e) {
-      if (e.childElementCount === 0 && /^\s*gratis!?\s*$/i.test(e.textContent)) { e.classList.add('dkg'); e.textContent = 'GRATIS'; }
+    sp.querySelectorAll('.product-shipping-wrapper *:not(.dkg-t)').forEach(function (e) {
+      if (e.childElementCount === 0 && /^\s*gratis!?\s*$/i.test(e.textContent)) { e.classList.add('dkg-t'); e.textContent = 'GRATIS'; }
     });
     porcion();
     envio(sp);

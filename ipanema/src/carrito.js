@@ -274,6 +274,9 @@
     drkSumar.datos(url, function (o) {
       var list = m.querySelector('.js-ajax-cart-list'); if (!list) return;
       if (!o) { if (box) box.style.display = 'none'; return; }
+      /* puede haber quedado otro de una llamada anterior: dejar uno solo */
+      var todos = document.querySelectorAll('#dkcar-sug'); for (var i = 1; i < todos.length; i++) todos[i].remove();
+      box = todos[0] || null;
       if (!box) { box = document.createElement('div'); box.id = 'dkcar-sug'; list.parentNode.insertBefore(box, list.nextSibling); }
       if (box._url !== url) {
         box._url = url;

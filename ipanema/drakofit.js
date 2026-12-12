@@ -1015,6 +1015,9 @@
     drkSumar.datos(url, function (o) {
       var list = m.querySelector('.js-ajax-cart-list'); if (!list) return;
       if (!o) { if (box) box.style.display = 'none'; return; }
+      /* puede haber quedado otro de una llamada anterior: dejar uno solo */
+      var todos = document.querySelectorAll('#dkcar-sug'); for (var i = 1; i < todos.length; i++) todos[i].remove();
+      box = todos[0] || null;
       if (!box) { box = document.createElement('div'); box.id = 'dkcar-sug'; list.parentNode.insertBefore(box, list.nextSibling); }
       if (box._url !== url) {
         box._url = url;
@@ -1218,6 +1221,7 @@
     '#dkf-lt .lt-j{margin-top:10px;font-size:12.5px;color:#4a4540}',
     '#dkf-lt .lt-s{display:block;width:100%;margin-top:8px;height:36px;padding:0 10px;border:1px solid #d9d2c8;border-radius:8px;background:#fff;font-family:' + I + ';font-size:13px;color:#141414}',
     /* GRATIS bien visible */
+    '.dkg-t{color:#1f6f3f!important;font-weight:800!important;letter-spacing:.04em;background:none!important}',
     '.dkg{display:inline-block;padding:1px 7px;border-radius:5px;background:#1f6f3f;color:#fff!important;font-weight:800;font-size:.92em;letter-spacing:.04em;text-transform:uppercase;line-height:1.5}',
     /* opiniones */
     '#dkf-op{margin:8px 0 26px;font-family:' + I + '}',
@@ -1477,8 +1481,8 @@
       }
     }
     /* "Gratis" de las opciones de envío / retiro: bien visible */
-    sp.querySelectorAll('.product-shipping-wrapper *:not(.dkg)').forEach(function (e) {
-      if (e.childElementCount === 0 && /^\s*gratis!?\s*$/i.test(e.textContent)) { e.classList.add('dkg'); e.textContent = 'GRATIS'; }
+    sp.querySelectorAll('.product-shipping-wrapper *:not(.dkg-t)').forEach(function (e) {
+      if (e.childElementCount === 0 && /^\s*gratis!?\s*$/i.test(e.textContent)) { e.classList.add('dkg-t'); e.textContent = 'GRATIS'; }
     });
     porcion();
     envio(sp);
@@ -2197,7 +2201,10 @@
     /* solicitar stock */
     '.dks-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:14px 16px;border-radius:8px;background:#25D366;color:#fff!important;font-weight:700;font-size:15px;text-decoration:none;border:0;box-shadow:0 0 12px rgba(37,211,102,.35)}',
     '.dks-btn:hover{filter:brightness(1.05)}',
-    '.dks-nota{margin:8px 0 14px;font-size:13px;color:#4a4540;text-align:center}',
+    '.dks-nota{margin:10px 0 14px;padding:10px 12px;border-radius:10px;background:#fbf3f4;border:1px solid #ecd3d8;font-size:13.5px;line-height:1.45;color:#800020;text-align:center}',
+    '.dks-nota b{display:block;font-size:14.5px;font-weight:800;color:#800020}',
+    '.dks-oculto{display:none!important}',
+    '.dks-btn.en-fila{margin-top:0;flex:1 1 auto;min-height:50px;font-size:16px}',
     ''
   ].join('');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -2313,7 +2320,7 @@
     var btn = form.querySelector('input.js-addtocart:not(.js-addtocart-placeholder), button.js-addtocart:not(.js-addtocart-placeholder)') || form.querySelector('.js-addtocart'); if (!btn) return;
     var sin = btn.disabled || btn.classList.contains('nostock') || /sin stock/i.test(btn.value || btn.textContent || '');
     var a = form.querySelector('.dks-btn'), nota = form.querySelector('.dks-nota');
-    if (!sin) { if (a) a.remove(); if (nota) nota.remove(); return; }
+    if (!sin) { if (a) a.remove(); if (nota) nota.remove(); btn.classList.remove('dks-oculto'); return; }
     var qs = form.closest('#quickshop-modal');
     var nombre = ((qs ? qs.querySelector('.js-item-name, .js-quickshop-modal-title, h2, h3') : document.querySelector('.js-product-name')) || {}).textContent || document.title;
     var link = qs ? ((qs.querySelector('a[href*="/productos/"]') || {}).href || ultimo) : location.href;
@@ -2325,14 +2332,17 @@
     var href = 'https://wa.me/' + WSP + '?text=' + encodeURIComponent(msg);
     if (!a) {
       a = document.createElement('a'); a.className = 'dks-btn'; a.target = '_blank'; a.rel = 'noopener';
-      a.innerHTML = WA + ' Solicitar este producto';
+      a.innerHTML = WA + ' Solicitar stock';
       a.setAttribute('aria-label', 'Solicitar stock por WhatsApp');
+      /* va en el lugar del botón gris "Sin stock" */
+      a.classList.add('en-fila');
+      btn.parentNode.insertBefore(a, btn.nextSibling);
       var ref = btn.closest('.product-actions') || btn.parentNode;
       nota = document.createElement('div'); nota.className = 'dks-nota';
-      nota.textContent = 'No lo tenemos ahora, pero lo podemos pedir para vos. Solicitalo y te confirmamos precio y cuándo llega por WhatsApp.';
+      nota.innerHTML = '<b>Este sabor está agotado.</b> Mandanos el mensaje armado y lo traemos para vos: te confirmamos precio y cuándo llega.';
       ref.parentNode.insertBefore(nota, ref.nextSibling);
-      ref.parentNode.insertBefore(a, nota);
     }
+    btn.classList.add('dks-oculto');
     a.href = href;
   }
 
