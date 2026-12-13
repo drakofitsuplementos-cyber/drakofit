@@ -99,6 +99,8 @@ Salir del modo prueba: `?drk=normal`.
 - Al subir un precio nunca quedar más caro que el competidor más barato. Combos = sueltos −3%.
 - Tareas programadas: control de precios los lunes (manda propuesta por mail, no aplica sin OK);
   combos/stock 3 veces por día + aviso de suba de Pitbull a la mañana; ranking de ganancia el día 1 de cada mes.
+- IDs: lunes `trig_01P8tQSdMd9QfLq7cFutVLLN` · combos/Pitbull `trig_01DLfkeBQ4R72zN71Ny2Hqbm` · mensual `trig_012dB3aAwwqhRTR55Qu5Bq5J`
+  (necesitan conectores Tienda Nube, Gmail, Google Drive y Google Sheets agregados por el dueño).
 - Mínimo para 2 cuotas sin interés: el dueño lo sube a mano en el panel de pagos (no hay API).
 
 ## Fuera de alcance
