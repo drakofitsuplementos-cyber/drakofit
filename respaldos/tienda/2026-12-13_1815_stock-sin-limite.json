@@ -3,7 +3,41 @@
  "motivo": "pasar de stock sin límite a stock real (pedido del dueño)",
  "tipo": "productos",
  "antes": [
-  {"id": 357209468, "name": "STAR NUTRITION - CREATINA MONOHIDRATADA 300G DOYPACK", "variants": [{"id": 1594770045, "sabor": "Neutro", "stock": null}, {"id": 1594770046, "sabor": "Frutos rojos", "stock": null}]},
-  {"id": 357209538, "name": "STAR NUTRITION - COLLAGEN PLUS LIMON 360G", "variants": [{"id": 1564159735, "stock": null}]}
+  {
+   "id": 357209468,
+   "name": "STAR NUTRITION - CREATINA MONOHIDRATADA 300G DOYPACK",
+   "variants": [
+    {
+     "id": 1594770045,
+     "sabor": "Neutro",
+     "stock": null
+    },
+    {
+     "id": 1594770046,
+     "sabor": "Frutos rojos",
+     "stock": null
+    }
+   ]
+  },
+  {
+   "id": 357209538,
+   "name": "STAR NUTRITION - COLLAGEN PLUS LIMON 360G",
+   "variants": [
+    {
+     "id": 1564159735,
+     "stock": null
+    }
+   ]
+  },
+  {
+   "id": 357209542,
+   "name": "STAR NUTRITION - COLLAGEN SPORT NARANJA 360G",
+   "variants": [
+    {
+     "id": 1564159756,
+     "stock": null
+    }
+   ]
+  }
  ]
 }
