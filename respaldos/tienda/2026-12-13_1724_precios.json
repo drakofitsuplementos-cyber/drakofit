@@ -1,0 +1,1469 @@
+{
+ "fecha": "2026-12-13T17:24:00-03:00",
+ "motivo": "actualizacion de precios segun competencia y proveedores (OK del dueño)",
+ "tipo": "productos",
+ "antes": [
+  {
+   "id": 357209181,
+   "name": "ENA - DIET PROTEIN",
+   "variants": [
+    {
+     "id": 1564158802,
+     "price": "95363.32",
+     "promotional_price": "81058.82"
+    },
+    {
+     "id": 1564158813,
+     "price": "95363.32",
+     "promotional_price": "81058.82"
+    }
+   ]
+  },
+  {
+   "id": 357209208,
+   "name": "ENA - WHEY PROTEIN TRUEMADE 2LB",
+   "variants": [
+    {
+     "id": 1564158894,
+     "price": "109204.15",
+     "promotional_price": "92823.53"
+    },
+    {
+     "id": 1564158897,
+     "price": "109204.15",
+     "promotional_price": "92823.53"
+    },
+    {
+     "id": 1564158899,
+     "price": "109204.15",
+     "promotional_price": "92823.53"
+    },
+    {
+     "id": 1564158901,
+     "price": "109204.15",
+     "promotional_price": "92823.53"
+    },
+    {
+     "id": 1564158907,
+     "price": "109204.15",
+     "promotional_price": "92823.53"
+    }
+   ]
+  },
+  {
+   "id": 357209233,
+   "name": "ENA - ULTRA MASS 1.5KG",
+   "variants": [
+    {
+     "id": 1564158933,
+     "price": "64913.49",
+     "promotional_price": "55176.47"
+    },
+    {
+     "id": 1564158937,
+     "price": "64913.49",
+     "promotional_price": "55176.47"
+    }
+   ]
+  },
+  {
+   "id": 357209389,
+   "name": "ENA - PROTEIN BAR 16 UNIDADES",
+   "variants": [
+    {
+     "id": 1564159284,
+     "price": "38615.92",
+     "promotional_price": "32823.53"
+    },
+    {
+     "id": 1564159294,
+     "price": "38615.92",
+     "promotional_price": "32823.53"
+    },
+    {
+     "id": 1564159299,
+     "price": "38615.92",
+     "promotional_price": "32823.53"
+    },
+    {
+     "id": 1564159302,
+     "price": "38615.92",
+     "promotional_price": "32823.53"
+    }
+   ]
+  },
+  {
+   "id": 357209465,
+   "name": "STAR NUTRITION - CREATINA 500GRS",
+   "variants": [
+    {
+     "id": 1564159472,
+     "price": "53425.61",
+     "promotional_price": "45411.76"
+    }
+   ]
+  },
+  {
+   "id": 357209468,
+   "name": "STAR NUTRITION - CREATINA MONOHIDRATADA 300G DOYPACK",
+   "variants": [
+    {
+     "id": 1594770045,
+     "price": "31833.91",
+     "promotional_price": "27058.82"
+    },
+    {
+     "id": 1594770046,
+     "price": "31833.91",
+     "promotional_price": "27058.82"
+    }
+   ]
+  },
+  {
+   "id": 357209472,
+   "name": "STAR NUTRITION - PREWORK V8",
+   "variants": [
+    {
+     "id": 1564159487,
+     "price": "41384.08",
+     "promotional_price": "35176.47"
+    },
+    {
+     "id": 1564159492,
+     "price": "41384.08",
+     "promotional_price": "35176.47"
+    },
+    {
+     "id": 1564159496,
+     "price": "41384.08",
+     "promotional_price": "35176.47"
+    },
+    {
+     "id": 1564159501,
+     "price": "41384.08",
+     "promotional_price": "35176.47"
+    }
+   ]
+  },
+  {
+   "id": 357209538,
+   "name": "STAR NUTRITION - COLLAGEN PLUS LIMON 360G",
+   "variants": [
+    {
+     "id": 1564159735,
+     "price": "31003.46",
+     "promotional_price": "26352.94"
+    }
+   ]
+  },
+  {
+   "id": 357209546,
+   "name": "STAR NUTRITION - COLÁGENO HIDROLIZADO LIMÓN 210G",
+   "variants": [
+    {
+     "id": 1564159780,
+     "price": "22837.37",
+     "promotional_price": "19411.76"
+    },
+    {
+     "id": 1564159803,
+     "price": "22837.37",
+     "promotional_price": "19411.76"
+    }
+   ]
+  },
+  {
+   "id": 357209551,
+   "name": "STAR NUTRITION - CITRATO DE MAGNESIO 60 CAPS",
+   "variants": [
+    {
+     "id": 1564159820,
+     "price": "22006.92",
+     "promotional_price": "18705.88"
+    }
+   ]
+  },
+  {
+   "id": 357209554,
+   "name": "STAR NUTRITION - MAGNESIO 500GRS",
+   "variants": [
+    {
+     "id": 1564159844,
+     "price": "35847.75",
+     "promotional_price": "30470.59"
+    },
+    {
+     "id": 1564159867,
+     "price": "35847.75",
+     "promotional_price": "30470.59"
+    }
+   ]
+  },
+  {
+   "id": 357209557,
+   "name": "STAR NUTRITION - CAFFEINE 200MG 30 CAPS",
+   "variants": [
+    {
+     "id": 1564159886,
+     "price": "12318.34",
+     "promotional_price": "10470.59"
+    }
+   ]
+  },
+  {
+   "id": 357209568,
+   "name": "STAR NUTRITION - MULTIVITAMINICO ALL IN ONE 60 COMPRIMIDOS",
+   "variants": [
+    {
+     "id": 1564159957,
+     "price": "26989.62",
+     "promotional_price": "22941.18"
+    }
+   ]
+  },
+  {
+   "id": 357209575,
+   "name": "STAR NUTRITION - OMEGA 3 FISH OIL 60 CAPS",
+   "variants": [
+    {
+     "id": 1564160005,
+     "price": "40830.45",
+     "promotional_price": "34705.88"
+    }
+   ]
+  },
+  {
+   "id": 357209599,
+   "name": "STAR NUTRITION - HMB 180 CAPS",
+   "variants": [
+    {
+     "id": 1564160194,
+     "price": "33910.03",
+     "promotional_price": "28823.53"
+    }
+   ]
+  },
+  {
+   "id": 357209600,
+   "name": "STAR NUTRITION - RESVERATROL 60 CAPS",
+   "variants": [
+    {
+     "id": 1564160218,
+     "price": "25190.31",
+     "promotional_price": "21411.76"
+    }
+   ]
+  },
+  {
+   "id": 357209604,
+   "name": "STAR NUTRITION - THERMO FUEL 120CAPS",
+   "variants": [
+    {
+     "id": 1564160239,
+     "price": "25605.54",
+     "promotional_price": "21764.71"
+    }
+   ]
+  },
+  {
+   "id": 357209608,
+   "name": "STAR NUTRITION - ZMA 90 CAPS",
+   "variants": [
+    {
+     "id": 1564160262,
+     "price": "20069.20",
+     "promotional_price": "17058.82"
+    }
+   ]
+  },
+  {
+   "id": 357209623,
+   "name": "GOLD - 100% WHEY PROTEIN 5LBS",
+   "variants": [
+    {
+     "id": 1564160362,
+     "price": "249411.76",
+     "promotional_price": "212000.00"
+    },
+    {
+     "id": 1564160386,
+     "price": "249411.76",
+     "promotional_price": "212000.00"
+    },
+    {
+     "id": 1564160404,
+     "price": "249411.76",
+     "promotional_price": "212000.00"
+    },
+    {
+     "id": 1607036291,
+     "price": "249411.76",
+     "promotional_price": "212000.00"
+    }
+   ]
+  },
+  {
+   "id": 357209636,
+   "name": "GOLD - VEGETAL PROTEIN ISOLATE 2LBS",
+   "variants": [
+    {
+     "id": 1564160469,
+     "price": "50657.44",
+     "promotional_price": "43058.82"
+    },
+    {
+     "id": 1564160488,
+     "price": "50657.44",
+     "promotional_price": "43058.82"
+    },
+    {
+     "id": 1564160507,
+     "price": "50657.44",
+     "promotional_price": "43058.82"
+    }
+   ]
+  },
+  {
+   "id": 357209664,
+   "name": "GOLD NUTRITION - CREATINA 300G DOYPACK",
+   "variants": [
+    {
+     "id": 1564160554,
+     "price": "35294.12",
+     "promotional_price": "30000.00"
+    }
+   ]
+  },
+  {
+   "id": 357209746,
+   "name": "GOLD - NAD 30 CAPS",
+   "variants": [
+    {
+     "id": 1564160718,
+     "price": "27543.25",
+     "promotional_price": "23411.76"
+    }
+   ]
+  },
+  {
+   "id": 357209756,
+   "name": "GOLD - SHAKER GOLD CON COMPARTIMENTO",
+   "variants": [
+    {
+     "id": 1564160740,
+     "price": "9688.58",
+     "promotional_price": "8235.29"
+    },
+    {
+     "id": 1564160752,
+     "price": "9688.58",
+     "promotional_price": "8235.29"
+    }
+   ]
+  },
+  {
+   "id": 357209768,
+   "name": "ONE FIT - CREATINA 200G",
+   "variants": [
+    {
+     "id": 1564160765,
+     "price": "20069.20",
+     "promotional_price": "17058.82"
+    }
+   ]
+  },
+  {
+   "id": 357209783,
+   "name": "GENTECH - CREATINA DOYPACK 250G",
+   "variants": [
+    {
+     "id": 1564160839,
+     "price": "38339.10",
+     "promotional_price": "32588.24"
+    }
+   ]
+  },
+  {
+   "id": 357209792,
+   "name": "BSN - CREATINA 309G",
+   "variants": [
+    {
+     "id": 1564160865,
+     "price": "60207.61",
+     "promotional_price": "51176.47"
+    }
+   ]
+  },
+  {
+   "id": 357209807,
+   "name": "2x Pancakes Granger",
+   "variants": [
+    {
+     "id": 1594768052,
+     "price": "35986.16",
+     "promotional_price": "30588.24"
+    },
+    {
+     "id": 1594768053,
+     "price": "35986.16",
+     "promotional_price": "30588.24"
+    }
+   ]
+  },
+  {
+   "id": 357209814,
+   "name": "2x Proteína One Fit + Omega 3 One Fit + Creatina Star 300g",
+   "variants": [
+    {
+     "id": 1564160941,
+     "price": "150726.64",
+     "promotional_price": "128117.65"
+    },
+    {
+     "id": 1564160946,
+     "price": "150726.64",
+     "promotional_price": "128117.65"
+    }
+   ]
+  },
+  {
+   "id": 357209837,
+   "name": "3x Creatina One Fit 200g",
+   "variants": [
+    {
+     "id": 1564160993,
+     "price": "47474.05",
+     "promotional_price": "40352.94"
+    }
+   ]
+  },
+  {
+   "id": 357209839,
+   "name": "3x Creatina Star 300g",
+   "variants": [
+    {
+     "id": 1564160995,
+     "price": "94948.10",
+     "promotional_price": "80705.88"
+    }
+   ]
+  },
+  {
+   "id": 359801872,
+   "name": "OPTIMUM NUTRITION - CREATINA MONOHIDRATO 300G",
+   "variants": [
+    {
+     "id": 1572739856,
+     "price": "55363.32",
+     "promotional_price": "47058.82"
+    }
+   ]
+  },
+  {
+   "id": 359801876,
+   "name": "Proteína ENA + Creatina Gold 300g",
+   "variants": [
+    {
+     "id": 1575431634,
+     "price": "111972.32",
+     "promotional_price": "95176.47"
+    },
+    {
+     "id": 1575431642,
+     "price": "111972.32",
+     "promotional_price": "95176.47"
+    }
+   ]
+  },
+  {
+   "id": 359801886,
+   "name": "Pre-Entreno ENA + Beta Alanina Star + Creatina Star 300g",
+   "variants": [
+    {
+     "id": 1572739875,
+     "price": "105605.54",
+     "promotional_price": "89764.71"
+    }
+   ]
+  },
+  {
+   "id": 359801893,
+   "name": "2x Proteína ENA",
+   "variants": [
+    {
+     "id": 1575431655,
+     "price": "159031.14",
+     "promotional_price": "135176.47"
+    },
+    {
+     "id": 1575431662,
+     "price": "159031.14",
+     "promotional_price": "135176.47"
+    }
+   ]
+  },
+  {
+   "id": 359801897,
+   "name": "2x Colágeno Star",
+   "variants": [
+    {
+     "id": 1572739888,
+     "price": "44844.29",
+     "promotional_price": "38117.65"
+    }
+   ]
+  },
+  {
+   "id": 359801900,
+   "name": "Colágeno Star + Vitamina C Star",
+   "variants": [
+    {
+     "id": 1572739895,
+     "price": "33079.58",
+     "promotional_price": "28117.65"
+    }
+   ]
+  },
+  {
+   "id": 359801903,
+   "name": "Proteína Vegana Star + Creatina One Fit 200g",
+   "variants": [
+    {
+     "id": 1572739911,
+     "price": "74878.89",
+     "promotional_price": "63647.06"
+    }
+   ]
+  },
+  {
+   "id": 359801905,
+   "name": "Colágeno Sport Star + Vitamina C Star",
+   "variants": [
+    {
+     "id": 1572739927,
+     "price": "42214.53",
+     "promotional_price": "35882.35"
+    }
+   ]
+  },
+  {
+   "id": 359801909,
+   "name": "Colágeno Plus Star + Vitamina C Star",
+   "variants": [
+    {
+     "id": 1572739945,
+     "price": "40000.00",
+     "promotional_price": "34000.00"
+    }
+   ]
+  },
+  {
+   "id": 359801914,
+   "name": "Proteína ENA + Creatina ENA 300g",
+   "variants": [
+    {
+     "id": 1575431684,
+     "price": "114740.48",
+     "promotional_price": "97529.41"
+    },
+    {
+     "id": 1575431693,
+     "price": "114740.48",
+     "promotional_price": "97529.41"
+    }
+   ]
+  },
+  {
+   "id": 359801922,
+   "name": "Proteína Body Advance + Creatina One Fit 200g",
+   "variants": [
+    {
+     "id": 1575431728,
+     "price": "66297.58",
+     "promotional_price": "56352.94"
+    },
+    {
+     "id": 1575431737,
+     "price": "66297.58",
+     "promotional_price": "56352.94"
+    },
+    {
+     "id": 1575431741,
+     "price": "66297.58",
+     "promotional_price": "56352.94"
+    },
+    {
+     "id": 1575431746,
+     "price": "66297.58",
+     "promotional_price": "56352.94"
+    }
+   ]
+  },
+  {
+   "id": 365361493,
+   "name": "ONE FIT - CITRATO DE MAGNESIO 150G",
+   "variants": [
+    {
+     "id": 1590338394,
+     "price": "11626.30",
+     "promotional_price": "9882.35"
+    }
+   ]
+  },
+  {
+   "id": 365361497,
+   "name": "One Fit - Proteina + Magnesio 150g",
+   "variants": [
+    {
+     "id": 1590338409,
+     "price": "70311.42",
+     "promotional_price": "59764.71"
+    },
+    {
+     "id": 1590338413,
+     "price": "70311.42",
+     "promotional_price": "59764.71"
+    },
+    {
+     "id": 1590338417,
+     "price": "70311.42",
+     "promotional_price": "59764.71"
+    },
+    {
+     "id": 1590338419,
+     "price": "70311.42",
+     "promotional_price": "59764.71"
+    },
+    {
+     "id": 1590338421,
+     "price": "70311.42",
+     "promotional_price": "59764.71"
+    }
+   ]
+  },
+  {
+   "id": 365361503,
+   "name": "One Fit - Proteina + Creatina 200g",
+   "variants": [
+    {
+     "id": 1590338427,
+     "price": "79169.55",
+     "promotional_price": "67294.12"
+    },
+    {
+     "id": 1590338434,
+     "price": "79169.55",
+     "promotional_price": "67294.12"
+    },
+    {
+     "id": 1590338436,
+     "price": "79169.55",
+     "promotional_price": "67294.12"
+    },
+    {
+     "id": 1590338438,
+     "price": "79169.55",
+     "promotional_price": "67294.12"
+    },
+    {
+     "id": 1590338439,
+     "price": "79169.55",
+     "promotional_price": "67294.12"
+    }
+   ]
+  },
+  {
+   "id": 365361510,
+   "name": "One Fit - 2x Proteina",
+   "variants": [
+    {
+     "id": 1590338441,
+     "price": "120553.63",
+     "promotional_price": "102470.59"
+    },
+    {
+     "id": 1590338444,
+     "price": "120553.63",
+     "promotional_price": "102470.59"
+    },
+    {
+     "id": 1590338448,
+     "price": "120553.63",
+     "promotional_price": "102470.59"
+    },
+    {
+     "id": 1590338461,
+     "price": "120553.63",
+     "promotional_price": "102470.59"
+    },
+    {
+     "id": 1590338462,
+     "price": "120553.63",
+     "promotional_price": "102470.59"
+    }
+   ]
+  },
+  {
+   "id": 365361513,
+   "name": "One Fit - 2x Proteina + 2x Creatina 200g",
+   "variants": [
+    {
+     "id": 1590338463,
+     "price": "158062.28",
+     "promotional_price": "134352.94"
+    },
+    {
+     "id": 1590338464,
+     "price": "158062.28",
+     "promotional_price": "134352.94"
+    },
+    {
+     "id": 1590338467,
+     "price": "158062.28",
+     "promotional_price": "134352.94"
+    },
+    {
+     "id": 1590338468,
+     "price": "158062.28",
+     "promotional_price": "134352.94"
+    },
+    {
+     "id": 1590338470,
+     "price": "158062.28",
+     "promotional_price": "134352.94"
+    }
+   ]
+  },
+  {
+   "id": 365361520,
+   "name": "One Fit - Proteina + Creatina + Magnesio",
+   "variants": [
+    {
+     "id": 1590338472,
+     "price": "89134.95",
+     "promotional_price": "75764.71"
+    },
+    {
+     "id": 1590338475,
+     "price": "89134.95",
+     "promotional_price": "75764.71"
+    },
+    {
+     "id": 1590338479,
+     "price": "89134.95",
+     "promotional_price": "75764.71"
+    },
+    {
+     "id": 1590338482,
+     "price": "89134.95",
+     "promotional_price": "75764.71"
+    },
+    {
+     "id": 1590338487,
+     "price": "89134.95",
+     "promotional_price": "75764.71"
+    }
+   ]
+  },
+  {
+   "id": 365361527,
+   "name": "One Fit - Proteina + 2 Creatinas 200g",
+   "variants": [
+    {
+     "id": 1590338506,
+     "price": "97854.67",
+     "promotional_price": "83176.47"
+    },
+    {
+     "id": 1590338507,
+     "price": "97854.67",
+     "promotional_price": "83176.47"
+    },
+    {
+     "id": 1590338509,
+     "price": "97854.67",
+     "promotional_price": "83176.47"
+    },
+    {
+     "id": 1590338511,
+     "price": "97854.67",
+     "promotional_price": "83176.47"
+    },
+    {
+     "id": 1590338512,
+     "price": "97854.67",
+     "promotional_price": "83176.47"
+    }
+   ]
+  },
+  {
+   "id": 365958980,
+   "name": "STAR NUTRITION - CREATINE & WHEY PROTEIN TODO EN UNO 910G",
+   "variants": [
+    {
+     "id": 1592082043,
+     "price": "99100.35",
+     "promotional_price": "84235.29"
+    },
+    {
+     "id": 1592082044,
+     "price": "99100.35",
+     "promotional_price": "84235.29"
+    }
+   ]
+  },
+  {
+   "id": 369192024,
+   "name": "BODY ADVANCE - WHEY PROTEIN 2LB DOYPACK",
+   "variants": [
+    {
+     "id": 1603205883,
+     "price": "44290.66",
+     "promotional_price": "37647.06"
+    },
+    {
+     "id": 1603205884,
+     "price": "44290.66",
+     "promotional_price": "37647.06"
+    },
+    {
+     "id": 1652070240,
+     "price": "44290.66",
+     "promotional_price": "37647.06"
+    }
+   ]
+  },
+  {
+   "id": 370983196,
+   "name": "Combo ENA Truemade Whey 2lb + Creatina Monohidrato 300g",
+   "variants": [
+    {
+     "id": 1608973136,
+     "price": "142422.15",
+     "promotional_price": "121058.82"
+    },
+    {
+     "id": 1608973143,
+     "price": "142422.15",
+     "promotional_price": "121058.82"
+    },
+    {
+     "id": 1608973182,
+     "price": "142422.15",
+     "promotional_price": "121058.82"
+    },
+    {
+     "id": 1608973206,
+     "price": "142422.15",
+     "promotional_price": "121058.82"
+    },
+    {
+     "id": 1608973215,
+     "price": "142422.15",
+     "promotional_price": "121058.82"
+    }
+   ]
+  },
+  {
+   "id": 357209188,
+   "name": "ENA - ISOPROT 2LB",
+   "variants": [
+    {
+     "id": 1564158833,
+     "price": "132871.97",
+     "promotional_price": "112941.18"
+    },
+    {
+     "id": 1564158837,
+     "price": "132871.97",
+     "promotional_price": "112941.18"
+    }
+   ]
+  },
+  {
+   "id": 357209191,
+   "name": "ENA - STARTER PROTEIN 400GRS",
+   "variants": [
+    {
+     "id": 1564158841,
+     "price": "48304.50",
+     "promotional_price": "41058.82"
+    }
+   ]
+  },
+  {
+   "id": 357209196,
+   "name": "ENA - TM WHEY COLLAGEN 1,7LB",
+   "variants": [
+    {
+     "id": 1564158848,
+     "price": "70726.64",
+     "promotional_price": "60117.65"
+    },
+    {
+     "id": 1564158858,
+     "price": "70726.64",
+     "promotional_price": "60117.65"
+    }
+   ]
+  },
+  {
+   "id": 357209222,
+   "name": "ENA - WHEY PROTEIN TRUEMADE 5LB",
+   "variants": [
+    {
+     "id": 1564158915,
+     "price": "257993.08",
+     "promotional_price": "219294.12"
+    },
+    {
+     "id": 1564158919,
+     "price": "257993.08",
+     "promotional_price": "219294.12"
+    },
+    {
+     "id": 1564158920,
+     "price": "257993.08",
+     "promotional_price": "219294.12"
+    },
+    {
+     "id": 1564158921,
+     "price": "257993.08",
+     "promotional_price": "219294.12"
+    }
+   ]
+  },
+  {
+   "id": 357209230,
+   "name": "ENA - WHEY X PRO 2LB",
+   "variants": [
+    {
+     "id": 1564158929,
+     "price": "102698.96",
+     "promotional_price": "87294.12"
+    },
+    {
+     "id": 1564158931,
+     "price": "102698.96",
+     "promotional_price": "87294.12"
+    }
+   ]
+  },
+  {
+   "id": 357209243,
+   "name": "ENA - CREATINA + ELECTROLITOS 302GRS",
+   "variants": [
+    {
+     "id": 1564158944,
+     "price": "34878.89",
+     "promotional_price": "29647.06"
+    },
+    {
+     "id": 1564158948,
+     "price": "34878.89",
+     "promotional_price": "29647.06"
+    }
+   ]
+  },
+  {
+   "id": 357209248,
+   "name": "ENA - CREATINA 150GRS",
+   "variants": [
+    {
+     "id": 1564158950,
+     "price": "22837.37",
+     "promotional_price": "19411.76"
+    }
+   ]
+  },
+  {
+   "id": 357209255,
+   "name": "ENA - CREATINA 1KG",
+   "variants": [
+    {
+     "id": 1564158955,
+     "price": "102422.15",
+     "promotional_price": "87058.82"
+    }
+   ]
+  },
+  {
+   "id": 357209269,
+   "name": "ENA - OXIDO NITRICO 210GRS",
+   "variants": [
+    {
+     "id": 1564158977,
+     "price": "26020.76",
+     "promotional_price": "22117.65"
+    }
+   ]
+  },
+  {
+   "id": 357209274,
+   "name": "ENA - PRE WAR 400GRS",
+   "variants": [
+    {
+     "id": 1564158981,
+     "price": "43044.98",
+     "promotional_price": "36588.24"
+    },
+    {
+     "id": 1564159000,
+     "price": "43044.98",
+     "promotional_price": "36588.24"
+    }
+   ]
+  },
+  {
+   "id": 357209334,
+   "name": "ENA - CAFEINA 60CAPS",
+   "variants": [
+    {
+     "id": 1564159173,
+     "price": "16332.18",
+     "promotional_price": "13882.35"
+    }
+   ]
+  },
+  {
+   "id": 357209343,
+   "name": "ENA - OMEGA 3 FISH OIL 60 CAPS",
+   "variants": [
+    {
+     "id": 1564159181,
+     "price": "42214.53",
+     "promotional_price": "35882.35"
+    }
+   ]
+  },
+  {
+   "id": 357209373,
+   "name": "ENA - HYDROXY MAX BLACK 120TABS",
+   "variants": [
+    {
+     "id": 1564159255,
+     "price": "18961.94",
+     "promotional_price": "16117.65"
+    }
+   ]
+  },
+  {
+   "id": 357209377,
+   "name": "ENA - HYDROXY MAX NIGHT 120TABS",
+   "variants": [
+    {
+     "id": 1564159258,
+     "price": "16885.81",
+     "promotional_price": "14352.94"
+    }
+   ]
+  },
+  {
+   "id": 357209399,
+   "name": "STAR NUTRITION - COLLAGEN WHEY 2LB",
+   "variants": [
+    {
+     "id": 1564159304,
+     "price": "85813.15",
+     "promotional_price": "72941.18"
+    }
+   ]
+  },
+  {
+   "id": 357209404,
+   "name": "STAR NUTRITION - JUST PLANT 2LB",
+   "variants": [
+    {
+     "id": 1564159313,
+     "price": "55363.32",
+     "promotional_price": "47058.82"
+    }
+   ]
+  },
+  {
+   "id": 357209410,
+   "name": "STAR NUTRITION - NITRO WHEY 2LB",
+   "variants": [
+    {
+     "id": 1564159331,
+     "price": "123183.39",
+     "promotional_price": "104705.88"
+    },
+    {
+     "id": 1564159344,
+     "price": "123183.39",
+     "promotional_price": "104705.88"
+    },
+    {
+     "id": 1564159348,
+     "price": "123183.39",
+     "promotional_price": "104705.88"
+    }
+   ]
+  },
+  {
+   "id": 357209435,
+   "name": "STAR NUTRITION - WHEY PROTEIN PLATINUM 1KG POTE",
+   "variants": [
+    {
+     "id": 1564159399,
+     "price": "119861.59",
+     "promotional_price": "101882.35"
+    },
+    {
+     "id": 1564159404,
+     "price": "119861.59",
+     "promotional_price": "101882.35"
+    },
+    {
+     "id": 1564159410,
+     "price": "119861.59",
+     "promotional_price": "101882.35"
+    },
+    {
+     "id": 1564159417,
+     "price": "119861.59",
+     "promotional_price": "101882.35"
+    },
+    {
+     "id": 1564159424,
+     "price": "119861.59",
+     "promotional_price": "101882.35"
+    }
+   ]
+  },
+  {
+   "id": 357209453,
+   "name": "STAR NUTRITION - MUTANT MASS 5 KG",
+   "variants": [
+    {
+     "id": 1564159451,
+     "price": "207197.23",
+     "promotional_price": "176117.65"
+    },
+    {
+     "id": 1564159455,
+     "price": "207197.23",
+     "promotional_price": "176117.65"
+    },
+    {
+     "id": 1564159458,
+     "price": "207197.23",
+     "promotional_price": "176117.65"
+    },
+    {
+     "id": 1564159461,
+     "price": "207197.23",
+     "promotional_price": "176117.65"
+    }
+   ]
+  },
+  {
+   "id": 357209483,
+   "name": "STAR NUTRITION - PUMP 3D RIPPED 315GRS",
+   "variants": [
+    {
+     "id": 1564159507,
+     "price": "46920.42",
+     "promotional_price": "39882.35"
+    },
+    {
+     "id": 1564159513,
+     "price": "46920.42",
+     "promotional_price": "39882.35"
+    }
+   ]
+  },
+  {
+   "id": 357209485,
+   "name": "STAR NUTRITION - TNT-DYNAMITE 240GRS",
+   "variants": [
+    {
+     "id": 1564159518,
+     "price": "30311.42",
+     "promotional_price": "25764.71"
+    },
+    {
+     "id": 1564159522,
+     "price": "30311.42",
+     "promotional_price": "25764.71"
+    },
+    {
+     "id": 1564159530,
+     "price": "30311.42",
+     "promotional_price": "25764.71"
+    }
+   ]
+  },
+  {
+   "id": 357209506,
+   "name": "STAR NUTRITION - CITRULLINE 300GRS",
+   "variants": [
+    {
+     "id": 1564159560,
+     "price": "66297.58",
+     "promotional_price": "56352.94"
+    }
+   ]
+  },
+  {
+   "id": 357209520,
+   "name": "STAR NUTRITION - GLUTAMINE 300GRS",
+   "variants": [
+    {
+     "id": 1564159632,
+     "price": "43183.39",
+     "promotional_price": "36705.88"
+    }
+   ]
+  },
+  {
+   "id": 357209522,
+   "name": "STAR NUTRITION - MTOR BCAA 270GRS",
+   "variants": [
+    {
+     "id": 1564159647,
+     "price": "41799.31",
+     "promotional_price": "35529.41"
+    },
+    {
+     "id": 1564159659,
+     "price": "41799.31",
+     "promotional_price": "35529.41"
+    },
+    {
+     "id": 1564159672,
+     "price": "41799.31",
+     "promotional_price": "35529.41"
+    },
+    {
+     "id": 1564159683,
+     "price": "41799.31",
+     "promotional_price": "35529.41"
+    }
+   ]
+  },
+  {
+   "id": 357209577,
+   "name": "STAR NUTRITION - HYDROPLUS ENDURANCE 700GRS",
+   "variants": [
+    {
+     "id": 1564160031,
+     "price": "24775.09",
+     "promotional_price": "21058.82"
+    },
+    {
+     "id": 1564160051,
+     "price": "24775.09",
+     "promotional_price": "21058.82"
+    }
+   ]
+  },
+  {
+   "id": 357209587,
+   "name": "STAR NUTRITION - CARNITINA LIQUIDA 500ML",
+   "variants": [
+    {
+     "id": 1564160099,
+     "price": "19792.39",
+     "promotional_price": "16823.53"
+    },
+    {
+     "id": 1564160127,
+     "price": "19792.39",
+     "promotional_price": "16823.53"
+    }
+   ]
+  },
+  {
+   "id": 357209591,
+   "name": "STAR NUTRITION - CARNITINE 60 COMPRIMIDOS",
+   "variants": [
+    {
+     "id": 1564160146,
+     "price": "18961.94",
+     "promotional_price": "16117.65"
+    }
+   ]
+  },
+  {
+   "id": 357209631,
+   "name": "GOLD - ISO GOLD PROTEIN 2LBS",
+   "variants": [
+    {
+     "id": 1564160424,
+     "price": "137301.04",
+     "promotional_price": "116705.88"
+    },
+    {
+     "id": 1564160450,
+     "price": "137301.04",
+     "promotional_price": "116705.88"
+    }
+   ]
+  },
+  {
+   "id": 357209646,
+   "name": "GOLD - WHEY RIPPED 2LBS",
+   "variants": [
+    {
+     "id": 1564160517,
+     "price": "120138.41",
+     "promotional_price": "102117.65"
+    },
+    {
+     "id": 1564160523,
+     "price": "120138.41",
+     "promotional_price": "102117.65"
+    }
+   ]
+  },
+  {
+   "id": 357209654,
+   "name": "GOLD - CREATINA MONOHYDRATE 1KG",
+   "variants": [
+    {
+     "id": 1564160545,
+     "price": "99792.39",
+     "promotional_price": "84823.53"
+    }
+   ]
+  },
+  {
+   "id": 357209660,
+   "name": "GOLD - CREATINE CREAPURE 200GR",
+   "variants": [
+    {
+     "id": 1564160548,
+     "price": "52041.52",
+     "promotional_price": "44235.29"
+    }
+   ]
+  },
+  {
+   "id": 357209667,
+   "name": "GOLD - N.O GOLD 195GRS",
+   "variants": [
+    {
+     "id": 1564160561,
+     "price": "35017.30",
+     "promotional_price": "29764.71"
+    }
+   ]
+  },
+  {
+   "id": 357209675,
+   "name": "GOLD - AMINO ESSENTIAL 240GRS",
+   "variants": [
+    {
+     "id": 1564160584,
+     "price": "38754.33",
+     "promotional_price": "32941.18"
+    }
+   ]
+  },
+  {
+   "id": 357209705,
+   "name": "GOLD - MAGNESIUM CITRATE 60 CAPS",
+   "variants": [
+    {
+     "id": 1564160634,
+     "price": "22560.55",
+     "promotional_price": "19176.47"
+    }
+   ]
+  },
+  {
+   "id": 357209795,
+   "name": "Proteína One Fit + Creatina ENA 300g",
+   "variants": [
+    {
+     "id": 1564160872,
+     "price": "95363.32",
+     "promotional_price": "81058.82"
+    },
+    {
+     "id": 1564160880,
+     "price": "95363.32",
+     "promotional_price": "81058.82"
+    }
+   ]
+  },
+  {
+   "id": 357209801,
+   "name": "Proteína One Fit + Creatina Star 300g",
+   "variants": [
+    {
+     "id": 1564160888,
+     "price": "91211.07",
+     "promotional_price": "77529.41"
+    },
+    {
+     "id": 1564160896,
+     "price": "91211.07",
+     "promotional_price": "77529.41"
+    }
+   ]
+  },
+  {
+   "id": 357209809,
+   "name": "2x Proteína One Fit + Creatina ENA 300g",
+   "variants": [
+    {
+     "id": 1564160920,
+     "price": "153494.81",
+     "promotional_price": "130470.59"
+    },
+    {
+     "id": 1564160935,
+     "price": "153494.81",
+     "promotional_price": "130470.59"
+    }
+   ]
+  },
+  {
+   "id": 359801881,
+   "name": "3x Geles ENA + Carbo Energy ENA + Electrolitos Gold",
+   "variants": [
+    {
+     "id": 1572739865,
+     "price": "118200.69",
+     "promotional_price": "100470.59"
+    }
+   ]
+  },
+  {
+   "id": 359801889,
+   "name": "Omega 3 Gold + Multivitamínico ENA + Vitamina C Star",
+   "variants": [
+    {
+     "id": 1572739879,
+     "price": "75709.34",
+     "promotional_price": "64352.94"
+    }
+   ]
+  },
+  {
+   "id": 359801910,
+   "name": "Colágeno ENA Pure + Vitamina C Star",
+   "variants": [
+    {
+     "id": 1572739956,
+     "price": "56609.00",
+     "promotional_price": "48117.65"
+    }
+   ]
+  },
+  {
+   "id": 359801919,
+   "name": "Citrato Magnesio Star + Shaker Gold + Omega 3 Gold + Multivitamínico ENA",
+   "variants": [
+    {
+     "id": 1572739978,
+     "price": "94948.10",
+     "promotional_price": "80705.88"
+    }
+   ]
+  }
+ ]
+}
