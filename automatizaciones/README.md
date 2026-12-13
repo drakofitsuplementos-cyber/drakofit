@@ -26,6 +26,7 @@ propuestas van a una carpeta de trabajo temporal (fuera del repo) y al Google Dr
   (vienen con fecha, ej. "LISTA BASE 11 DE DICIEMBRE CON FALTANTES EN ROJO.xlsx") → `mix_base.xlsx`.
   Filas ocultas = precios viejos (se ignoran). Texto/relleno rojo = no hay (se ignora). La lista PREMIUM pide $1M: no se usa.
 - **Proteviking mayorista** (mín. $400.000): `1XvdRpKmKCAe-RnjGSyX25rmVO3H00cS2` → `viking.xlsx`. Precios con IVA.
+- **Pitbull del día anterior** (para el aviso de subas): Drive `1T_sGTHzHDFXzVgDCvL1NrKe0lh8CnL1s` ("Drakofit - pitbull anterior.json", `{"fecha", "precios": {"MARCA|NOMBRE": precio}}`). Actualizarlo con `update_file` después de cada comparación.
 - **Facilitar**: el mayorista está detrás del login del dueño. Si sube a Drive un archivo con "facilitar" en el
   título, usarlo como referencia de costo (todavía no está integrado al script). Nunca pedir su contraseña.
 
