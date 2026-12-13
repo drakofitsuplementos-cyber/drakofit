@@ -14,6 +14,8 @@ Regla:
   - Si lo apagamos nosotros y ya se pueden armar      -> se PRENDE con min(stock anotado, combos armables).
   - Los combos que el dueño puso en 0 a mano no se tocan (no están en el estado).
 
+Antes de eso, descuenta de los sueltos lo vendido en combos (pedidos pagados nuevos, ver <carpeta>/pedidos/).
+
 Escribe <carpeta>/combos_cambios.json con la lista de updates para update_stock_and_price
 y el estado nuevo en automatizaciones/combos/estado.json (hay que commitearlo).
 """
@@ -62,6 +64,61 @@ def disponibles(comp, sabor):
 
 
 cambios, log = [], []
+
+# ---------- 1) descontar de los sueltos lo que se vendió en combos ----------
+# Pedidos: <carpeta>/pedidos/*.json = respuestas de list_orders (payment_status ["paid"], status ["open","closed"],
+# completed_at_from = hace 15 días). En el estado solo se guarda una huella (hash) de cada pedido ya descontado,
+# nunca datos del pedido (el repo es público).
+import hashlib, datetime
+ped = estado.setdefault('_pedidos', {'desde': '2026-12-13T21:00:00Z', 'hechos': {}})
+hoy = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+ped['hechos'] = {h: f for h, f in ped['hechos'].items()
+                 if (hoy - datetime.datetime.fromisoformat(f.replace('Z', ''))).days < 40}
+IDX = {str(p['id']): p for p in T.values()}
+CK = {str(T[k]['id']): k for k in COMBOS if k in T}
+desc = {}  # variant_id suelto -> unidades a descontar
+for f in sorted(glob.glob(os.path.join(W, 'pedidos', '*.json'))):
+    for o in json.load(open(f)).get('orders', []):
+        if o.get('payment_status') != 'paid' or o.get('status') == 'cancelled':
+            continue
+        fecha = o.get('completed_at') or ''
+        h = hashlib.sha1(str(o['id']).encode()).hexdigest()[:12]
+        if fecha < ped['desde'] or h in ped['hechos']:
+            continue
+        for it in o.get('items', []):
+            ck = CK.get(str(it['product_id']))
+            if not ck:
+                continue
+            s = N(' / '.join(x['value'] for x in it.get('variant_values') or [])) or None
+            s = SAB.get(s, s)
+            for c, q in COMBOS[ck]:
+                comp = T.get(c)
+                if not comp:
+                    log.append(f"REVISAR A MANO: no encontré el suelto {c} del combo {it['name']}")
+                    continue
+                vs = comp['variants']
+                if len(vs) == 1:
+                    v = vs[0]
+                else:
+                    m = [x for x in vs if s and sab(x) == s]
+                    if not m:  # el combo no elige sabor de este suelto: Neutro, o si no el que más stock tiene
+                        m = [x for x in vs if sab(x) == 'neutro'] or sorted(vs, key=lambda x: -min(st(x), INF))
+                        log.append(f"(el combo {it['name']} no dice sabor de {comp['name']}: descuento {sab(m[0])})")
+                    v = m[0]
+                if v.get('stock') is None:
+                    continue
+                desc[str(v['id'])] = desc.get(str(v['id']), 0) + q * it['quantity']
+        ped['hechos'][h] = fecha
+for p in T.values():
+    for v in p['variants']:
+        n = desc.get(str(v['id']))
+        if n:
+            nuevo = max(0, v['stock'] - n)
+            log.append(f"DESCONTADO: {p['name']} · {sab(v) if v['properties'] else 'único'}: {v['stock']} → {nuevo} (vendido en combos)")
+            v['stock'] = nuevo
+            cambios.append({'product_id': int(p['id']), 'variant_id': int(v['id']), 'stock': nuevo})
+
+# ---------- 2) apagar / prender sabores de combos ----------
 for key, parts in COMBOS.items():
     if key not in T or not parts:
         continue
