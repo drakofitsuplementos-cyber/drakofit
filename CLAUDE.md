@@ -15,6 +15,7 @@ El dueño no es programador: hablarle en castellano rioplatense, simple, sin jer
 | `resenas-google.json` | Reseñas reales de Google que rotan en el carrusel del inicio. |
 | `historias/` | Historias automáticas de Instagram (ver `historias/README.md`). |
 | `respaldos/` | Copias de seguridad de datos de la tienda antes de cada cambio. |
+| `automatizaciones/` | Control de precios, combos/stock y "¿a quién le compro?" (ver `automatizaciones/README.md`). |
 | `ipanema/` | **Subproyecto borrador**: la web nueva en Ipanema. Tiene su propio `CLAUDE.md`. |
 
 ## Cómo llega el script a la web
@@ -90,6 +91,15 @@ Salir del modo prueba: `?drk=normal`.
 - Tarea programada diaria 8:43 (hora AR) `trig_011dkTYhRG6Ka4pjnuxpyF7w`: lee pedidos pagados, calcula a quién le quedan ~5 días de proteína/creatina y manda un mail a drakofitsuplementos@gmail.com con botón de WhatsApp por cliente. Si no hay nadie, no manda nada.
 - Conectores Tienda Nube y Gmail agregados por el dueño (11/12/2026). Los datos de clientes van solo en el mail, nunca al repo.
 - **Pendiente (el dueño lo pidió dejar para más adelante):** además del mail, crear cada mañana un evento en su Google Calendar con la lista y los links de WhatsApp. Necesita el conector Google Calendar en la tarea; después actualizar el texto de la tarea.
+
+## Precios, proveedores y combos (13/12/2026)
+
+- Reglas, fuentes y scripts en `automatizaciones/README.md`. Costos y márgenes **nunca** al repo.
+- ¿A quién comprar? Pitbull (sin mínimo), salvo que otro esté 5% o más barato.
+- Al subir un precio nunca quedar más caro que el competidor más barato. Combos = sueltos −3%.
+- Tareas programadas: control de precios los lunes (manda propuesta por mail, no aplica sin OK);
+  combos/stock 3 veces por día + aviso de suba de Pitbull a la mañana; ranking de ganancia el día 1 de cada mes.
+- Mínimo para 2 cuotas sin interés: el dueño lo sube a mano en el panel de pagos (no hay API).
 
 ## Fuera de alcance
 
