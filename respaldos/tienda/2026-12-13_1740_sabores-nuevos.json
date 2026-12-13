@@ -1,0 +1,126 @@
+{
+ "fecha": "2026-12-13T17:40:00-03:00",
+ "motivo": "agregar sabores que faltan (sin stock). Para deshacer: borrar las variantes nuevas",
+ "tipo": "productos",
+ "antes": [
+  {
+   "id": 369192024,
+   "name": "BODY ADVANCE - WHEY PROTEIN 2LB DOYPACK",
+   "variants": [
+    {
+     "id": 1603205883,
+     "sabor": "Chocolate",
+     "stock": 5
+    },
+    {
+     "id": 1603205884,
+     "sabor": "Vainilla",
+     "stock": 5
+    },
+    {
+     "id": 1652070240,
+     "sabor": "Frutos rojos",
+     "stock": 3
+    }
+   ]
+  },
+  {
+   "id": 357209243,
+   "name": "ENA - CREATINA + ELECTROLITOS 302GRS",
+   "variants": [
+    {
+     "id": 1564158944,
+     "sabor": "Pink Lemonade",
+     "stock": 0
+    },
+    {
+     "id": 1564158948,
+     "sabor": "Blue Lemon",
+     "stock": 0
+    }
+   ]
+  },
+  {
+   "id": 357209483,
+   "name": "STAR NUTRITION - PUMP 3D RIPPED 315GRS",
+   "variants": [
+    {
+     "id": 1564159507,
+     "sabor": "Limon",
+     "stock": 0
+    },
+    {
+     "id": 1564159513,
+     "sabor": "Frutos Rojos",
+     "stock": 0
+    }
+   ]
+  },
+  {
+   "id": 357209485,
+   "name": "STAR NUTRITION - TNT-DYNAMITE 240GRS",
+   "variants": [
+    {
+     "id": 1564159518,
+     "sabor": "Grape Attack",
+     "stock": 0
+    },
+    {
+     "id": 1564159522,
+     "sabor": "Limon",
+     "stock": 0
+    },
+    {
+     "id": 1564159530,
+     "sabor": "Acai Power",
+     "stock": 0
+    }
+   ]
+  },
+  {
+   "id": 357209577,
+   "name": "STAR NUTRITION - HYDROPLUS ENDURANCE 700GRS",
+   "variants": [
+    {
+     "id": 1564160031,
+     "sabor": "NARANJA",
+     "stock": 0
+    },
+    {
+     "id": 1564160051,
+     "sabor": "Lima Limon",
+     "stock": 0
+    }
+   ]
+  },
+  {
+   "id": 357209416,
+   "name": "STAR NUTRITION - PLATINUM WHEY PROTEIN 1KG DOYPACK",
+   "variants_sabores": [
+    "Vainilla",
+    "Chocolate",
+    "Cookies",
+    "Frutilla",
+    "Banana"
+   ]
+  },
+  {
+   "id": 357209360,
+   "name": "ENA - ENARGY GEL 12",
+   "variants_sabores": [
+    "Frutilla",
+    "Limón",
+    "Frutos del Bosque",
+    "Uva"
+   ]
+  },
+  {
+   "id": 360581532,
+   "name": "ENA - ELECTROLITOS CAJA 15 SOBRES",
+   "variants_sabores": [
+    "Limón",
+    "Frutos Rojos"
+   ]
+  }
+ ]
+}
