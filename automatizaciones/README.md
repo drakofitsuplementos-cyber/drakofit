@@ -16,7 +16,7 @@ propuestas van a una carpeta de trabajo temporal (fuera del repo) y al Google Dr
 | `precios/competencia.json` | Producto de la tienda → título del mismo producto en Proteviking, Platense Fit, Recoleta al Fallo (revisado a mano). |
 | `precios/control.py` | Calcula la propuesta de precios. Ver docstring para la carpeta de trabajo. |
 | `precios/combos_stock.py` | Apaga/prende sabores de combos según el stock de los sueltos. |
-| `combos/estado.json` | Sabores de combos que apagó el sistema y con cuánto stock estaban (para volver a prenderlos). |
+| `combos/estado.json` | Copia vieja (13/12). **La memoria real está en Google Drive**: "Drakofit - combos estado.json" (el más nuevo). La tarea programada no puede escribir en GitHub, así que baja ese archivo, corre `combos_stock.py <carpeta> <estado.json>` y sube uno nuevo (y manda los viejos a la papelera). |
 
 ## Fuentes (Google Drive del dueño, leer con el conector de Drive/Sheets)
 
@@ -26,7 +26,7 @@ propuestas van a una carpeta de trabajo temporal (fuera del repo) y al Google Dr
   (vienen con fecha, ej. "LISTA BASE 11 DE DICIEMBRE CON FALTANTES EN ROJO.xlsx") → `mix_base.xlsx`.
   Filas ocultas = precios viejos (se ignoran). Texto/relleno rojo = no hay (se ignora). La lista PREMIUM pide $1M: no se usa.
 - **Proteviking mayorista** (mín. $400.000): `1XvdRpKmKCAe-RnjGSyX25rmVO3H00cS2` → `viking.xlsx`. Precios con IVA.
-- **Pitbull del día anterior** (para el aviso de subas): Drive `1T_sGTHzHDFXzVgDCvL1NrKe0lh8CnL1s` ("Drakofit - pitbull anterior.json", `{"fecha", "precios": {"MARCA|NOMBRE": precio}}`). Actualizarlo con `update_file` después de cada comparación.
+- **Pitbull del día anterior** (para el aviso de subas): Drive `1T_sGTHzHDFXzVgDCvL1NrKe0lh8CnL1s` ("Drakofit - pitbull anterior.json", `{"fecha", "precios": {"MARCA|NOMBRE": precio}}`). Después de cada comparación se crea un archivo nuevo con el mismo título y los viejos van a la papelera (el conector de Drive no puede reemplazar el contenido). Usar siempre el más nuevo.
 - **Facilitar**: el mayorista está detrás del login del dueño. Si sube a Drive un archivo con "facilitar" en el
   título, usarlo como referencia de costo (todavía no está integrado al script). Nunca pedir su contraseña.
 

@@ -1,6 +1,7 @@
 """Sincroniza los sabores de los combos con el stock de los productos sueltos.
 
-Uso:  python3 combos_stock.py <carpeta_de_trabajo>
+Uso:  python3 combos_stock.py <carpeta_de_trabajo> [<archivo_estado.json>]
+      (las tareas programadas pasan el estado bajado de Google Drive: "Drakofit - combos estado.json")
 
 Lee   <carpeta>/tienda/*.json   (Tiendanube list_products con ["id","name","variants","variant_stock"], todas las páginas)
 y el estado guardado en automatizaciones/combos/estado.json (qué sabores apagamos nosotros y con cuánto stock estaban).
@@ -24,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from combos import COMBOS as _COMBOS
 
 W = sys.argv[1]
-EST = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'combos', 'estado.json')
+EST = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'combos', 'estado.json')
 INF = 10 ** 6
 
 
