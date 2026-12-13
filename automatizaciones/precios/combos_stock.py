@@ -128,7 +128,10 @@ for key, parts in COMBOS.items():
         continue
     for v in cp['variants']:
         s = sab(v) if v['properties'] else None
-        armables = min(disponibles(T[c], s) // q for c, q in parts)
+        if s and not any(sab(x) == s for c, q in parts for x in T[c]['variants'] if x['properties']):
+            armables = 0  # ningún suelto tiene ese sabor
+        else:
+            armables = min(disponibles(T[c], s) // q for c, q in parts)
         vid = str(v['id'])
         actual = st(v)
         if armables == 0 and actual > 0:
