@@ -68,3 +68,8 @@ Pitbull, salvo que otro lo tenga **5% o más barato** (avisar el mínimo de ese 
 
 Cada sabor de combo se apaga (stock 0) cuando no alcanza el stock de algún suelto (mismo sabor si tiene),
 y se vuelve a prender con el stock que tenía cuando los sueltos vuelven. Los combos que el dueño apaga a mano no se tocan.
+
+Además, antes de eso, **descuenta de los sueltos lo que se vendió dentro de combos** (pedidos pagados desde el
+13/12/2026 21 hs; cada pedido una sola vez, se guarda solo una huella del pedido, nunca sus datos). Si el combo no
+dice qué sabor de un suelto lleva (ej. creatina en "3x Creatina Star"), descuenta "Neutro" o el sabor con más stock.
+Variantes con stock sin límite no se descuentan. El dueño ya NO descuenta a mano los sueltos de los combos.
