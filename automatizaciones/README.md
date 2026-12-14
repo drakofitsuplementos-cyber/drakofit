@@ -74,3 +74,29 @@ Además, antes de eso, **descuenta de los sueltos lo que se vendió dentro de co
 13/12/2026 21 hs; cada pedido una sola vez, se guarda solo una huella del pedido, nunca sus datos). Si el combo no
 dice qué sabor de un suelto lleva (ej. creatina en "3x Creatina Star"), descuenta "Neutro" o el sabor con más stock.
 Variantes con stock sin límite no se descuentan. El dueño ya NO descuenta a mano los sueltos de los combos.
+
+## Promo de la semana (14/12/2026)
+
+**Elegir (lunes, en el mail de precios):** 2 o 3 productos con stock real ≥ 8, margen actual alto, que no estén ya en
+otra promo ni sean combos. Descuento 8–12% sobre el precio de transferencia, redondeo …900, y **la ganancia con promo
+nunca baja del 15%**. Preferir que con la promo queden más baratos que la competencia. Proponer para cada uno:
+precio actual → promo (tarjeta y transferencia), margen con promo, stock real y **cupo promo** (entre 4 y 8 unidades,
+nunca más que la mitad del stock real).
+
+**Con el OK del dueño (en el chat "Precio/Stock"):**
+1. Respaldo de precios y stock de esos productos en `respaldos/tienda/AAAA-MM-DD_HHMM_promo.json` (sin costos) + commit.
+2. Guardar en Drive un archivo nuevo "Drakofit - promo semana.json":
+   `{"inicio","fin","productos":[{"product_id","variant_id","nombre","precio_antes","promo_antes","precio_promo","promo_promo","stock_real","cupo","stock_guardado"}]}`
+   (`stock_guardado` = stock_real − cupo). Es privado.
+3. Aplicar en la tienda: precio promo (tachado = precio anterior) y **stock = cupo**.
+4. Mandar a la sesión "Front Tienda" el pedido con los datos para `promo.json` (ver abajo).
+
+**Fin:** la promo termina el **domingo a las 20:00** (hora AR). La tarea de combos de las 20:07 vuelve los precios de
+antes y suma el `stock_guardado` (respetando lo vendido). Si un producto agota su cupo antes, en la siguiente corrida
+vuelve a su precio normal con el `stock_guardado`. Todo eso se avisa por mail.
+
+**Honestidad (obligatorio):** el cartel solo dice "quedan X a precio promo" con el cupo real; el contador termina de
+verdad en `fin` y no se reinicia; nunca "últimas unidades" si no es cierto.
+
+**`promo.json` (rama main, lo mantiene Front Tienda; la web lo lee y se oculta sola después de `fin`):**
+`{"activa":true,"titulo","bajada","inicio","fin":"AAAA-MM-DDT20:00:00-03:00","productos":[{"product_id","nombre","url","precio_antes","precio_promo","precio_transferencia","descuento_pct","cupo"}]}`
