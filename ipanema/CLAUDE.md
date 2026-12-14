@@ -62,6 +62,8 @@ Antes de publicar el tema conviene llevar esta rama a `main` para que los commit
 
 ## Pendientes conocidos
 
+- **14/12/2026: arreglo "Solicitar stock" cortado en la ventanita de agregar (listados)** listo en el commit `06d4061`, pero NO está en vivo: para cambiar el pie hay que clonar el tema publicado y la tienda llegó al límite de temas. Falta que el dueño borre el borrador viejo "Drakofit — web nueva (Ipanema)" (14894938); después: clonar 15094961, poner `06d4061dfd8a0cc7f53272d3f703d43f058d4f24` en el pie y que el dueño publique.
+
 Orden acordado con el dueño (08/12/2026): **1) diseño → 2) funciones → 3) detalles legales.**
 
 ### Diseño (ahora)
