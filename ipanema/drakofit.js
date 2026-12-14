@@ -837,8 +837,12 @@
     M + ' .cart-item-delete-button:hover{color:#800020}',
     M + ' .cart-item-subtotal{grid-area:pre;text-align:right;margin:0}',
     M + ' .cart-item-subtotal .cart-compare-price-container{display:none!important}',
-    M + ' .js-cart-item-subtotal{font-family:' + F + ';font-size:17px;font-weight:600;color:#141414}',
-    '.dkcar-tr{display:block;margin-top:2px;font-size:12px;color:#1f6f3f;font-weight:600;white-space:nowrap;font-family:Inter,Arial,sans-serif}',
+    /* transferencia primero y grande; tarjeta chica abajo (pedido del dueño 14/12) */
+    M + ' .cart-item-subtotal{display:flex;flex-direction:column;align-items:flex-end}',
+    M + ' .js-cart-item-subtotal{order:2;margin-top:2px;font-family:Inter,Arial,sans-serif;font-size:12px;font-weight:500;color:#8a847c;white-space:nowrap}',
+    M + ' .js-cart-item-subtotal:before{content:"Tarjeta ";font-weight:400}',
+    '.dkcar-tr{order:1;display:block;font-family:' + F + ';font-size:19px;font-weight:600;line-height:1.1;color:#1f6f3f;white-space:nowrap}',
+    '.dkcar-tr small{display:block;font-family:Inter,Arial,sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#1f6f3f}',
     /* calcular envío (el del tema) */
     M + ' .cart-fulfillment-info{margin-top:14px;padding:14px;border:1px solid #ece6df;border-radius:12px;background:#fbf8f4}',
     '.dkcar-eh{display:flex;align-items:center;gap:8px;margin-bottom:10px}',
@@ -878,7 +882,12 @@
     '#dkcar-pie .p-l{display:block;font-size:12.5px;font-weight:700;margin-bottom:5px}',
     '#dkcar-pie .p-b{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;height:50px;border:0;border-radius:10px;color:#fff;font-family:' + F + ';font-size:21px;font-weight:600;cursor:pointer;transition:filter .15s}',
     '#dkcar-pie .p-b:hover{filter:brightness(1.08)}#dkcar-pie .p-b[disabled]{opacity:.5;cursor:not-allowed}',
-    '#dkcar-pie .p-t{background:#800020}#dkcar-pie .p-v{background:#1f6f3f}',
+    '#dkcar-pie .p-g{grid-template-columns:1.25fr 1fr}',
+    '#dkcar-pie .p-g>div:last-child{order:-1}',
+    '#dkcar-pie .p-v{background:#1f6f3f;height:54px;font-size:23px;box-shadow:0 4px 12px rgba(31,111,63,.28)}',
+    '#dkcar-pie .p-t{background:#fff;color:#800020;border:1.5px solid #800020;font-size:17px;height:54px}',
+    '#dkcar-pie .p-t svg{stroke:#800020}',
+    '#dkcar-pie .p-g>div:first-child .p-l{color:#6b665f;font-weight:600}',
     '#dkcar-pie .p-s{display:block;margin-top:5px;font-size:12px;color:#4a4540}',
     '#dkcar-pie .p-s.v{color:#1f6f3f;font-weight:700}',
     '#dkcar-pie .p-seg{display:block;width:100%;margin-top:8px;padding:4px 0 0;border:0;background:transparent;font-size:13px;font-weight:600;color:#141414;text-decoration:underline;text-underline-offset:3px;cursor:pointer}',
@@ -1045,7 +1054,7 @@
         var tr = it.querySelector('.dkcar-tr');
         if (!tr) { tr = document.createElement('span'); tr.className = 'dkcar-tr'; sEl.parentNode.appendChild(tr); }
         var esRegalo = it.getAttribute('data-gift') === 'true';
-        pon(tr, esRegalo ? '' : plata(num(sEl.textContent) * (1 - DESC)) + ' transf.');
+        pon(tr, esRegalo ? '' : plata(num(sEl.textContent) * (1 - DESC)) + '<small>con transferencia</small>');
       }
     });
     var n = m.querySelector('.dkcar-n');
