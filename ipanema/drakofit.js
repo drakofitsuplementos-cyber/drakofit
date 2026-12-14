@@ -2474,6 +2474,11 @@
     '.dks-nota b{display:block;font-size:14.5px;font-weight:800;color:#800020}',
     '.dks-oculto{display:none!important}',
     '.dks-btn.en-fila{margin-top:0;flex:1 1 auto;min-height:50px;font-size:16px}',
+    /* ventanita "Agregar al carrito" de los listados: la columna del botón quedaba en 0 y el verde salía cortado */
+    '.quickshop-actions:has(.dks-btn){grid-template-columns:auto minmax(0,1fr)!important;grid-auto-flow:row!important}',
+    '.product-button-container:has(> .dks-btn){width:100%;min-width:0}',
+    '.quickshop-actions > .dks-nota{grid-column:1 / -1;margin-top:4px}',
+    '.product-button-container > .dks-btn.en-fila{width:100%;box-sizing:border-box;white-space:nowrap;padding:12px 10px}',
     ''
   ].join('');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
