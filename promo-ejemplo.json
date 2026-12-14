@@ -1,5 +1,5 @@
-{"activa":true,"titulo":"PROMO DE LA SEMANA","bajada":"Hasta el domingo 20 hs o hasta agotar el cupo","inicio":"2026-12-14T00:00:00-03:00","fin":"2026-12-20T20:00:00-03:00","productos":[
-{"product_id":357209416,"nombre":"Platinum Whey Protein 1 kg · Star Nutrition","url":"https://drakofit.com.ar/productos/star-nutrition-platinum-whey-protein-1kg-doypack/","precio_antes":94824,"precio_promo":84900,"precio_transferencia":72165,"descuento_pct":10,"cupo":6},
-{"product_id":357209468,"nombre":"Creatina Monohidratada 300 g · Star Nutrition","url":"https://drakofit.com.ar/productos/star-nutrition-creatina-monohidratada-300g-doypack/","precio_antes":28118,"precio_promo":25300,"precio_transferencia":21505,"descuento_pct":10,"cupo":8},
-{"product_id":357209768,"nombre":"Creatina 200 g · One Fit","url":"https://drakofit.com.ar/productos/one-fit-creatina-200g-vsn6v/","precio_antes":16353,"precio_promo":14700,"precio_transferencia":12495,"descuento_pct":10,"cupo":10}
+{"activa":true,"titulo":"PROMO DE LA SEMANA","bajada":"Hasta el domingo 20 hs o hasta agotar el cupo","inicio":"2026-12-14T08:35:00-03:00","fin":"2026-12-20T20:00:00-03:00","productos":[
+{"product_id":357209768,"nombre":"Creatina One Fit 200g","url":"https://drakofit.com.ar/productos/one-fit-creatina-200g-vsn6v/","precio_antes":16353,"precio_promo":14588,"precio_transferencia":12400,"descuento_pct":11,"cupo":3},
+{"product_id":359801872,"nombre":"Creatina Optimum Nutrition 300g","url":"https://drakofit.com.ar/productos/optimum-nutrition-creatina-monohidrato-300g/","precio_antes":41059,"precio_promo":36353,"precio_transferencia":30900,"descuento_pct":11,"cupo":2},
+{"product_id":357209623,"nombre":"Gold Whey Protein 5 lb","url":"https://drakofit.com.ar/productos/gold-100-whey-protein-5lbs-1fcf6/","precio_antes":223412,"precio_promo":210471,"precio_transferencia":178900,"descuento_pct":6,"ahorro_texto":"$11.000 menos","cupo":6}
 ]}
