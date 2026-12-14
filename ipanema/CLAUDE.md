@@ -1,4 +1,6 @@
-# Subproyecto IPANEMA (borrador de la web nueva)
+# Subproyecto IPANEMA (web publicada desde el 14/12/2026)
+
+> **14/12/2026: el dueño PUBLICÓ Ipanema (`theme_id` 15094961).** Es la web que ven los clientes. Revisado en vivo ese día: inicio, listados, fichas, páginas, blog y búsqueda cargan el script, sin errores; promo de la semana visible. El tema publicado no se edita con las herramientas: para cambiar algo del tema (incluido el commit fijado en el pie) hay que clonarlo como borrador, cambiarlo ahí y que el dueño lo publique. La promo semanal NO necesita eso (solo se actualiza `promo.json` en `main`).
 
 Todo lo de esta carpeta es **borrador**: nada de acá lo ven los clientes hasta que el dueño publique
 el tema desde el admin de Tienda Nube. Las reglas generales están en `../CLAUDE.md` (identidad, SEO,

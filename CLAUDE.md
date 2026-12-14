@@ -4,6 +4,8 @@ Tienda de suplementos deportivos en Tienda Nube: **Drakofit** — https://drakof
 Local / depósito: José Bonifacio 256, Caballito, CABA. WhatsApp: 11 7638-7287 (`5491176387287`).
 El dueño no es programador: hablarle en castellano rioplatense, simple, sin jerga técnica.
 
+> **14/12/2026: la tienda pasó a Ipanema (ver `ipanema/CLAUDE.md`).** El `drakofit.js` de la raíz era para Toluca y ya no lo ven los clientes. Lo que se ve ahora sale de `ipanema/drakofit.js` (fijado a un commit en el pie del tema) y de `promo.json` / `resenas*.json` en `main`.
+
 ## Qué hay en este repo
 
 | Ruta | Qué es |
