@@ -100,9 +100,9 @@
       var d = new DOMParser().parseFromString(h, 'text/html');
       var c = d.querySelector('#single-product [data-variants], [data-variants]');
       var vs = []; try { vs = JSON.parse(c.getAttribute('data-variants')); } catch (e) { }
-      var tot = 0, sinLim = false, img = '';
-      vs.forEach(function (v) { if (!v.available) return; if (v.stock == null) sinLim = true; else tot += v.stock; if (!img && v.image_url) img = v.image_url; });
-      stock[key] = { n: vs.length ? (sinLim ? null : tot) : undefined, img: img };
+      var tot = 0, sinLim = false, img = '', pre = null;
+      vs.forEach(function (v) { if (!v.available) return; if (v.stock == null) sinLim = true; else tot += v.stock; if (!img && v.image_url) img = v.image_url; if (typeof v.price_number === 'number' && (pre === null || v.price_number < pre)) pre = v.price_number; });
+      stock[key] = { n: vs.length ? (sinLim ? null : tot) : undefined, img: img, p: pre };
       cb(stock[key]);
     }).catch(function () { stock[key] = { n: undefined, img: '' }; cb(stock[key]); });
   }
@@ -110,16 +110,20 @@
   function quedan(pr, s) {
     var cupo = typeof pr.cupo === 'number' ? pr.cupo : null, real = s && s.n;
     var x = real === undefined || real === null ? cupo : (cupo === null ? real : Math.min(cupo, real));
+    /* si la tienda ya no tiene el precio promo (se agotó el cupo y volvió al precio normal) */
+    if (s && typeof s.p === 'number' && pr.precio_promo && s.p > pr.precio_promo * 1.01) return { n: 0, txt: 'Agotado en promo' };
     if (x === null || x === undefined) return { n: null, txt: '' };
     if (x <= 0) return { n: 0, txt: 'Agotado' };
     return { n: x, txt: 'Quedan ' + x + ' a precio promo' };
   }
 
+  function etiqueta(pr) { return pr.ahorro_texto || (pr.descuento_pct ? pr.descuento_pct + '% OFF' : ''); }
+
   function tarjeta(pr) {
     var a = document.createElement('a');
     a.className = 'dkpm-c'; a.href = camino(pr.url) || '#';
     a.innerHTML =
-      (pr.descuento_pct ? '<span class="dkpm-pct">' + esc(pr.descuento_pct) + '% OFF</span>' : '') +
+      (etiqueta(pr) ? '<span class="dkpm-pct">' + esc(etiqueta(pr)) + '</span>' : '') +
       '<div class="dkpm-f"><img alt="' + esc(pr.nombre) + '" loading="lazy" ' + (pr.imagen ? 'src="' + esc(pr.imagen) + '"' : '') + '></div>' +
       '<div class="dkpm-d"><div class="dkpm-n">' + esc(pr.nombre) + '</div>' +
       (pr.precio_antes ? '<div class="dkpm-a">' + plata(pr.precio_antes) + '</div>' : '') +
@@ -162,7 +166,7 @@
       var im = c.querySelector('a.js-product-item-image-link-private') || l, f = im.parentElement || im;
       if (getComputedStyle(f).position === 'static') f.style.position = 'relative';
       var s = document.createElement('span'); s.className = 'dkpm-sello';
-      s.innerHTML = 'Promo' + (pr.descuento_pct ? ' ' + esc(pr.descuento_pct) + '%' : '') + '<small data-dkpm-corto></small>';
+      s.innerHTML = 'Promo' + (pr.ahorro_texto ? ' · ' + esc(pr.ahorro_texto) : (pr.descuento_pct ? ' ' + esc(pr.descuento_pct) + '%' : '')) + '<small data-dkpm-corto></small>';
       f.appendChild(s);
     });
   }
