@@ -121,3 +121,10 @@ Salir del modo prueba: `?drk=normal`.
 - Estados: `pendiente` → `en_prueba` → (`ajuste` si pide cambios, leer `ajuste`) → `aprobado` → `publicado`
   (después de `herramientas/prueba.sh publicar`). `descartado` lo pone el dueño.
 - Recapturar `panel/capturas/` cuando cambie mucho la web (y actualizar las medidas en `CAPS` del panel).
+
+## Promo de la semana (14/12/2026)
+
+- Lunes: el mail de precios propone 2–3 productos (reglas en `automatizaciones/README.md`). El dueño da el OK en el chat "Precio/Stock".
+- Precio/Stock aplica precio promo + cupo de stock (real, nunca falso), guarda todo en Drive "Drakofit - promo semana.json" y le pasa los datos a la sesión "Front Tienda".
+- Front Tienda mantiene `promo.json` (raíz, main): voucher en el home + contador hasta `fin` + "quedan X a precio promo". Se oculta solo al terminar.
+- Termina domingo 20 hs: la tarea de combos de las 20:07 vuelve precios y stock guardado.
