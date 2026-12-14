@@ -1,5 +1,7 @@
 # Subproyecto IPANEMA (web publicada desde el 14/12/2026)
 
+> **Cuando el dueño publique 15113569, el pie ya no va fijado a un commit: `ipanema/drakofit.js` en `main` es lo que ven los clientes (GitHub Pages, caché 10 min).**
+
 > **14/12/2026: el dueño PUBLICÓ Ipanema (`theme_id` 15094961).** Es la web que ven los clientes. Revisado en vivo ese día: inicio, listados, fichas, páginas, blog y búsqueda cargan el script, sin errores; promo de la semana visible. El tema publicado no se edita con las herramientas: para cambiar algo del tema (incluido el commit fijado en el pie) hay que clonarlo como borrador, cambiarlo ahí y que el dueño lo publique. La promo semanal NO necesita eso (solo se actualiza `promo.json` en `main`).
 
 Todo lo de esta carpeta es **borrador**: nada de acá lo ven los clientes hasta que el dueño publique
@@ -62,7 +64,7 @@ Antes de publicar el tema conviene llevar esta rama a `main` para que los commit
 
 ## Pendientes conocidos
 
-- **14/12/2026: arreglo "Solicitar stock" cortado en la ventanita de agregar (listados)** listo en el commit `06d4061`, pero NO está en vivo: para cambiar el pie hay que clonar el tema publicado y la tienda llegó al límite de temas. Falta que el dueño borre el borrador viejo "Drakofit — web nueva (Ipanema)" (14894938); después: clonar 15094961, poner `06d4061dfd8a0cc7f53272d3f703d43f058d4f24` en el pie y que el dueño publique.
+- **14/12/2026: borrador "Ipanema - arreglos directo de GitHub" (`theme_id` 15113569)**: copia del publicado con el pie cargando `https://drakofitsuplementos-cyber.github.io/drakofit/ipanema/drakofit.js` (sin commit fijo). Trae el arreglo de "Solicitar stock" en la ventanita de los listados. Vista previa revisada OK. Falta que el dueño lo publique. Una vez publicado: cada push a `main` sale en la web en 1–10 min, sin publicar tema (probar siempre local en celular y compu y pasar capturas al dueño antes de subir).
 
 Orden acordado con el dueño (08/12/2026): **1) diseño → 2) funciones → 3) detalles legales.**
 
