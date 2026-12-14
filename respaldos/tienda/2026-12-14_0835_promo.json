@@ -1,0 +1,14 @@
+{
+ "motivo": "Promo de la semana 14/12 al 20/12 20 hs: estado ANTES de aplicar (precio tachado, precio tarjeta y stock)",
+ "productos": [
+  {"product_id": 357209768, "nombre": "ONE FIT - CREATINA 200G", "variantes": [
+    {"variant_id": 1564160765, "price": 19238.75, "promotional_price": 16352.94, "stock": 6}]},
+  {"product_id": 359801872, "nombre": "OPTIMUM NUTRITION - CREATINA MONOHIDRATO 300G", "variantes": [
+    {"variant_id": 1572739856, "price": 48304.49, "promotional_price": 41058.82, "stock": 3}]},
+  {"product_id": 357209623, "nombre": "GOLD - 100% WHEY PROTEIN 5LBS", "variantes": [
+    {"variant_id": 1564160362, "sabor": "Chocolate", "price": 262837.36, "promotional_price": 223411.76, "stock": 3},
+    {"variant_id": 1564160386, "sabor": "Vainilla", "price": 262837.36, "promotional_price": 223411.76, "stock": 3},
+    {"variant_id": 1564160404, "sabor": "Frutilla", "price": 262837.36, "promotional_price": 223411.76, "stock": 3},
+    {"variant_id": 1607036291, "sabor": "Neutro", "price": 262837.36, "promotional_price": 223411.76, "stock": 3}]}
+ ]
+}
