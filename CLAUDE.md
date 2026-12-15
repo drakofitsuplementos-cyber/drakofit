@@ -17,6 +17,7 @@ El dueño no es programador: hablarle en castellano rioplatense, simple, sin jer
 | `resenas-google.json` | Reseñas reales de Google que rotan en el carrusel del inicio. |
 | `historias/` | Historias automáticas de Instagram (ver `historias/README.md`). |
 | `respaldos/` | Copias de seguridad de datos de la tienda antes de cada cambio. |
+| `mercado/` | **Agente de mercado** (`.claude/agents/analista-mercado.md`): precios propios y de la competencia, histórico y informes. Tiene su propio `CLAUDE.md`. Costos nunca acá. |
 | `ipanema/` | **Subproyecto borrador**: la web nueva en Ipanema. Tiene su propio `CLAUDE.md`. |
 
 ## Cómo llega el script a la web

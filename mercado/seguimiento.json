@@ -1,0 +1,19 @@
+{
+  "_que_es": "Productos que el agente vigila siempre. 'clave' une el mismo producto entre vendedores (los nombres cambian en cada lado). 'buscar' son los textos para buscarlo en Mercado Libre / Google. 'ojo' son cosas que NO son el mismo producto aunque se parezcan.",
+  "productos": [
+    {"clave": "ena-truemade-2lb", "drakofit": "ena-whey-protein-truemade-2lb", "buscar": ["ena truemade 2lb", "whey protein truemade ena 907g"], "ojo": "no confundir con 1lb, 5lb ni 100% Whey"},
+    {"clave": "ena-truemade-1lb", "drakofit": "ena-whey-protein-truemade-1lb", "buscar": ["ena truemade 1lb", "truemade 453g"]},
+    {"clave": "ena-100whey-2lb", "drakofit": "ena-100-whey-2lbs-1dm3m", "buscar": ["ena 100% whey 2lb"]},
+    {"clave": "ena-creatina-300g", "drakofit": "ena-creatina-doypack-300g", "buscar": ["creatina ena 300g", "creatina monohidrato ena doypack"]},
+    {"clave": "ena-creatina-1kg", "drakofit": "ena-creatina-1kg-14hrj", "buscar": ["creatina ena 1kg"]},
+    {"clave": "star-creatina-300g", "drakofit": "star-nutrition-creatina-monohidratada-300g-doypack", "buscar": ["creatina star nutrition 300g"], "ojo": "pote y doypack tienen precio distinto"},
+    {"clave": "star-creatina-1kg", "drakofit": "star-nutrition-creatina-1kg", "buscar": ["creatina star nutrition 1kg"]},
+    {"clave": "star-platinum-1kg", "drakofit": "star-nutrition-platinum-whey-protein-1kg-doypack", "buscar": ["platinum whey star nutrition 1kg", "platinum whey protein 2lb star"]},
+    {"clave": "gold-whey-2lb", "drakofit": "gold-100-whey-protein-2lbs-1or33", "buscar": ["gold nutrition 100% whey 2lb"]},
+    {"clave": "gold-whey-5lb", "drakofit": "gold-100-whey-protein-5lbs-1fcf6", "buscar": ["gold nutrition 100% whey 5lb"]},
+    {"clave": "onefit-creatina-200g", "drakofit": "one-fit-creatina-200g-vsn6v", "buscar": ["creatina one fit 200g"]},
+    {"clave": "onefit-creatina-500g", "drakofit": "one-fit-creatina-500g", "buscar": ["creatina one fit 500g"]},
+    {"clave": "bodyadvance-whey-2lb", "drakofit": "body-advance-whey-protein-2lb", "buscar": ["body advance whey protein 2lb"]},
+    {"clave": "ena-ultramass-1500", "drakofit": "ena-ultra-mass-1-5kg", "buscar": ["ena ultra mass 1.5kg"]}
+  ]
+}

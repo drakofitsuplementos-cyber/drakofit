@@ -1,0 +1,14 @@
+{
+  "_que_es": "Lista de competidores y referencias. El agente la va completando: cuando encuentra un vendedor que aparece seguido, lo agrega acá con zona y canal. Solo datos públicos de negocios (nada de personas particulares).",
+  "_tipos": "tienda_web = competidor con web propia · ml_vendedor = vende en Mercado Libre · marca_oficial = precio sugerido de la marca (sirve de techo) · local_zona = local físico cerca de Caballito",
+  "competidores": [
+    {"nombre": "Platense Fit", "tipo": "tienda_web", "web": "https://www.platensefit.com", "zona": "La Plata", "notas": "competidor online"},
+    {"nombre": "Proteviking", "tipo": "tienda_web", "web": "https://www.proteviking.com.ar", "zona": "a confirmar", "notas": "competidor online"},
+    {"nombre": "ENA (tienda oficial)", "tipo": "marca_oficial", "web": "https://www.enasport.com"},
+    {"nombre": "Star Nutrition (tienda oficial)", "tipo": "marca_oficial", "web": "https://starnutrition.com.ar"},
+    {"nombre": "Gold Nutrition (tienda oficial)", "tipo": "marca_oficial", "web": "https://www.goldnutrition.com.ar"},
+    {"nombre": "Body Advance (tienda oficial)", "tipo": "marca_oficial", "web": "https://bodyadvancenutrition.com"},
+    {"nombre": "One Fit (tienda oficial)", "tipo": "marca_oficial", "web": "https://www.onefitsuplements.ar"}
+  ],
+  "zonas_prioridad": ["CABA - Caballito y barrios vecinos (Almagro, Flores, Boedo, Parque Chacabuco, Villa Crespo)", "Resto de CABA", "GBA", "Resto del país"]
+}
