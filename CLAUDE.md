@@ -1,3 +1,7 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 # Drakofit · reglas del proyecto
 
 Tienda de suplementos deportivos en Tienda Nube: **Drakofit** — https://drakofit.com.ar
@@ -16,7 +20,34 @@ El dueño no es programador: hablarle en castellano rioplatense, simple, sin jer
 | `historias/` | Historias automáticas de Instagram (ver `historias/README.md`). |
 | `respaldos/` | Copias de seguridad de datos de la tienda antes de cada cambio. |
 | `automatizaciones/` | Control de precios, combos/stock y "¿a quién le compro?" (ver `automatizaciones/README.md`). |
-| `ipanema/` | **Subproyecto borrador**: la web nueva en Ipanema. Tiene su propio `CLAUDE.md`. |
+| `ipanema/` | **Subproyecto**: la web nueva en Ipanema. Tiene su propio `CLAUDE.md` (leerlo antes de tocar el tema). |
+| `promo.json` / `promo-ejemplo.json` | Solo en `main`: promo de la semana que lee la web Ipanema (ver "Promo de la semana"). |
+| `panel/` | Panel visual de pedidos de diseño (ver "Panel visual"). |
+| `seo/` | Tandas de títulos/descripciones SEO ya aplicadas (registro). |
+| `herramientas/*.py` | Scripts sueltos: descripciones, reseñas de Google, armado de Ipanema. |
+| `.github/workflows/` | `historias.yml` (publica historias de Instagram) y `resenas-google.yml` (actualiza `resenas-google.json` 2 veces por día). |
+
+## Comandos habituales
+
+```bash
+herramientas/prueba.sh diferencias   # qué cambia la prueba vs. lo publicado
+herramientas/prueba.sh publicar      # prueba/drakofit.js -> drakofit.js (solo con OK del dueño)
+herramientas/prueba.sh reiniciar     # la prueba vuelve a ser igual a lo publicado
+node --check prueba/drakofit.js
+python3 automatizaciones/precios/control.py <carpeta_trabajo>                     # propuesta de precios
+python3 automatizaciones/precios/combos_stock.py <carpeta_trabajo> [estado.json]  # combos según stock
+```
+No hay build ni tests automáticos: se verifica con `node --check` y Playwright sobre la web real.
+Las carpetas de trabajo de los scripts de precios van **fuera del repo** (tienen costos).
+
+## Ramas
+
+- `main`: lo que publica GitHub Pages (script, reseñas, `promo.json`). Lo que se pushea ahí lo ve la web.
+- `claude/optimistic-ritchie-5sm69t`: `automatizaciones/` y respaldos de precios. **Las tareas programadas
+  leen `automatizaciones/` de esta rama**: si se cambia un script, pushearlo ahí.
+- Las tareas programadas **no pueden pushear a GitHub**: lo que tienen que recordar lo guardan en el Google
+  Drive del dueño ("Drakofit - combos estado.json", "Drakofit - pitbull anterior.json", "Drakofit - promo semana.json",
+  siempre el más nuevo; el conector no reemplaza contenido, se crea uno nuevo y el viejo va a la papelera).
 
 ## Cómo llega el script a la web
 
@@ -126,5 +157,5 @@ Salir del modo prueba: `?drk=normal`.
 
 - Lunes: el mail de precios propone 2–3 productos (reglas en `automatizaciones/README.md`). El dueño da el OK en el chat "Precio/Stock".
 - Precio/Stock aplica precio promo + cupo de stock (real, nunca falso), guarda todo en Drive "Drakofit - promo semana.json" y le pasa los datos a la sesión "Front Tienda".
-- Front Tienda mantiene `promo.json` (raíz, main): voucher en el home + contador hasta `fin` + "quedan X a precio promo". Se oculta solo al terminar.
+- Front Tienda mantiene `promo.json` (raíz, main) y lo muestra en la **web Ipanema** (no en el `drakofit.js` de Toluca): franja en el home, sello en listados y una línea en la ficha, con contador hasta `fin` y "quedan X a precio promo" (suma de sabores, tope el cupo). Se oculta solo al terminar o si el producto ya no tiene el precio promo. Precio grande = transferencia. Vista de ejemplo: `?drk=promo` (`promo-ejemplo.json`).
 - Termina domingo 20 hs: la tarea de combos de las 20:07 vuelve precios y stock guardado.
