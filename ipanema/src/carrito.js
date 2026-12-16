@@ -31,6 +31,8 @@
     M + ' .modal-close{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;position:static;transition:background .15s}',
     M + ' .modal-close:hover{background:#f3eee8}',
     M + ' .modal-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:14px 16px 16px}',
+    M + ' .modal-body,#quickshop-modal .modal-body{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}',
+    M + ',#quickshop-modal{overscroll-behavior:contain}',
     /* franja compacta: envío gratis + despacho (pedido del dueño 16/12: que se vean los productos) */
     '#dkg{position:relative;border:1px solid #ece6df;border-radius:14px;background:#fbf8f4;padding:13px 14px 12px;transition:background .4s,border-color .4s}',
     '#dkg.ok{background:#fff8ec;border-color:#e9c98a}',
@@ -335,6 +337,29 @@
     var cpIn = m.querySelector('.js-shipping-input'), cp = ls('dkCP');
     if (cpIn && cp && !cpIn.value && !cpIn.dataset.dkcp) { cpIn.dataset.dkcp = 1; cpIn.value = cp; }
   }
+
+  /* celular: con el carrito (o la ventanita de agregar) abierto, la página de atrás no se mueve.
+     El tema no la traba y en iPhone el dedo arrastraba la home en vez del carrito. */
+  function trabar(on) {
+    var b = document.body, h = document.documentElement;
+    if (on && b.dataset.dkLock === undefined) {
+      var y = window.scrollY || h.scrollTop || 0;
+      b.dataset.dkLock = y;
+      b.style.position = 'fixed'; b.style.top = -y + 'px'; b.style.left = '0'; b.style.right = '0'; b.style.width = '100%'; b.style.overflow = 'hidden';
+      h.style.overflow = 'hidden';
+    } else if (!on && b.dataset.dkLock !== undefined) {
+      var y0 = +b.dataset.dkLock; delete b.dataset.dkLock;
+      b.style.position = b.style.top = b.style.left = b.style.right = b.style.width = b.style.overflow = '';
+      h.style.overflow = '';
+      window.scrollTo(0, y0);
+      setTimeout(function () { if (Math.abs(window.scrollY - y0) > 2) window.scrollTo(0, y0); }, 60);
+    }
+  }
+  function revisarTraba() {
+    var ab = [].some.call(document.querySelectorAll('#modal-cart, #quickshop-modal'), function (x) { return x.classList.contains('modal-show'); });
+    trabar(ab);
+  }
+  new MutationObserver(revisarTraba).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
 
   function ciclo() {
     var m = document.querySelector(M); if (!m) return;
