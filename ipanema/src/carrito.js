@@ -32,31 +32,31 @@
     M + ' .modal-close:hover{background:#f3eee8}',
     M + ' .modal-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:14px 16px 16px}',
     /* franja compacta: envío gratis + despacho (pedido del dueño 16/12: que se vean los productos) */
-    '#dkg{position:relative;border:1px solid #ece6df;border-radius:12px;background:#fbf8f4;padding:10px 12px;transition:background .4s,border-color .4s}',
+    '#dkg{position:relative;border:1px solid #ece6df;border-radius:14px;background:#fbf8f4;padding:13px 14px 12px;transition:background .4s,border-color .4s}',
     '#dkg.ok{background:#fff8ec;border-color:#e9c98a}',
     '#dkg .g-a{display:flex;align-items:center;gap:8px}',
-    '#dkg .g-ck{display:none;flex:none;width:20px;height:20px;border-radius:50%;background:#1f6f3f;place-items:center}',
+    '#dkg .g-ck{display:none;flex:none;width:24px;height:24px;border-radius:50%;background:#1f6f3f;place-items:center}',
     '#dkg.ok .g-ck{display:grid}',
-    '#dkg .g-t{margin:0;flex:1;min-width:0;font-size:13.5px;font-weight:600;line-height:1.3}',
+    '#dkg .g-t{margin:0;flex:1;min-width:0;font-size:15.5px;font-weight:600;line-height:1.3}',
     '#dkg .g-t b{color:#800020;font-weight:800}#dkg.ok .g-t b{color:#1f6f3f}',
     '#dkg .g-zs{flex:none;display:flex;gap:4px}',
-    '#dkg .g-z{height:24px;padding:0 8px;border-radius:999px;border:1px solid #ddd5cc;background:#fff;color:#4a4540;font:inherit;font-size:11px;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s}',
+    '#dkg .g-z{height:28px;padding:0 10px;border-radius:999px;border:1px solid #ddd5cc;background:#fff;color:#4a4540;font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s}',
     '#dkg .g-z.on{border-color:#800020;background:#800020;color:#fff}',
-    '#dkg .g-b{position:relative;height:24px;margin:8px 0 0;border-radius:12px;background:#ede4da;box-shadow:inset 0 1px 3px rgba(0,0,0,.12);overflow:hidden}',
-    '#dkg .g-f{position:absolute;left:0;top:0;bottom:0;width:52px;border-radius:12px;background:linear-gradient(90deg,#5c0017,#800020 55%,#a3122f);transition:width .7s cubic-bezier(.2,.7,.2,1);overflow:hidden}',
+    '#dkg .g-b{position:relative;height:32px;margin:10px 0 0;border-radius:16px;background:#ede4da;box-shadow:inset 0 1px 3px rgba(0,0,0,.12);overflow:hidden}',
+    '#dkg .g-f{position:absolute;left:0;top:0;bottom:0;width:66px;border-radius:16px;background:linear-gradient(90deg,#5c0017,#800020 55%,#a3122f);transition:width .7s cubic-bezier(.2,.7,.2,1);overflow:hidden}',
     '#dkg .g-br{display:none;position:absolute;top:0;bottom:0;left:0;width:16%;background:linear-gradient(90deg,transparent,rgba(232,197,90,.45),transparent);animation:dkBrillo 2.4s ease-in-out infinite}',
-    '#dkg .g-gr{display:none;position:absolute;left:12px;top:0;line-height:24px;font-family:' + F + ';font-size:12px;font-weight:600;letter-spacing:1px;color:#fff;text-transform:uppercase;white-space:nowrap}',
+    '#dkg .g-gr{display:none;position:absolute;left:14px;top:0;line-height:32px;font-family:' + F + ';font-size:14px;font-weight:600;letter-spacing:1px;color:#fff;text-transform:uppercase;white-space:nowrap}',
     '#dkg.ok .g-br,#dkg.ok .g-gr{display:block}',
-    '#dkg .g-fig{position:absolute;right:8px;top:1px;width:34.65px;height:22px;background:url(' + A + 'drag-blanco.webp) no-repeat 0 0/311.85px 22px;animation:dkDragS 1.26s steps(9) infinite,dkFlota 1.26s ease-in-out infinite}',
+    '#dkg .g-fig{position:absolute;right:10px;top:1px;width:47.25px;height:30px;background:url(' + A + 'drag-blanco.webp) no-repeat 0 0/425.25px 30px;animation:dkDragS 1.26s steps(9) infinite,dkFlota 1.26s ease-in-out infinite}',
     '#dkg.ok .g-fig{background-image:url(' + A + 'drag-oro.webp)}',
-    '@keyframes dkDragS{from{background-position:0 0}to{background-position:-311.85px 0}}',
+    '@keyframes dkDragS{from{background-position:0 0}to{background-position:-425.25px 0}}',
     '@keyframes dkFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)}}',
     '@keyframes dkBrillo{from{transform:translateX(-150%)}to{transform:translateX(650%)}}',
-    '#dkdp{display:flex;align-items:center;gap:7px;margin-top:9px;padding-top:8px;border-top:1px dashed #e6dccf;font-size:12.5px;line-height:1.35;color:#4a4540}',
+    '#dkdp{display:flex;align-items:center;gap:9px;margin-top:11px;padding-top:10px;border-top:1px dashed #e6dccf;font-size:14.5px;line-height:1.35;color:#4a4540}',
     '#dkdp svg{flex:none}',
     '#dkdp b{color:#141414;font-weight:700}',
-    '#dkdp .d-r{display:inline-flex;gap:2px;font-family:' + F + ';font-size:12px;font-weight:600;vertical-align:1px}',
-    '#dkdp .d-r b{background:#141414;color:#d4af37;border-radius:3px;padding:0 4px;font-weight:600}',
+    '#dkdp .d-r{display:inline-flex;gap:3px;font-family:' + F + ';font-size:15px;font-weight:600;vertical-align:1px}',
+    '#dkdp .d-r b{background:#141414;color:#d4af37;border-radius:4px;padding:1px 5px;font-weight:600}',
     '#dkdp .d-r b:last-child{animation:cdParpa 1s steps(2,start) infinite}',
     '@keyframes cdParpa{50%{opacity:.35}}',
     /* productos */
@@ -189,10 +189,10 @@
     if (t) t.innerHTML = ic(BOLSA, 22, '#800020') + '<span>Tu carrito</span><span class="dkcar-n" style="display:none"></span>';
     var top = document.createElement('div'); top.id = 'dkcar-top';
     top.innerHTML =
-      '<section id="dkg" aria-live="polite"><div class="g-a"><span class="g-ck">' + ic('<path d="M5 12l5 5 9-10"/>', 12, '#fff', 3) + '</span><p class="g-t"></p>' +
+      '<section id="dkg" aria-live="polite"><div class="g-a"><span class="g-ck">' + ic('<path d="M5 12l5 5 9-10"/>', 14, '#fff', 3) + '</span><p class="g-t"></p>' +
       '<span class="g-zs"><button type="button" class="g-z" data-z="caba">CABA</button><button type="button" class="g-z" data-z="pais">Resto del país</button></span></div>' +
       '<div class="g-b" aria-hidden="true"><div class="g-f"><span class="g-br"></span><span class="g-gr">¡Envío gratis!</span><span class="g-fig"></span></div></div>' +
-      '<div id="dkdp">' + ic('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/>', 16, '#800020') + '<span class="d-tx"></span></div></section>';
+      '<div id="dkdp">' + ic('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/>', 20, '#800020') + '<span class="d-tx"></span></div></section>';
     body.insertBefore(top, body.firstChild);
     top.addEventListener('click', function (e) { var b = e.target.closest('.g-z'); if (b) { ls('dkZona', b.dataset.z); pintar(m); } });
 
@@ -306,7 +306,7 @@
     if (g) {
       g.classList.toggle('ok', ok);
       pon(g.querySelector('.g-t'), ok ? '¡Tu envío es <b>gratis</b>!' : 'Te faltan <b>' + plata(tope - sub) + '</b> para envío gratis');
-      g.querySelector('.g-f').style.width = 'max(52px, ' + (p * 100).toFixed(1) + '%)';
+      g.querySelector('.g-f').style.width = 'max(66px, ' + (p * 100).toFixed(1) + '%)';
       g.querySelectorAll('.g-z').forEach(function (b) { b.classList.toggle('on', b.dataset.z === z); });
     }
     var dp = document.getElementById('dkdp');
