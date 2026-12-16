@@ -742,11 +742,11 @@
 /* Drakofit · carrito lateral como el diseño (tablero: Cel-carrito / Web-carrito / Carrito-vacio / Carrito-gratis).
    El carrito de Ipanema no se puede cambiar por dentro, así que acá se re-estiliza y se le suman piezas:
    - Cabecera "TU CARRITO" con la cantidad en dorado.
-   - Tarjeta de envío gratis con el dragón y el selector CABA / Resto del país.
+   - Franja compacta: envío gratis (barra con el dragón, CABA / Resto del país) + "Sale hoy si comprás en hh:mm:ss".
    - Voucher "Si comprás ahora" (Comprás · Despachamos · Te llega) con reloj hasta las 11:00.
    - Productos con precio con transferencia, cantidad y "Quitar" (los botones son los reales del tema).
    - Calculá tu envío y cupón (los reales del tema, con otra ropa).
-   - Pie con dos botones grandes: Tarjeta (bordó) y Transferencia (verde). Los dos van al checkout real.
+   - Pie: precio con transferencia (grande) y con tarjeta, y un solo botón "Finalizar compra" al checkout real.
    - Carrito vacío con atajos a lo más buscado. */
 (function () {
   if (window.__drkCar) return; window.__drkCar = 1;
@@ -772,48 +772,34 @@
     M + ' .modal-close{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;position:static;transition:background .15s}',
     M + ' .modal-close:hover{background:#f3eee8}',
     M + ' .modal-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:14px 16px 16px}',
-    /* tarjeta envío gratis */
-    '#dkg{position:relative;border:1px solid #ece6df;border-radius:14px;background:#fbf8f4;padding:14px 16px 12px;transition:background .4s,border-color .4s}',
+    /* franja compacta: envío gratis + despacho (pedido del dueño 16/12: que se vean los productos) */
+    '#dkg{position:relative;border:1px solid #ece6df;border-radius:12px;background:#fbf8f4;padding:10px 12px;transition:background .4s,border-color .4s}',
     '#dkg.ok{background:#fff8ec;border-color:#e9c98a}',
-    '#dkg .g-a{display:flex;align-items:flex-start;gap:10px;min-height:40px}',
-    '#dkg .g-ck{display:none;flex:none;width:24px;height:24px;border-radius:50%;background:#1f6f3f;place-items:center;margin-top:1px}',
+    '#dkg .g-a{display:flex;align-items:center;gap:8px}',
+    '#dkg .g-ck{display:none;flex:none;width:20px;height:20px;border-radius:50%;background:#1f6f3f;place-items:center}',
     '#dkg.ok .g-ck{display:grid}',
-    '#dkg .g-t{margin:0;flex:1;font-size:15px;font-weight:600;line-height:1.35}',
+    '#dkg .g-t{margin:0;flex:1;min-width:0;font-size:13.5px;font-weight:600;line-height:1.3}',
     '#dkg .g-t b{color:#800020;font-weight:800}#dkg.ok .g-t b{color:#1f6f3f}',
-    '#dkg .g-p{flex:none;font-family:' + F + ';font-size:15px;font-weight:600;color:#800020}',
-    '#dkg .g-b{position:relative;height:44px;margin:8px 0 2px;border-radius:22px;background:#ede4da;box-shadow:inset 0 1px 3px rgba(0,0,0,.12);overflow:hidden}',
-    '#dkg .g-f{position:absolute;left:0;top:0;bottom:0;width:88px;border-radius:22px;background:linear-gradient(90deg,#5c0017,#800020 55%,#a3122f);transition:width .7s cubic-bezier(.2,.7,.2,1);overflow:hidden}',
-    '#dkg .g-br{display:none;position:absolute;top:0;bottom:0;left:0;width:16%;background:linear-gradient(90deg,transparent,rgba(232,197,90,.45),transparent);animation:dkBrillo 2.4s ease-in-out infinite}',
-    '#dkg .g-gr{display:none;position:absolute;left:18px;top:0;line-height:44px;font-family:' + F + ';font-size:15px;font-weight:600;letter-spacing:1px;color:#fff;text-transform:uppercase;white-space:nowrap}',
-    '#dkg.ok .g-br,#dkg.ok .g-gr{display:block}',
-    '#dkg .g-fig{position:absolute;right:12px;top:2px;width:63px;height:40px;background:url(' + A + 'drag-blanco.webp) no-repeat 0 0/567px 40px;animation:dkDrag 1.26s steps(9) infinite,dkFlota 1.26s ease-in-out infinite}',
-    '#dkg.ok .g-fig{background-image:url(' + A + 'drag-oro.webp)}',
-    '#dkg .g-pie{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:#6b665f}',
-    '#dkg .g-pie>span:first-child{flex:1}',
-    '#dkg .g-z{height:26px;padding:0 10px;border-radius:999px;border:1px solid #ddd5cc;background:#fff;color:#4a4540;font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s}',
+    '#dkg .g-zs{flex:none;display:flex;gap:4px}',
+    '#dkg .g-z{height:24px;padding:0 8px;border-radius:999px;border:1px solid #ddd5cc;background:#fff;color:#4a4540;font:inherit;font-size:11px;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s}',
     '#dkg .g-z.on{border-color:#800020;background:#800020;color:#fff}',
-    '@keyframes dkDrag{from{background-position:0 0}to{background-position:-567px 0}}',
-    '@keyframes dkFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}',
+    '#dkg .g-b{position:relative;height:24px;margin:8px 0 0;border-radius:12px;background:#ede4da;box-shadow:inset 0 1px 3px rgba(0,0,0,.12);overflow:hidden}',
+    '#dkg .g-f{position:absolute;left:0;top:0;bottom:0;width:52px;border-radius:12px;background:linear-gradient(90deg,#5c0017,#800020 55%,#a3122f);transition:width .7s cubic-bezier(.2,.7,.2,1);overflow:hidden}',
+    '#dkg .g-br{display:none;position:absolute;top:0;bottom:0;left:0;width:16%;background:linear-gradient(90deg,transparent,rgba(232,197,90,.45),transparent);animation:dkBrillo 2.4s ease-in-out infinite}',
+    '#dkg .g-gr{display:none;position:absolute;left:12px;top:0;line-height:24px;font-family:' + F + ';font-size:12px;font-weight:600;letter-spacing:1px;color:#fff;text-transform:uppercase;white-space:nowrap}',
+    '#dkg.ok .g-br,#dkg.ok .g-gr{display:block}',
+    '#dkg .g-fig{position:absolute;right:8px;top:1px;width:34.65px;height:22px;background:url(' + A + 'drag-blanco.webp) no-repeat 0 0/311.85px 22px;animation:dkDragS 1.26s steps(9) infinite,dkFlota 1.26s ease-in-out infinite}',
+    '#dkg.ok .g-fig{background-image:url(' + A + 'drag-oro.webp)}',
+    '@keyframes dkDragS{from{background-position:0 0}to{background-position:-311.85px 0}}',
+    '@keyframes dkFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)}}',
     '@keyframes dkBrillo{from{transform:translateX(-150%)}to{transform:translateX(650%)}}',
-    /* voucher despacho */
-    '#dkdp{box-sizing:border-box;margin-top:10px;padding:14px 14px 12px;border:1px solid #ece6df;border-radius:12px;background:#fff;line-height:1.4}',
-    '#dkdp .d-h{display:flex;align-items:center;gap:8px;margin-bottom:12px}',
-    '#dkdp .d-ti{font-size:12px;font-weight:600;color:#4a4540;flex:1}',
-    '#dkdp .d-r{display:inline-flex;align-items:center;gap:2px;font-family:' + F + ';font-size:12.5px;font-weight:600}',
-    '#dkdp .d-r b{background:#141414;color:#d4af37;border-radius:4px;padding:1px 5px;font-weight:600}',
+    '#dkdp{display:flex;align-items:center;gap:7px;margin-top:9px;padding-top:8px;border-top:1px dashed #e6dccf;font-size:12.5px;line-height:1.35;color:#4a4540}',
+    '#dkdp svg{flex:none}',
+    '#dkdp b{color:#141414;font-weight:700}',
+    '#dkdp .d-r{display:inline-flex;gap:2px;font-family:' + F + ';font-size:12px;font-weight:600;vertical-align:1px}',
+    '#dkdp .d-r b{background:#141414;color:#d4af37;border-radius:3px;padding:0 4px;font-weight:600}',
     '#dkdp .d-r b:last-child{animation:cdParpa 1s steps(2,start) infinite}',
-    '#dkdp .d-p{display:grid;grid-template-columns:1fr 1fr 1fr;position:relative}',
-    '#dkdp .d-l{position:absolute;left:16.6%;right:16.6%;top:13px;height:2px;background:linear-gradient(90deg,#800020,#c9a227 50%,#ece6df 50%)}',
-    '#dkdp .d-s{position:relative;text-align:center;font-family:' + F + '}',
-    '#dkdp .d-n{position:relative;display:grid;place-items:center;width:26px;height:26px;margin:0 auto 7px;border-radius:50%;color:#141414;font-size:13px;font-weight:600}',
-    '#dkdp .d-s:nth-child(2) .d-n{background:#c9a227;box-shadow:0 0 0 3px #f6ecc8}',
-    '#dkdp .d-s:nth-child(3) .d-n{background:#e3c766}#dkdp .d-s:nth-child(4) .d-n{background:#f3e4ae}',
-    '#dkdp .d-pu{position:absolute;inset:0;border-radius:50%;border:2px solid #c9a227;animation:cdOnda 1.8s ease-out infinite;pointer-events:none}',
-    '#dkdp .d-t{display:block;font-size:14px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;line-height:1.15}',
-    '#dkdp .d-d{display:block;margin-top:2px;font-family:Inter,Arial,sans-serif;font-size:11.5px;font-weight:600;color:#6b665f}',
-    '#dkdp .d-s:nth-child(2) .d-d,#dkdp .d-d.hoy{color:#141414}',
-    '#dkdp .d-pie{display:block;margin-top:10px;padding-top:8px;border-top:1px dashed #ece6df;font-size:11px;color:#6b665f;text-align:center}',
-    '@keyframes cdParpa{50%{opacity:.35}}@keyframes cdOnda{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.9);opacity:0}}',
+    '@keyframes cdParpa{50%{opacity:.35}}',
     /* productos */
     M + ' .js-ajax-cart-list{margin-top:6px}',
     M + ' .cart-item{display:grid;grid-template-columns:76px auto 1fr auto;grid-template-areas:"img nom nom pre" "img qty del pre";column-gap:12px;row-gap:10px;align-items:start;padding:14px 0;margin:0;border:0;border-bottom:1px solid #ece6df;background:none}',
@@ -839,8 +825,8 @@
     M + ' .cart-item-subtotal .cart-compare-price-container{display:none!important}',
     /* transferencia primero y grande; tarjeta chica abajo (pedido del dueño 14/12) */
     M + ' .cart-item-subtotal{display:flex;flex-direction:column;align-items:flex-end}',
-    M + ' .js-cart-item-subtotal{order:2;margin-top:2px;font-family:Inter,Arial,sans-serif;font-size:12px;font-weight:500;color:#8a847c;white-space:nowrap}',
-    M + ' .js-cart-item-subtotal:before{content:"Tarjeta ";font-weight:400}',
+    M + ' .js-cart-item-subtotal{display:none!important}',
+    '.dkcar-tj{order:2;margin-top:2px;font-family:Inter,Arial,sans-serif;font-size:12px;font-weight:500;color:#8a847c;white-space:nowrap}',
     '.dkcar-tr{order:1;display:block;font-family:' + F + ';font-size:19px;font-weight:600;line-height:1.1;color:#1f6f3f;white-space:nowrap}',
     '.dkcar-tr small{display:block;font-family:Inter,Arial,sans-serif;font-size:11px;font-weight:600;letter-spacing:0;color:#1f6f3f}',
     /* calcular envío (el del tema) */
@@ -876,24 +862,17 @@
     M + ' .price-without-taxes-cart-container,' + M + ' .cart-totals-secondary{display:none!important}',
     M + ' .shipping-calculator .form-swap{height:auto!important;min-height:0!important}',
     M + ' .form-swap.with-form .form-swap-input,' + M + ' .form-swap:not(.with-form) .form-swap-value{position:relative!important}',
-    /* pie con los dos botones */
-    '#dkcar-pie{flex:none;padding:12px 16px;border-top:1px solid #ece6df;background:#fff;box-shadow:0 -8px 20px rgba(0,0,0,.05)}',
-    '#dkcar-pie .p-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}',
-    '#dkcar-pie .p-l{display:block;font-size:12.5px;font-weight:700;margin-bottom:5px}',
-    '#dkcar-pie .p-b{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;height:50px;border:0;border-radius:10px;color:#fff;font-family:' + F + ';font-size:21px;font-weight:600;cursor:pointer;transition:filter .15s}',
-    '#dkcar-pie .p-b:hover{filter:brightness(1.08)}#dkcar-pie .p-b[disabled]{opacity:.5;cursor:not-allowed}',
-    '#dkcar-pie .p-g{grid-template-columns:1.25fr 1fr}',
-    '#dkcar-pie .p-g>div:last-child{order:-1}',
-    '#dkcar-pie .p-v{background:#1f6f3f;height:54px;font-size:23px;box-shadow:0 4px 12px rgba(31,111,63,.28)}',
-    '#dkcar-pie .p-t{background:#fff;color:#800020;border:1.5px solid #800020;font-size:17px;height:54px}',
-    '#dkcar-pie .p-t svg{stroke:#800020}',
-    '#dkcar-pie .p-g>div:first-child .p-l{color:#6b665f;font-weight:600}',
-    '#dkcar-pie .p-s{display:block;margin-top:5px;font-size:12px;color:#4a4540}',
-    '#dkcar-pie .p-s.v{color:#1f6f3f;font-weight:700}',
-    '#dkcar-pie .p-seg{display:block;width:100%;margin-top:8px;padding:4px 0 0;border:0;background:transparent;font-size:13px;font-weight:600;color:#141414;text-decoration:underline;text-underline-offset:3px;cursor:pointer}',
-    '#dkcar-pie .p-seg:hover{color:#800020}',
-    '#dkcar-pie .p-c{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:8px;font-size:10.5px;color:#9a948b;white-space:nowrap}',
-    '#dkcar-pie .p-c span{display:flex;align-items:center;gap:4px}',
+    /* pie: precios claros + un solo botón al checkout (pedido del dueño 16/12) */
+    '#dkcar-pie{flex:none;padding:12px 16px 10px;border-top:1px solid #ece6df;background:#fff;box-shadow:0 -8px 20px rgba(0,0,0,.05)}',
+    '#dkcar-pie .p-r{display:flex;justify-content:space-between;align-items:center;gap:10px}',
+    '#dkcar-pie .p-n{display:block;font-size:14px;font-weight:700;color:#1f6f3f}',
+    '#dkcar-pie .p-ah{display:block;font-size:12px;font-weight:600;color:#1f6f3f}',
+    '#dkcar-pie .tr .p-m{font-family:' + F + ';font-size:26px;font-weight:600;line-height:1;color:#1f6f3f}',
+    '#dkcar-pie .tj{margin-top:6px;padding-top:6px;border-top:1px dashed #ece6df;font-size:12.5px;color:#6b665f}',
+    '#dkcar-pie .tj .p-m{font-size:14px;font-weight:600;color:#4a4540}',
+    '#dkcar-pie .p-go{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;height:54px;margin-top:10px;border:0;border-radius:10px;background:#800020;color:#fff;font-family:' + F + ';font-size:20px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 16px rgba(128,0,32,.28);transition:filter .15s}',
+    '#dkcar-pie .p-go:hover{filter:brightness(1.12)}#dkcar-pie .p-go[disabled]{opacity:.5;cursor:not-allowed}',
+    '#dkcar-pie .p-c{display:flex;justify-content:center;align-items:center;gap:5px;margin-top:7px;font-size:11px;color:#8a847c;text-align:center}',
     /* sugerencia "Sumale" */
     '#dkcar-sug{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:10px 12px;border:1px dashed #e0d6c9;border-radius:12px;background:#fff}',
     '#dkcar-sug .s-i{flex:none;width:44px;height:52px;border-radius:8px;background:#f6f4f1;overflow:hidden;display:grid;place-items:center}',
@@ -951,14 +930,10 @@
     if (t) t.innerHTML = ic(BOLSA, 22, '#800020') + '<span>Tu carrito</span><span class="dkcar-n" style="display:none"></span>';
     var top = document.createElement('div'); top.id = 'dkcar-top';
     top.innerHTML =
-      '<section id="dkg" aria-live="polite"><div class="g-a"><span class="g-ck">' + ic('<path d="M5 12l5 5 9-10"/>', 14, '#fff', 3) + '</span><p class="g-t"></p><span class="g-p"></span></div>' +
+      '<section id="dkg" aria-live="polite"><div class="g-a"><span class="g-ck">' + ic('<path d="M5 12l5 5 9-10"/>', 12, '#fff', 3) + '</span><p class="g-t"></p>' +
+      '<span class="g-zs"><button type="button" class="g-z" data-z="caba">CABA</button><button type="button" class="g-z" data-z="pais">Resto del país</button></span></div>' +
       '<div class="g-b" aria-hidden="true"><div class="g-f"><span class="g-br"></span><span class="g-gr">¡Envío gratis!</span><span class="g-fig"></span></div></div>' +
-      '<div class="g-pie"><span class="g-izq"></span><span>Envío a</span><button type="button" class="g-z" data-z="caba">CABA</button><button type="button" class="g-z" data-z="pais">Resto del país</button></div></section>' +
-      '<div id="dkdp"><div class="d-h"><span class="d-ti"></span><span class="d-r"></span></div><div class="d-p"><div class="d-l"></div>' +
-      '<div class="d-s"><span class="d-n">1<span class="d-pu"></span></span><span class="d-t">Comprás</span><span class="d-d hoy">Hoy</span></div>' +
-      '<div class="d-s"><span class="d-n">2</span><span class="d-t">Despachamos</span><span class="d-d d-sa"></span></div>' +
-      '<div class="d-s"><span class="d-n">3</span><span class="d-t">Te llega</span><span class="d-d d-ll"></span></div></div>' +
-      '<span class="d-pie">Llegada en CABA · al resto del país, 3 a 6 días hábiles desde el despacho</span></div>';
+      '<div id="dkdp">' + ic('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/>', 16, '#800020') + '<span class="d-tx"></span></div></section>';
     body.insertBefore(top, body.firstChild);
     top.addEventListener('click', function (e) { var b = e.target.closest('.g-z'); if (b) { ls('dkZona', b.dataset.z); pintar(m); } });
 
@@ -993,19 +968,13 @@
 
     if (form) {
       var pie = document.createElement('div'); pie.id = 'dkcar-pie';
-      pie.innerHTML = '<div class="p-g"><div><span class="p-l">Tarjeta</span><button type="button" class="p-b p-t" data-pagar="tarjeta">' +
-        ic('<rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 9.5h20"/>', 20, '#fff', 1.9) + '<span class="p-tt"></span></button><span class="p-s p-cu"></span></div>' +
-        '<div><span class="p-l">Transferencia</span><button type="button" class="p-b p-v" data-pagar="transferencia">' +
-        ic('<path d="M3 10l9-5 9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/>', 20, '#fff', 1.9) + '<span class="p-tv"></span></button><span class="p-s v p-ah"></span></div></div>' +
-        '<button type="button" class="p-seg">Seguir comprando</button>' +
-        '<div class="p-c"><span>' + ic('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>', 12, '#9a948b') + 'Pago seguro</span>' +
-        '<span>' + ic('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>', 12, '#9a948b') + 'Productos originales</span>' +
-        '<span>' + ic('<path d="M3 12a9 9 0 0115.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 01-15.5 6.2L3 16M3 21v-5h5"/>', 12, '#9a948b') + 'Cambios y devoluciones</span></div>';
+      pie.innerHTML = '<div class="p-r tr"><span><span class="p-n">Con transferencia</span><span class="p-ah"></span></span><span class="p-m p-tv"></span></div>' +
+        '<div class="p-r tj"><span>Con tarjeta · <span class="p-cu"></span></span><span class="p-m p-tt"></span></div>' +
+        '<button type="button" class="p-go" data-pagar="1">Finalizar compra ' + ic('<path d="M5 12h14M13 6l6 6-6 6"/>', 20, '#fff', 2.4) + '</button>' +
+        '<div class="p-c">' + ic('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>', 12, '#8a847c') + 'Compra segura · elegís cómo pagar en el próximo paso</div>';
       form.appendChild(pie);
       pie.addEventListener('click', function (e) {
-        if (e.target.closest('.p-seg')) { var c = m.querySelector('.cart-continue-shopping a, .modal-close'); if (c) c.click(); return; }
         var b = e.target.closest('[data-pagar]'); if (!b || b.disabled) return;
-        try { sessionStorage.setItem('dkPago', b.dataset.pagar); } catch (x) { }
         var s = m.querySelector('.js-ajax-cart-submit input[type=submit], input[name=go_to_checkout]');
         if (s) s.click(); else form.submit();
       });
@@ -1050,11 +1019,12 @@
       var q = it.querySelector('.js-cart-quantity-input'); cant += q ? (+q.value || 0) : 1;
       var sEl = it.querySelector('.js-cart-item-subtotal');
       if (sEl) {
-        if (/,00\s*$/.test(sEl.textContent)) sEl.textContent = sEl.textContent.replace(/,00\s*$/, '');
-        var tr = it.querySelector('.dkcar-tr');
+        var tr = it.querySelector('.dkcar-tr'), tj = it.querySelector('.dkcar-tj');
         if (!tr) { tr = document.createElement('span'); tr.className = 'dkcar-tr'; sEl.parentNode.appendChild(tr); }
-        var esRegalo = it.getAttribute('data-gift') === 'true';
-        pon(tr, esRegalo ? '' : plata(num(sEl.textContent) * (1 - DESC)) + '<small>con transferencia</small>');
+        if (!tj) { tj = document.createElement('span'); tj.className = 'dkcar-tj'; sEl.parentNode.appendChild(tj); }
+        var esRegalo = it.getAttribute('data-gift') === 'true', vt = num(sEl.textContent);
+        pon(tr, esRegalo ? '' : plata(vt * (1 - DESC)) + '<small>con transferencia</small>');
+        pon(tj, esRegalo ? sEl.textContent : 'Tarjeta ' + plata(vt));
       }
     });
     var n = m.querySelector('.dkcar-n');
@@ -1076,19 +1046,15 @@
     var g = document.getElementById('dkg');
     if (g) {
       g.classList.toggle('ok', ok);
-      pon(g.querySelector('.g-t'), ok ? '¡Tu envío es <b>gratis</b>!' : 'Te faltan <b>' + plata(tope - sub) + '</b> para el envío gratis ' + (z === 'caba' ? 'en CABA' : 'al resto del país'));
-      pon(g.querySelector('.g-p'), ok ? '' : Math.round(p * 100) + '%');
-      g.querySelector('.g-f').style.width = 'max(88px, ' + (p * 100).toFixed(1) + '%)';
-      pon(g.querySelector('.g-izq'), ok ? 'Lo despachamos sin costo' : 'Llevás ' + plata(sub) + ' · gratis desde ' + plata(tope));
+      pon(g.querySelector('.g-t'), ok ? '¡Tu envío es <b>gratis</b>!' : 'Te faltan <b>' + plata(tope - sub) + '</b> para envío gratis');
+      g.querySelector('.g-f').style.width = 'max(52px, ' + (p * 100).toFixed(1) + '%)';
       g.querySelectorAll('.g-z').forEach(function (b) { b.classList.toggle('on', b.dataset.z === z); });
     }
     var dp = document.getElementById('dkdp');
     if (dp) {
-      pon(dp.querySelector('.d-ti'), x.hoy ? 'Si comprás ahora, sale hoy' : 'Si comprás ahora');
-      pon(dp.querySelector('.d-r'), x.hoy ? '<b>' + x.hh + '</b>:<b>' + x.mm + '</b>:<b>' + x.ss + '</b>' : '');
-      pon(dp.querySelector('.d-sa'), x.salida); pon(dp.querySelector('.d-ll'), x.llega);
-      dp.querySelector('.d-sa').classList.toggle('hoy', x.salida === 'Hoy');
-      dp.querySelector('.d-ll').classList.toggle('hoy', x.salida === 'Hoy');
+      var dia = x.salida === 'Hoy' ? 'hoy' : x.salida === 'Mañana' ? 'mañana' : 'el ' + x.salida.toLowerCase();
+      pon(dp.querySelector('.d-tx'), (x.hoy ? 'Sale <b>hoy</b> si comprás en <span class="d-r"><b>' + x.hh + '</b>:<b>' + x.mm + '</b>:<b>' + x.ss + '</b></span>'
+        : 'Sale <b>' + dia + '</b>') + (z === 'caba' ? ' · en CABA <b>te llega ' + dia + '</b>' : ' · llega en 3 a 6 días hábiles'));
     }
     /* totales: el total del tema ya incluye envío y descuentos; transferencia = 15% menos sobre los productos */
     var totEl = m.querySelector('.js-cart-total');
