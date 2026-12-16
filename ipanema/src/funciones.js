@@ -32,6 +32,14 @@
     '.product-button-container:has(> .dks-btn){width:100%;min-width:0}',
     '.quickshop-actions > .dks-nota{grid-column:1 / -1;margin-top:4px}',
     '.product-button-container > .dks-btn.en-fila{width:100%;box-sizing:border-box;white-space:nowrap;padding:12px 10px}',
+    /* ficha sin ningún sabor con stock: no hay cantidad, el botón ocupa todo el ancho */
+    '.product-button-container.dks-solo{grid-column:1 / -1;width:100%}',
+    /* listados: Solicitar stock en las tarjetas sin stock (donde iría "Agregar al carrito") */
+    '.dksl{display:flex;flex-direction:column;gap:6px;margin-top:10px}',
+    '.dksl-sel{width:100%;height:36px;padding:0 10px;border:1px solid #d9d3ca;border-radius:6px;background:#fff;color:#141414;font:500 13px Inter,Arial,sans-serif;cursor:pointer}',
+    '.dksl .dks-btn{margin:0;min-height:46px;padding:10px 8px;border-radius:4px;box-shadow:none;font:500 15px/1.1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}',
+    '.dksl .dks-btn svg{flex:0 0 auto;width:17px;height:17px}',
+    '@media (max-width:767px){.dksl .dks-btn{min-height:40px;font-size:13px;letter-spacing:.03em;gap:6px}.dksl-sel{height:34px;font-size:12px}}',
     ''
   ].join('');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -171,9 +179,52 @@
     }
     btn.classList.add('dks-oculto');
     a.href = href;
+    /* si el tema escondió la cantidad (ningún sabor con stock), el botón va a lo ancho */
+    var cq = form.querySelector('.form-quantity-container, .js-quantity');
+    a.parentNode.classList.toggle('dks-solo', !cq || !cq.offsetParent);
   }
 
-  function todo() { try { carteles(); } catch (e) {} try { stock(); } catch (e) {} }
+  /* Solicitar stock en las tarjetas de los listados que no tienen ningún sabor con stock */
+  function listado() {
+    document.querySelectorAll('.js-item-product[data-variants]').forEach(function (c) {
+      if (c.dataset.dksl || c.closest('#quickshop-modal')) return;
+      var j; try { j = JSON.parse(c.getAttribute('data-variants') || ''); } catch (e) { return; }
+      if (!j || !j.length) return;
+      c.dataset.dksl = '1';
+      if (j.some(function (v) { return v.available; })) return;
+      var info = c.querySelector('.product-item-information') || c;
+      var l = c.querySelector('a[href*="/productos/"]');
+      var link = l ? l.href.split('?')[0] : '';
+      var nombre = ((c.querySelector('.js-item-name') || {}).textContent || '').trim();
+      var vs = [], vistos = {};
+      j.forEach(function (v) {
+        var n = [v.option0, v.option1, v.option2].filter(function (x) { return x; }).join(' / ');
+        if (n && !vistos[n]) { vistos[n] = 1; vs.push(n); }
+      });
+      var box = document.createElement('div'); box.className = 'dksl';
+      var sel = null;
+      if (vs.length > 1) {
+        sel = document.createElement('select'); sel.className = 'dksl-sel'; sel.setAttribute('aria-label', 'Elegí cuál querés solicitar');
+        sel.innerHTML = vs.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join('');
+        box.appendChild(sel);
+      }
+      var a = document.createElement('a'); a.className = 'dks-btn'; a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('aria-label', 'Solicitar stock por WhatsApp');
+      a.innerHTML = WA + ' Solicitar stock';
+      function armar() {
+        var elegido = sel ? sel.value : (vs[0] || '');
+        var msg = 'Hola! Quiero solicitar: ' + nombre + (elegido ? ' - ' + elegido : '') + ' / Cantidad: 1' + (link ? ' / ' + link : '');
+        a.href = 'https://wa.me/' + WSP + '?text=' + encodeURIComponent(msg);
+      }
+      armar();
+      if (sel) sel.addEventListener('change', armar);
+      box.addEventListener('click', function (e) { e.stopPropagation(); });
+      box.appendChild(a);
+      info.appendChild(box);
+    });
+  }
+
+  function todo() { try { carteles(); } catch (e) {} try { stock(); } catch (e) {} try { listado(); } catch (e) {} }
   todo(); pintarFranja();
   setInterval(function () { try { pintarFranja(); } catch (e) {} }, 1000);
   var pend = 0;
