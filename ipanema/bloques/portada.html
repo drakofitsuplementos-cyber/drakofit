@@ -1,4 +1,4 @@
-<!-- Portada rotativa (3 imágenes) · bloque de código del borrador Ipanema. Fuente del diseño: prediseno/C-Carrusel.dc.html -->
+<!-- Portada rotativa · bloque de código del borrador Ipanema. Fuente del diseño: prediseno/C-Carrusel.dc.html -->
 <style>
 #dkh{text-align:left;--dkh-b:#800020;--dkh-o:#c9a227;--dkh-o2:#e3c562;position:relative;overflow:hidden;width:100%;height:600px;font-family:Inter,system-ui,sans-serif;color:#141414;background:#141414;touch-action:pan-y}
 #dkh *{box-sizing:border-box}
@@ -55,6 +55,16 @@
 #dkh .dkh-puntos{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:10px;z-index:5}
 #dkh .dkh-puntos button{width:10px;height:10px;border-radius:5px;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer;transition:width .3s}
 #dkh .dkh-puntos button.on{width:34px;background:#fff}
+#dkh .dkh-vac{background:#5bb6cf url(https://drakofitsuplementos-cyber.github.io/drakofit/ipanema/prediseno/assets/vacaciones-compu.webp) left center/cover no-repeat}
+#dkh .dkh-vt{position:absolute;right:4%;top:0;bottom:0;width:min(47%,700px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;z-index:2}
+#dkh .dkh-vt h2{color:#fff;-webkit-text-stroke:clamp(6px,.6vw,10px) #141414;paint-order:stroke fill;text-shadow:clamp(4px,.45vw,7px) clamp(4px,.45vw,7px) 0 #800020;line-height:.92;letter-spacing:.01em;font-size:clamp(62px,7.4vw,124px)}
+#dkh .dkh-vt h2 small{display:block;font-size:.57em}
+#dkh .dkh-vfe{display:inline-flex;align-items:baseline;gap:.35em;background:#800020;border:4px solid #141414;border-radius:12px;box-shadow:7px 7px 0 #141414;transform:rotate(-3deg);padding:4px 22px 8px;font-family:Oswald,sans-serif;font-weight:700;line-height:1;margin-top:4px}
+#dkh .dkh-vfe span{color:#fff;font-weight:600;font-size:clamp(28px,2.6vw,42px)}
+#dkh .dkh-vfe b{color:#f3cf5a;font-size:clamp(48px,4.6vw,74px)}
+#dkh .dkh-vpi{margin-top:10px;background:#141414;color:#fff;border-radius:999px;padding:10px 22px;font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(14px,1.25vw,19px);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+#dkh .dkh-vpi b{color:#f3cf5a}
+@media (min-width:768px) and (max-width:1199px){#dkh .dkh-vac{background-position:-260px center}#dkh .dkh-vt{width:54%;right:2%}}
 #dkh.claro .dkh-puntos button{background:rgba(20,20,20,.3)}#dkh.claro .dkh-puntos button.on{background:#141414}
 @media (max-width:767px){
   #dkh{height:auto;min-height:640px}
@@ -72,6 +82,12 @@
   #dkh .dkh-msgs{min-height:0;padding:14px;gap:9px}
   #dkh .dkh-m{font-size:14px}
   #dkh .dkh-typ{left:14px}
+  #dkh .dkh-vac{background-image:url(https://drakofitsuplementos-cyber.github.io/drakofit/ipanema/prediseno/assets/vacaciones-cel.webp);background-position:center bottom;min-height:690px}
+  #dkh .dkh-vt{position:relative;right:auto;width:auto;padding:84px 16px 0;gap:16px}
+  #dkh .dkh-vt h2{font-size:64px;-webkit-text-stroke:6px #141414;text-shadow:4px 4px 0 #800020}
+  #dkh .dkh-vfe{border-width:3px;box-shadow:5px 5px 0 #141414;padding:3px 16px 6px}
+  #dkh .dkh-vfe span{font-size:26px}#dkh .dkh-vfe b{font-size:46px}
+  #dkh .dkh-vpi{font-size:12.5px;padding:8px 14px;letter-spacing:.07em}
   #dkh .dkh-flecha{display:none}
   #dkh .dkh-s{position:absolute}
   #dkh .dkh-s.on{position:relative}
@@ -80,7 +96,15 @@
 </style>
 <section id="dkh" class="claro" aria-roledescription="carrusel" aria-label="Novedades de Drakofit">
   <!-- 1 · Despacho -->
-  <div class="dkh-s on" style="background:radial-gradient(ellipse 70% 90% at 72% 55%,#fffaf0 0%,#f6e7bd 55%,#ecd391 100%)" aria-label="1 de 3">
+  <!-- 0 · Vacaciones (se saca sola desde el 24/12/2026) -->
+  <div class="dkh-s dkh-vac on" data-claro="1" data-hasta="2026-12-24" aria-label="Nos vamos de vacaciones el 24/12/26">
+    <div class="dkh-vt">
+      <h2><small>Nos vamos de</small>Vacaciones</h2>
+      <div class="dkh-vfe"><span>EL</span><b>24/12/26</b></div>
+      <div class="dkh-vpi">Hacé tu pedido antes • <b>recibilo sin esperas</b></div>
+    </div>
+  </div>
+  <div class="dkh-s" data-claro="1" style="background:radial-gradient(ellipse 70% 90% at 72% 55%,#fffaf0 0%,#f6e7bd 55%,#ecd391 100%)" aria-label="1 de 3">
     <div class="dkh-tx">
       <span class="dkh-pill" style="background:rgba(128,0,32,.1);color:#800020"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>CABA y alrededores</span>
       <h2 class="dkh-desp-tit">Despachamos<br><span class="dkh-tag" style="background:#800020;color:#fff">hoy mismo</span></h2>
@@ -119,7 +143,7 @@
     </div>
   </div>
   <!-- 3 · Asesoramiento -->
-  <div class="dkh-s" style="background:radial-gradient(ellipse 55% 80% at 74% 50%,#4a0013 0%,#1d1010 55%,#141414 100%);color:#fff" aria-label="3 de 3">
+  <div class="dkh-s" data-chat="1" style="background:radial-gradient(ellipse 55% 80% at 74% 50%,#4a0013 0%,#1d1010 55%,#141414 100%);color:#fff" aria-label="3 de 3">
     <div class="dkh-tx">
       <span class="dkh-pill" style="background:rgba(255,255,255,.1)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#e3c562" stroke-width="2.2" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>Tienda online · envíos a todo el país</span>
       <h2>Te asesoramos<br><span class="dkh-tag" style="background:#c9a227;color:#141414">por chat</span></h2>
@@ -139,17 +163,26 @@
   </div>
   <button type="button" class="dkh-flecha izq" aria-label="Imagen anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.4" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
   <button type="button" class="dkh-flecha der" aria-label="Imagen siguiente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.4" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
-  <div class="dkh-puntos"><button type="button" class="on" aria-label="Ir a la imagen 1"></button><button type="button" aria-label="Ir a la imagen 2"></button><button type="button" aria-label="Ir a la imagen 3"></button></div>
+  <div class="dkh-puntos"><button type="button" class="on"></button><button type="button"></button><button type="button"></button><button type="button"></button></div>
 </section>
 <script>
 (function(){
   var r=document.getElementById('dkh'); if(!r||r.dataset.ok) return; r.dataset.ok=1;
-  var S=r.querySelectorAll('.dkh-s'), P=r.querySelectorAll('.dkh-puntos button'), idx=0, t=0, pausa=false;
+  // slides con fecha de vencimiento (data-hasta, hora Argentina): se sacan solos
+  var hoyAR=new Date().toLocaleDateString('en-CA',{timeZone:'America/Argentina/Buenos_Aires'});
+  [].forEach.call(r.querySelectorAll('.dkh-s[data-hasta]'),function(s){ if(hoyAR>=s.dataset.hasta) s.remove(); });
+  var S=r.querySelectorAll('.dkh-s'), PB=r.querySelector('.dkh-puntos'), idx=0, t=0, pausa=false;
+  while(PB.children.length>S.length) PB.lastElementChild.remove();
+  var P=PB.querySelectorAll('button');
+  P.forEach(function(p,k){p.setAttribute('aria-label','Ir a la imagen '+(k+1));});
+  S.forEach(function(s,k){ if(!s.dataset.hasta) s.setAttribute('aria-label',(k+1)+' de '+S.length); });
+  function esChat(){ return !!S[idx].dataset.chat; }
   function ir(i){ idx=(i+S.length)%S.length; t=0;
     S.forEach(function(s,k){s.classList.toggle('on',k===idx);});
     P.forEach(function(p,k){p.classList.toggle('on',k===idx);});
-    r.classList.toggle('claro',idx===0);
-    if(idx===2) chat(); }
+    r.classList.toggle('claro',!!S[idx].dataset.claro);
+    if(esChat()) chat(); }
+  ir(0);
   P.forEach(function(p,k){p.addEventListener('click',function(){ir(k);});});
   r.querySelector('.izq').addEventListener('click',function(){ir(idx-1);});
   r.querySelector('.der').addEventListener('click',function(){ir(idx+1);});
@@ -163,7 +196,7 @@
   function chat(){ tc.forEach(clearTimeout); tc=[]; M.forEach(function(m){m.classList.remove('ver');}); escribe(0,false);
     var paso=[[400,function(){M[0].classList.add('ver');}],[1200,function(){escribe(1,true);}],[2700,function(){escribe(1,false);M[1].classList.add('ver');}],
       [3300,function(){escribe(2,true);}],[4600,function(){escribe(2,false);M[2].classList.add('ver');}],[6000,function(){M[3].classList.add('ver');}],
-      [9500,function(){ if(idx===2) chat(); }]];
+      [9500,function(){ if(esChat()) chat(); }]];
     paso.forEach(function(x){ tc.push(setTimeout(x[1],x[0])); }); }
   // pasos del 15%
   var PS=r.querySelectorAll('.dkh-paso'), ps=0;
@@ -193,7 +226,7 @@
   setInterval(function(){
     despacho();
     ps=(ps+1)%3; PS.forEach(function(p,k){p.classList.toggle('on',k===ps);});
-    if(!pausa){ t++; if(t>=(idx===2?11:7)) ir(idx+1); }
+    if(!pausa){ t++; if(t>=(esChat()?11:7)) ir(idx+1); }
   },1000);
 })();
 </script>
