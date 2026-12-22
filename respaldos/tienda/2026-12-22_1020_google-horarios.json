@@ -1,0 +1,157 @@
+{
+ "_info": "Ficha de Google de Drakofit antes de corregir horarios y cargar vacaciones (22/12/2026)",
+ "location": "locations/18274593832405194952",
+ "title": "Drakofit Suplementos - Tienda Online",
+ "regularHours": {
+  "periods": [
+   {
+    "openDay": "SUNDAY",
+    "openTime": {
+     "hours": 10
+    },
+    "closeDay": "SUNDAY",
+    "closeTime": {
+     "hours": 18
+    }
+   },
+   {
+    "openDay": "MONDAY",
+    "openTime": {
+     "hours": 10
+    },
+    "closeDay": "MONDAY",
+    "closeTime": {
+     "hours": 18
+    }
+   },
+   {
+    "openDay": "TUESDAY",
+    "openTime": {
+     "hours": 10
+    },
+    "closeDay": "TUESDAY",
+    "closeTime": {
+     "hours": 18
+    }
+   },
+   {
+    "openDay": "WEDNESDAY",
+    "openTime": {
+     "hours": 10
+    },
+    "closeDay": "WEDNESDAY",
+    "closeTime": {
+     "hours": 18
+    }
+   },
+   {
+    "openDay": "THURSDAY",
+    "openTime": {
+     "hours": 10
+    },
+    "closeDay": "THURSDAY",
+    "closeTime": {
+     "hours": 18
+    }
+   },
+   {
+    "openDay": "FRIDAY",
+    "openTime": {
+     "hours": 10
+    },
+    "closeDay": "FRIDAY",
+    "closeTime": {
+     "hours": 18
+    }
+   },
+   {
+    "openDay": "SATURDAY",
+    "openTime": {
+     "hours": 10
+    },
+    "closeDay": "SATURDAY",
+    "closeTime": {
+     "hours": 18
+    }
+   }
+  ]
+ },
+ "specialHours": null,
+ "moreHours": [
+  {
+   "hoursTypeId": "PICKUP",
+   "periods": [
+    {
+     "openDay": "SUNDAY",
+     "openTime": {
+      "hours": 10
+     },
+     "closeDay": "SUNDAY",
+     "closeTime": {
+      "hours": 18
+     }
+    },
+    {
+     "openDay": "MONDAY",
+     "openTime": {
+      "hours": 10
+     },
+     "closeDay": "MONDAY",
+     "closeTime": {
+      "hours": 18
+     }
+    },
+    {
+     "openDay": "TUESDAY",
+     "openTime": {
+      "hours": 10
+     },
+     "closeDay": "TUESDAY",
+     "closeTime": {
+      "hours": 18
+     }
+    },
+    {
+     "openDay": "WEDNESDAY",
+     "openTime": {
+      "hours": 10
+     },
+     "closeDay": "WEDNESDAY",
+     "closeTime": {
+      "hours": 18
+     }
+    },
+    {
+     "openDay": "THURSDAY",
+     "openTime": {
+      "hours": 10
+     },
+     "closeDay": "THURSDAY",
+     "closeTime": {
+      "hours": 18
+     }
+    },
+    {
+     "openDay": "FRIDAY",
+     "openTime": {
+      "hours": 10
+     },
+     "closeDay": "FRIDAY",
+     "closeTime": {
+      "hours": 18
+     }
+    },
+    {
+     "openDay": "SATURDAY",
+     "openTime": {
+      "hours": 10
+     },
+     "closeDay": "SATURDAY",
+     "closeTime": {
+      "hours": 18
+     }
+    }
+   ]
+  }
+ ]
+}
