@@ -17,8 +17,8 @@
 
 /* Drakofit · adornos de Navidad del INICIO. Capa por encima: no modifica nada del diseño y se saca sola.
    Desde ahora hasta el 6/1/2027 inclusive (hora Argentina). Para sacarlos antes: cambiar HASTA.
-   Guirnalda bajo el menú, gorrito en el logo, nieve unos segundos en la portada, nieve apoyada en las
-   tarjetas de productos y ramitas en los títulos. El mensaje "¡Felices fiestas!" de la franja está en diseno.js. */
+   Guirnalda bajo el menú, gorrito en el logo, nieve unos segundos en la portada, guirnalditas
+   con medias a los dos lados de cada título. El mensaje "¡Felices fiestas!" de la franja está en diseno.js. */
 window.drkNavidad = function () {
   var HASTA = '2027-01-07';
   return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }) < HASTA;
@@ -29,19 +29,25 @@ window.drkNavidad = function () {
   var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
   function uri(s) { return 'url("data:image/svg+xml,' + encodeURIComponent(s) + '")'; }
 
-  var MONTON = '<svg xmlns="http://www.w3.org/2000/svg" width="150" height="20" viewBox="0 0 150 20">' +
-    '<path d="M0 0H150V9C143 9 142 14 135 14S127 9 120 10 111 18 102 18 93 10 86 10 78 14 71 13 63 8 56 9 47 17 38 17 29 9 21 10 9 9 0 9Z" fill="#b9cbd9"/>' +
-    '<path d="M0 0H150V7C143 7 142 11.500 135 11.500S127 7 120 8 111 15.500 102 15.500 93 8 86 8 78 11.500 71 10.500 63 6 56 7 47 14.500 38 14.500 29 7 21 8 9 7 0 7Z" fill="#fff"/></svg>';
   var GORRO = '<svg class="nv-gorro" viewBox="0 0 64 50" aria-hidden="true">' +
     '<path d="M9 38C11 18 24 5 38 6c10 1 16 8 18 19-5-5-9-6-13-5 5 5 8 11 9 18Z" fill="#c8102e" stroke="#4a0013" stroke-width="2" stroke-linejoin="round"/>' +
     '<path d="M43 20c5 5 8 11 9 18H40c0-7 0-12 3-18Z" fill="#8f0b20"/>' +
     '<rect x="4" y="34" width="54" height="13" rx="6.500" fill="#fff" stroke="#c9d3db" stroke-width="1.500"/>' +
     '<circle cx="56" cy="27" r="6.500" fill="#fff" stroke="#c9d3db" stroke-width="1.500"/></svg>';
-  var RAMA = '<svg class="nv-rama" viewBox="0 0 60 34" aria-hidden="true"><g fill="none" stroke-linecap="round">' +
-    '<path d="M30 19C22 13 12 11 3 14M30 19C38 13 48 11 57 14" stroke="#1f5b36" stroke-width="2.500"/>' +
-    '<path d="M24 15l-3-8M18 13l-4-7M12 12l-5-5M25 16l-6 6M18 13l-6 7M12 12l-6 7M36 15l3-8M42 13l4-7M48 12l5-5M35 16l6 6M42 13l6 7M48 12l6 7" stroke="#2f7d4b" stroke-width="2.500"/></g>' +
-    '<path d="M30 20C24 12 17 13 17 18s7 7 13 2ZM30 20c6-8 13-7 13-2s-7 7-13 2Z" fill="#800020"/><path d="M29 20l-6 12 6-2 1-9 1 9 6 2-6-12Z" fill="#800020"/>' +
-    '<circle cx="30" cy="20" r="3.600" fill="#c9a227"/></svg>';
+  /* media: puño blanco arriba, dibujada colgando desde (0,0) */
+  function media(x, y, g, col, osc) {
+    return '<g transform="translate(' + x + ' ' + y + ') rotate(' + g + ')"><path d="M0-3v5" stroke="#c9a227" stroke-width="1.600"/>' +
+      '<path d="M-6.500 7H6.500V22c0 2 1 3 3 4.500l4 3c4 3 1 9.500-4.500 9.500H2C-4 39-6.500 35-6.500 29Z" fill="' + col + '" stroke="#3a0a10" stroke-width="1.300" stroke-linejoin="round"/>' +
+      '<path d="M-6.500 28c4-1 8 3 7.500 11C-4 38.500-6.500 35-6.500 29ZM10 27l3.500 2.500c4 3 1 9.500-4.500 9.500 3-3.500 3.500-8 1-12Z" fill="' + osc + '"/>' +
+      '<path d="M-6 15.500H6M-6 19.500H6" stroke="#fff" stroke-width="1.500" stroke-dasharray="2 1.600"/>' +
+      '<rect x="-8.500" y="1.500" width="17" height="8" rx="3.500" fill="#fff" stroke="#c3ccd4" stroke-width="1.100"/></g>';
+  }
+  var CM = 'M3 6Q48 28 93 6';
+  var MEDIAS = '<svg class="nv-med" viewBox="0 0 96 62" aria-hidden="true"><g fill="none"><path d="' + CM + '" stroke="#173f27" stroke-width="3"/>' +
+    '<path d="' + CM + '" stroke="#1f5b36" stroke-width="9" stroke-dasharray="1.600 2"/><path d="' + CM + '" stroke="#3b9159" stroke-width="5.500" stroke-dasharray="1.200 3"/></g>' +
+    media(29, 17, 6, '#c8102e', '#e3c562') + media(64, 17, -5, '#1f6f3f', '#e3c562') +
+    '<g stroke="#141414" stroke-width=".7"><circle cx="14" cy="13" r="3" fill="#ffd766"/><circle cx="47" cy="20" r="3.200" fill="#ff5a5f"/><circle cx="82" cy="13" r="3" fill="#ffd766"/></g>' +
+    '<g fill="#a3122f" stroke="#4a0013" stroke-width=".8"><path d="M4 6C-1-1 1-1 4 5c5-7 9-3 0 1ZM92 6c5-7 3-7 0-1-5-7-9-3 0 1Z"/></g></svg>';
 
   /* guirnalda: tramos de 220px con pino, luces y moños */
   function guirnalda(ancho) {
@@ -70,10 +76,12 @@ window.drkNavidad = function () {
     '#dkH .dkh-logo{position:relative}',
     '.nv-gorro{position:absolute;z-index:2;left:13%;top:-15%;width:20%;height:auto;transform:rotate(-14deg);pointer-events:none}',
     '.nv-nieve{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;transition:opacity 2s}',
-    '.nv-monton{position:absolute;left:0;right:0;top:0;height:20px;z-index:2;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25));background:' + uri(MONTON) + ' 0 0/150px 20px repeat-x}',
-    '.js-products-list-swiper .js-item-product .nv-monton ~ *,.js-products-list-swiper .js-item-product .product-labels,.js-products-list-swiper .js-item-product [class*=label]{z-index:3}',
-    '.nv-rama{display:inline-block;width:1.900em;height:auto;vertical-align:middle;margin:-.2em 0 0 .35em;pointer-events:none}',
-    '.nv-rama.izq{margin:-.2em .35em 0 0}',
+    /* el margen negativo hace que las medias no agranden el título ni muevan lo de abajo */
+    '.nv-med{display:inline-block;width:96px;height:62px;vertical-align:middle;margin:-16px 0 -20px 16px;pointer-events:none;overflow:visible}',
+    '.nv-med.izq{margin:-16px 16px -20px 0;transform:scaleX(-1)}',
+    '#dkm-h .nv-med,#dko-t .nv-med{position:relative;top:-13px}',
+    '@media (max-width:767px){.nv-tit{white-space:nowrap}.nv-med{width:52px;height:34px;margin:-8px 0 -8px 6px}.nv-med.izq{margin:-8px 6px -8px 0}#dkm-h .nv-med{top:-3px}#dko-t .nv-med{top:-3px;width:10vw;height:auto;margin:-6px 0 -6px 2px}#dko-t .nv-med.izq{margin:-6px 2px -6px 0}}',
+    '@media (max-width:355px){#dko-t .nv-med{display:none}}',
     '@media (prefers-reduced-motion:reduce){.nv-l{animation:none;opacity:.35}}'
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -101,15 +109,10 @@ window.drkNavidad = function () {
       g.innerHTML = guirnalda(Math.max(innerWidth, screen.width || 0)); d.appendChild(g); nieve(d);
     }
     [].forEach.call(document.querySelectorAll('#dkH .dkh-logo'), function (l) { if (!l.querySelector('.nv-gorro')) l.appendChild(nodo(GORRO)); });
-    [].forEach.call(document.querySelectorAll('.js-products-list-swiper .js-item-product .product-item-image-container'), function (f) {
-      if (f.querySelector('.nv-monton')) return;
-      if (getComputedStyle(f).position === 'static') f.style.position = 'relative';
-      f.appendChild(nodo('<div class="nv-monton" aria-hidden="true"></div>'));
-    });
     [].forEach.call(document.querySelectorAll('.heading-block#ns-block-heading, #dkm-h, #dko-t'), function (h) {
       if (h.dataset.nv || !h.textContent.trim()) return; h.dataset.nv = 1;
-      if (h.id !== 'ns-block-heading') { var i = nodo(RAMA); i.classList.add('izq'); h.insertBefore(i, h.firstChild); }
-      h.appendChild(nodo(RAMA));
+      h.classList.add('nv-tit'); if (h.childNodes.length === 1 && h.firstChild.nodeType === 3) h.firstChild.nodeValue = h.textContent.trim();
+      var i = nodo(MEDIAS); i.classList.add('izq'); h.insertBefore(i, h.firstChild); h.appendChild(nodo(MEDIAS));
     });
   }
   function ini() { poner(); [400, 1200, 2500, 5000].forEach(function (t) { setTimeout(poner, t); }); }
