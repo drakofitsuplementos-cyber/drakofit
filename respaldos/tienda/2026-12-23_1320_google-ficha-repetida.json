@@ -1,0 +1,12 @@
+{
+  "motivo": "Antes de borrar la ficha repetida de Google, sin verificar y sin reseñas (OK del dueño 23/12/2026)",
+  "ficha": "locations/17568364317192281630",
+  "title": "Drakofit",
+  "storeCode": "18328541144267397450",
+  "languageCode": "es",
+  "categories": {"primaryCategory": {"name": "categories/gcid:vitamin_and_supplements_store"}},
+  "telefono": "no se guarda porque el repo es público (termina en 3687)",
+  "storefrontAddress": {"addressLines": ["Jose Bonifacio 252"], "administrativeArea": "Ciudad Autónoma de Buenos Aires", "locality": "Buenos Aires", "postalCode": "C1424AQB", "regionCode": "AR", "languageCode": "es"},
+  "horario": {"lunes_a_viernes": "09:00-20:00", "sabado": "09:00-18:00", "domingo": "sin horario"},
+  "descripcion": null, "web": null, "servicios": null, "resenas": 0
+}
