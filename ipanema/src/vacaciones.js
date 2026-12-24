@@ -38,7 +38,9 @@ window.drkVac = function () {
     }
   }
   var s = document.createElement('style');
-  s.textContent = '#dkvac{width:100%;box-sizing:border-box;margin:0 0 12px;padding:11px 14px;border-radius:10px;background:#fbf5e4;border:1px solid #d4af37;color:#141414;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.4;text-align:left}#dkvac b{display:block;color:#800020}';
+  s.textContent = '#dkvac{width:100%;box-sizing:border-box;margin:0 0 12px;padding:11px 14px;border-radius:10px;background:#fbf5e4;border:1px solid #d4af37;color:#141414;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.4;text-align:left}#dkvac b{display:block;color:#800020}' +
+    /* mensaje para clientes de Tienda Nube (venía naranja): letra verde y marco rojo, pedido del dueño 24/12 */
+    '.shipping-emergency-container .alert{color:#15713a!important;border:2px solid #d3202f!important;border-radius:10px;font-size:13px;font-weight:600;line-height:1.45;padding:10px 12px}';
   document.head.appendChild(s);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pintar); else pintar();
   setInterval(pintar, 300);
