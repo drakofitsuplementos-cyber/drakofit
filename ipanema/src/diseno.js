@@ -332,7 +332,7 @@
     var navLinks = [['Inicio', '/'], ['Productos', '/productos/'], ['Combos', '/combos-y-promos/'], ['Quiénes somos', '/quienes-somos/'], ['Guías', '/blog/'],
       ['Solicitar stock', '/solicitar-stock1/'], ['Política de devolución', '/politica-de-devolucion/']];
     var h = '' +
-      '<div class="dkh-fr"><div class="dkh-an"></div><span class="dkh-pts"><i></i><i></i><i></i><i></i></span><span class="dkh-bar"></span></div>' +
+      '<div class="dkh-fr"><div class="dkh-an"></div><span class="dkh-pts"><i></i><i></i><i></i><i></i>' + (window.drkNavidad && drkNavidad() ? '<i></i>' : '') + '</span><span class="dkh-bar"></span></div>' +
       /* celular */
       '<div class="dkh-m">' +
       ' <div class="dkh-bp">' +
@@ -502,6 +502,7 @@
           : [P.camion, 'Envío gratis CABA desde $80.000 ·', 'país desde $140.000', '#e3c562'],
       [P.tarjeta, 'Pagá en', '3 cuotas sin interés', '#e3c562']
     ];
+    if (window.drkNavidad && drkNavidad()) A.push([P.regalo, 'Drakofit te desea', '¡felices fiestas!', '#e3c562']);
     var chico = innerWidth < 992;
     if (chico) { A[0] = d.antes ? [P.reloj, 'Despachamos hoy ·', 'cierra en', '#36d36a', 1] : A[0]; if (!z) A[2] = [P.camion, 'Envío gratis CABA', 'desde $80.000', '#e3c562']; }
     var k = Math.floor(tick / 25) % A.length, a = A[k];
