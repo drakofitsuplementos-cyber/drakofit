@@ -74,7 +74,7 @@
     buscarFranja();
     var x = despacho();
     franja.forEach(function (el) {
-      pon(el, x.hoy
+      pon(el, window.drkVac && drkVac() ? 'Estamos de vacaciones: reservá y despachamos desde ' + drkVacDatos.DIA : x.hoy
         ? 'Pedí antes de las 11 y despachamos hoy <span class="dkd-r" aria-label="Cierra en ' + x.hh + ' horas ' + x.mm + ' minutos"><b>' + x.hh + '</b>:<b>' + x.mm + '</b>:<b>' + x.ss + '</b></span>'
         : 'Pedí hoy y despachamos ' + x.prox + ' · corte 11:00 de lunes a viernes');
     });

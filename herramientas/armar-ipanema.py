@@ -11,6 +11,7 @@
    - ipanema/src/paginas.js   -> Quiénes somos, Preguntas frecuentes y Solicitar stock con diseño
    - ipanema/src/promo.js     -> Promo de la semana (lee promo.json de main)
    - ipanema/src/navidad.js   -> adornos de Navidad del inicio (se sacan solos)
+   - ipanema/src/vacaciones.js -> modo vacaciones (se prende y apaga solo por fecha)
    - ipanema/src/funciones.js -> carteles de combos, reloj, barra del dragón, solicitar stock
    En el tema, cada sección del inicio es un bloque de código con <div data-drk="NOMBRE"></div>,
    y el pie carga este archivo desde jsDelivr fijado a un commit."""
@@ -47,7 +48,8 @@ lis = open(os.path.join(R, 'src', 'listado.js'), encoding='utf-8').read()
 tes = open(os.path.join(R, 'src', 'test.js'), encoding='utf-8').read()
 pag = open(os.path.join(R, 'src', 'paginas.js'), encoding='utf-8').read()
 pro = open(os.path.join(R, 'src', 'promo.js'), encoding='utf-8').read()
+vac = open(os.path.join(R, 'src', 'vacaciones.js'), encoding='utf-8').read()
 nav = open(os.path.join(R, 'src', 'navidad.js'), encoding='utf-8').read()
-out = '/* ARCHIVO ARMADO con herramientas/armar-ipanema.py: no editar a mano (editar ipanema/bloques y ipanema/src). */\n' + filler + '\n' + nav + '\n' + dis + '\n' + car + '\n' + fic + '\n' + lis + '\n' + tes + '\n' + pag + '\n' + pro + '\n' + fun
+out = '/* ARCHIVO ARMADO con herramientas/armar-ipanema.py: no editar a mano (editar ipanema/bloques y ipanema/src). */\n' + vac + '\n' + filler + '\n' + nav + '\n' + dis + '\n' + car + '\n' + fic + '\n' + lis + '\n' + tes + '\n' + pag + '\n' + pro + '\n' + fun
 open(os.path.join(R, 'drakofit.js'), 'w', encoding='utf-8').write(out)
 print('ok', len(out), 'bytes,', ', '.join(bloques))

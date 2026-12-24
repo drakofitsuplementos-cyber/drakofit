@@ -96,12 +96,12 @@
 </style>
 <section id="dkh" class="claro" aria-roledescription="carrusel" aria-label="Novedades de Drakofit">
   <!-- 1 · Despacho -->
-  <!-- 0 · Vacaciones (se saca sola desde el 24/12/2026) -->
-  <div class="dkh-s dkh-vac on" data-claro="1" data-hasta="2026-12-24" aria-label="Nos vamos de vacaciones el 24/12/26">
+  <!-- 0 · Vacaciones (se saca sola el día de la vuelta: 8/1/2027) -->
+  <div class="dkh-s dkh-vac on" data-claro="1" data-hasta="2027-01-08" aria-label="Estamos de vacaciones, volvemos el 8 de enero">
     <div class="dkh-vt">
-      <h2><small>Nos vamos de</small>Vacaciones</h2>
-      <div class="dkh-vfe"><span>EL</span><b>24/12/26</b></div>
-      <div class="dkh-vpi">Hacé tu pedido antes • <b>recibilo sin esperas</b></div>
+      <h2><small>Estamos de</small>Vacaciones</h2>
+      <div class="dkh-vfe"><span>VOLVEMOS EL</span><b>8/1</b></div>
+      <div class="dkh-vpi">Reservá ahora • <b>despachamos desde el 8/1</b></div>
     </div>
   </div>
   <div class="dkh-s" data-claro="1" style="background:radial-gradient(ellipse 70% 90% at 72% 55%,#fffaf0 0%,#f6e7bd 55%,#ecd391 100%)" aria-label="1 de 3">
@@ -203,6 +203,14 @@
   function dd(n){return (n<10?'0':'')+n;}
   var tit=r.querySelector('.dkh-desp-tit'), txt=r.querySelector('.dkh-desp-txt'), reloj=r.querySelector('.dkh-reloj'), sale=r.querySelector('.dkh-sale');
   function despacho(){
+    if(window.drkVac&&drkVac()){
+      reloj.style.display='none';
+      if(tit.dataset.m!=='vac'){ tit.dataset.m='vac'; tit.innerHTML='Reservá hoy,<br><span class="dkh-tag" style="background:#800020;color:#fff">sale el '+drkVacDatos.CORTO+'</span>';
+        txt.innerHTML='Estamos de vacaciones. Reservá ahora y despachamos los pedidos desde <b>'+drkVacDatos.DIA+'</b>.';
+        sale.textContent=drkVacDatos.CORTO; sale.style.fontSize='';
+        r.querySelector('.dkh-fila .dkh-btn').firstChild.nodeValue='Reservar ahora '; }
+      return;
+    }
     var a=ar(), d=a.getDay(), h=a.getHours();
     var habil=d>=1&&d<=5;
     if(habil&&h<11){

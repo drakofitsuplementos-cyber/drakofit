@@ -15,7 +15,8 @@
   var WSP = '5491176387287';
   var MAPS = 'https://maps.google.com/?cid=3420037413311866864';
   var IG = 'https://www.instagram.com/drakofitsuplementos/';
-  var HORARIO = 'Lun a vie 9 a 17:30 · sáb y dom 9 a 20';
+  var VAC = !!(window.drkVac && drkVac()), VD = window.drkVacDatos || {};
+  var HORARIO = VAC ? 'De vacaciones · volvemos ' + VD.DIA : 'Lun a vie 9 a 17:30 · sáb y dom 9 a 20';
   var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 
   /* ---------- fuentes ---------- */
@@ -417,7 +418,7 @@
         b.classList.toggle('ok', !!z);
         b.querySelector('.dkh-z1').textContent = z ? 'Envío a CP ' + c : 'Calculá tu envío';
         var ch = b.classList.contains('dkh-zb');
-        b.querySelector('.dkh-z2').textContent = z === 'caba' ? (ch ? 'CABA · hoy / mañana' : 'CABA · te llega hoy / mañana') : z === 'pais' ? (ch ? 'País · 3 a 6 días' : 'Todo el país · 3 a 6 días') : (ch ? 'Ingresá tu CP' : 'Ingresá tu código postal');
+        b.querySelector('.dkh-z2').textContent = VAC && z ? 'Sale desde ' + (ch ? 'el ' + VD.CORTO : VD.DIA) : z === 'caba' ? (ch ? 'CABA · hoy / mañana' : 'CABA · te llega hoy / mañana') : z === 'pais' ? (ch ? 'País · 3 a 6 días' : 'Todo el país · 3 a 6 días') : (ch ? 'Ingresá tu CP' : 'Ingresá tu código postal');
       });
     }
     function hojaHTML() {
@@ -429,14 +430,14 @@
           '<span class="dkh-err">Ingresá un código postal de 4 números.</span>' +
           '<a href="https://www.correoargentino.com.ar/formularios/cpa" target="_blank" rel="noopener">No sé mi código postal</a></div>';
       } else {
-        var sal = d.antes ? 'Sale hoy si comprás antes de las 11' : 'Sale ' + d.prox;
+        var sal = VAC ? 'Sale desde ' + VD.DIA : d.antes ? 'Sale hoy si comprás antes de las 11' : 'Sale ' + d.prox;
         var v = z === 'caba' ? [
-          [P.reloj, 'Despacho', sal, 'En CABA te llega en el día o al día siguiente.'],
+          [P.reloj, 'Despacho', sal, VAC ? 'Estamos de vacaciones. Reservá ahora y te lo enviamos a la vuelta.' : 'En CABA te llega en el día o al día siguiente.'],
           [P.regalo, 'Tu beneficio en CABA', 'Envío gratis desde $80.000', 'Por debajo de ese monto, el envío se calcula al finalizar la compra.'],
           [P.local, 'Retiro sin cargo', 'Retirá gratis en Caballito', HORARIO]
         ] : [
           [P.camion, 'Tiempo de entrega', '3 a 6 días hábiles', 'A domicilio o a sucursal, contados desde el despacho.'],
-          [P.reloj, 'Despacho', sal, 'Despachamos de lunes a viernes.'],
+          [P.reloj, 'Despacho', sal, VAC ? 'Estamos de vacaciones. Reservá ahora y te lo enviamos a la vuelta.' : 'Despachamos de lunes a viernes.'],
           [P.regalo, 'Tu beneficio', 'Envío gratis desde $140.000', 'Para todo el país. Y 15% OFF pagando por transferencia.']
         ];
         t += '<div class="dkh-res"><div class="dkh-cab"><span>Envíos a <b style="color:#141414">CP ' + c + '</b> · ' + (z === 'caba' ? 'CABA' : 'resto del país') + '</span><button type="button" data-a="cambiar">Cambiar</button></div>' +
@@ -495,7 +496,7 @@
     if (!H.an) return;
     var d = despacho(), z = zonaDe(leerCP());
     var A = [
-      d.antes ? [P.reloj, 'Pedí antes de las 11:00 y', 'despachamos hoy', '#36d36a', 1] : [P.reloj, 'Comprá ahora y', 'despachamos ' + d.prox, '#36d36a'],
+      VAC ? [P.reloj, 'Reservá ahora:', 'despachamos ' + (innerWidth < 992 ? 'el ' + VD.CORTO : 'desde ' + VD.DIA), '#36d36a'] : d.antes ? [P.reloj, 'Pedí antes de las 11:00 y', 'despachamos hoy', '#36d36a', 1] : [P.reloj, 'Comprá ahora y', 'despachamos ' + d.prox, '#36d36a'],
       [P.banco, 'Pagando por transferencia', '15% OFF', '#e3c562'],
       z === 'pais' ? [P.regalo, 'Todo el país:', 'envío gratis desde $140.000', '#e3c562']
         : z === 'caba' ? [P.regalo, 'Tu zona: CABA ·', 'envío gratis desde $80.000', '#e3c562']
@@ -504,7 +505,7 @@
     ];
     if (window.drkNavidad && drkNavidad()) A.push([P.regalo, 'Drakofit te desea', '¡felices fiestas!', '#e3c562']);
     var chico = innerWidth < 992;
-    if (chico) { A[0] = d.antes ? [P.reloj, 'Despachamos hoy ·', 'cierra en', '#36d36a', 1] : A[0]; if (!z) A[2] = [P.camion, 'Envío gratis CABA', 'desde $80.000', '#e3c562']; }
+    if (chico) { A[0] = !VAC && d.antes ? [P.reloj, 'Despachamos hoy ·', 'cierra en', '#36d36a', 1] : A[0]; if (!z) A[2] = [P.camion, 'Envío gratis CABA', 'desde $80.000', '#e3c562']; }
     var k = Math.floor(tick / 25) % A.length, a = A[k];
     var reloj = a[4] ? '<span class="dkh-dig"><i>' + dos(Math.floor(d.falta / 3600)) + '</i>:<i>' + dos(Math.floor(d.falta % 3600 / 60)) + '</i>:<i>' + dos(d.falta % 60) + '</i></span>' : '';
     var html = (chico ? '' : ic(a[0], 18, a[3])) + '<span>' + a[1] + ' <b style="color:' + a[3] + '">' + a[2] + '</b></span>' + reloj;
@@ -521,8 +522,8 @@
   function beneficios() {
     var s = document.querySelector('#ns-section-drk_confianza');
     if (!s || s.querySelector('#dkb')) return;
-    var B = [[P.escudo, '100% originales', 'Sellados de fábrica'], [P.camion, 'Hoy / mañana en CABA', 'Pidiendo antes de las 11'],
-      [P.tarjeta, '3 cuotas sin interés', '15% OFF por transferencia'], [P.local, 'Retiro gratis', 'José Bonifacio 256, Caballito']];
+    var B = [[P.escudo, '100% originales', 'Sellados de fábrica'], VAC ? [P.camion, 'Reservá ahora', 'Sale desde ' + VD.DIA] : [P.camion, 'Hoy / mañana en CABA', 'Pidiendo antes de las 11'],
+      [P.tarjeta, '3 cuotas sin interés', '15% OFF por transferencia'], [P.local, 'Retiro gratis', VAC ? 'En Caballito, desde ' + VD.DIA : 'José Bonifacio 256, Caballito']];
     s.innerHTML = '<div id="dkb">' + B.map(function (b) { return '<div><i>' + ic(b[0], 17, '#800020', 2) + '</i><span><b>' + b[1] + '</b><small>' + b[2] + '</small></span></div>'; }).join('') + '</div>';
   }
 
@@ -542,6 +543,7 @@
   }
 
   /* ======================= TARJETAS ======================= */
+  var AG = VAC ? 'Reservar' : 'Agregar al carrito';
   function tarjetas() {
     [].forEach.call(document.querySelectorAll('.js-product-container.product-item:not(.dkp)'), function (c) {
       if (c.closest('.js-product-form') && !c.classList.contains('js-item-product')) return;
@@ -550,7 +552,7 @@
       if (off && img && +off.textContent > 0 && !img.querySelector('.dkp-off')) {
         var b = document.createElement('span'); b.className = 'dkp-off'; b.textContent = off.textContent.trim() + '% OFF'; img.appendChild(b);
       }
-      var w = c.querySelector('.js-open-quickshop-wording'); if (w) w.textContent = 'Agregar al carrito';
+      var w = c.querySelector('.js-open-quickshop-wording'); if (w) w.textContent = AG;
       var pd = c.querySelector('.product-item-payment-discount');
       if (pd && !pd.querySelector('.dkp-con')) {
         var n = pd.querySelector('.js-payment-discount-name-product');
@@ -560,9 +562,9 @@
       }
     });
     [].forEach.call(document.querySelectorAll('.dkp .payment-discount-price-product, .dkp .product-installment-value'), function (e) { if (/,\d\d\s*$/.test(e.textContent)) e.textContent = e.textContent.replace(/,\d\d\s*$/, ''); });
-    [].forEach.call(document.querySelectorAll('.dkp .js-open-quickshop-wording'), function (w) { if (w.textContent !== 'Agregar al carrito') w.textContent = 'Agregar al carrito'; });
-    [].forEach.call(document.querySelectorAll('.dkp input.js-addtocart'), function (b) { if (b.value === 'Comprar') b.value = 'Agregar al carrito'; });
-    [].forEach.call(document.querySelectorAll('.dkp .js-addtocart-text .btn'), function (b) { if (b.textContent.trim() === 'Comprar') b.textContent = 'Agregar al carrito'; });
+    [].forEach.call(document.querySelectorAll('.dkp .js-open-quickshop-wording'), function (w) { if (w.textContent !== AG) w.textContent = AG; });
+    [].forEach.call(document.querySelectorAll('.dkp input.js-addtocart'), function (b) { if (b.value === 'Comprar') b.value = AG; });
+    [].forEach.call(document.querySelectorAll('.dkp .js-addtocart-text .btn'), function (b) { if (b.textContent.trim() === 'Comprar') b.textContent = AG; });
   }
 
   /* ======================= FICHA ======================= */

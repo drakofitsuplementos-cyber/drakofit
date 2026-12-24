@@ -103,7 +103,7 @@
       '<h2>Cómo trabajamos</h2>' +
       '<div class="dkp-g">' +
       '<div class="dkp-card"><div class="dkp-ico">' + ic('<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5z"/>', 20, '#800020') + '</div><h3>Asesoramiento real</h3><p>Te decimos lo que necesitás, aunque sea más barato. Si un suplemento no te hace falta, te lo decimos.</p></div>' +
-      '<div class="dkp-card"><div class="dkp-ico">' + ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 20, '#800020') + '</div><h3>Rapidez</h3><p>Si comprás antes de las 11 (lunes a viernes), tu pedido sale ese mismo día. No tiene sentido esperar 4 días por algo que está a 5 km.</p></div>' +
+      '<div class="dkp-card"><div class="dkp-ico">' + ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 20, '#800020') + '</div><h3>Rapidez</h3><p>' + (window.drkVac && drkVac() ? 'Estamos de vacaciones: los pedidos salen desde ' + drkVacDatos.DIA + '. El resto del año, si' : 'Si') + ' comprás antes de las 11 (lunes a viernes), tu pedido sale ese mismo día. No tiene sentido esperar 4 días por algo que está a 5 km.</p></div>' +
       '<div class="dkp-card"><div class="dkp-ico">' + ic('<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>', 20, '#800020') + '</div><h3>Originales siempre</h3><p>Trabajamos con marcas reconocidas: ENA, Star Nutrition, Gold Nutrition, One Fit y más. Productos sellados y con su fecha a la vista.</p></div>' +
       '</div>' +
       '<p style="margin-top:22px">Y si algún día sentís que no estamos cumpliendo, escribinos. Preferimos una crítica honesta antes que un cliente que no vuelva nunca.</p>' +
@@ -117,7 +117,7 @@
     ['Envíos', [
       ['¿Hacen envíos a todo el país?', 'Sí. Enviamos a todo el país. En el carrito o en la ficha del producto ponés tu código postal y ves las opciones y el costo antes de pagar.'],
       ['¿Desde cuánto es el envío gratis?', 'En CABA el envío es gratis desde $80.000 y en el resto del país desde $140.000.'],
-      ['¿Cuándo despachan mi pedido?', 'Despachamos de lunes a viernes. Si comprás antes de las 11:00, tu pedido sale ese mismo día; si comprás después, sale el siguiente día hábil.'],
+      ['¿Cuándo despachan mi pedido?', (window.drkVac && drkVac() ? 'Estamos de vacaciones: los pedidos que hagas ahora salen desde ' + drkVacDatos.DIA + '. Después volvemos a lo de siempre: despachamos' : 'Despachamos') + ' de lunes a viernes. Si comprás antes de las 11:00, tu pedido sale ese mismo día; si comprás después, sale el siguiente día hábil.'],
       ['¿Puedo retirar en persona?', 'Sí. Elegí la opción de retiro al finalizar la compra y lo retirás por José Bonifacio 256, Caballito (CABA).']
     ]],
     ['Pagos', [
@@ -202,10 +202,10 @@
       li('Podés iniciarlo desde el <b>"Botón de arrepentimiento"</b> que está al pie de la tienda; dentro de las 24 hs te damos un código de seguimiento.') +
       '</ul><span class="dkp-ley">Ley 24.240 · Art. 34 · Res. 424/2020</span></div>' +
       '<h2>Garantía en la entrega</h2>' +
-      '<div class="dkp-hora">' + ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 22, '#E3C562') + '<span>Pedí <b>antes de las 11</b> (lunes a viernes) y tu pedido sale <b>ese mismo día</b>.</span></div>' +
+      '<div class="dkp-hora">' + ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 22, '#E3C562') + (window.drkVac && drkVac() ? '<span>Estamos de vacaciones: los pedidos salen <b>desde ' + drkVacDatos.DIA + '</b>.</span>' : '<span>Pedí <b>antes de las 11</b> (lunes a viernes) y tu pedido sale <b>ese mismo día</b>.</span>') + '</div>' +
       '<div class="dkp-duo">' +
-      '<div class="dkp-card"><div class="dkp-ico">' + ic('<circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h7M3.5 17V8h9l3 4h3l2 3v2"/>', 20, '#800020') + '</div><h3>CABA y AMBA</h3><p>Lo más probable es que te llegue <b>hoy</b>. Si no llega en el día, te llega al <b>día hábil siguiente</b>.</p></div>' +
-      '<div class="dkp-card"><div class="dkp-ico">' + ic('<path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>', 20, '#800020') + '</div><h3>Resto del país</h3><p>Sale el mismo día. El plazo de entrega depende de tu localidad y <b>te lo informamos al despachar</b>.</p></div>' +
+      '<div class="dkp-card"><div class="dkp-ico">' + ic('<circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h7M3.5 17V8h9l3 4h3l2 3v2"/>', 20, '#800020') + '</div><h3>CABA y AMBA</h3>' + (window.drkVac && drkVac() ? '<p>Te llega a partir del <b>' + drkVacDatos.DIA.replace('el ', '') + '</b>, cuando retomamos los despachos.</p>' : '<p>Lo más probable es que te llegue <b>hoy</b>. Si no llega en el día, te llega al <b>día hábil siguiente</b>.</p>') + '</div>' +
+      '<div class="dkp-card"><div class="dkp-ico">' + ic('<path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>', 20, '#800020') + '</div><h3>Resto del país</h3><p>' + (window.drkVac && drkVac() ? 'Sale desde ' + drkVacDatos.DIA : 'Sale el mismo día') + '. El plazo de entrega depende de tu localidad y <b>te lo informamos al despachar</b>.</p></div>' +
       '</div>' +
       '<p style="margin-top:14px">Si tu pedido <b>no llega en el plazo informado</b>, podés solicitar el <b>reembolso del 100%</b> por el mismo medio de pago que usaste.</p>' +
       '<h2>Cómo iniciar tu solicitud</h2>' +

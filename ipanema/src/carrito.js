@@ -231,8 +231,8 @@
       var pie = document.createElement('div'); pie.id = 'dkcar-pie';
       pie.innerHTML = '<div class="p-r tr"><span><span class="p-n">Con transferencia</span><span class="p-ah"></span></span><span class="p-m p-tv"></span></div>' +
         '<div class="p-r tj"><span>Con tarjeta · <span class="p-cu"></span></span><span class="p-m p-tt"></span></div>' +
-        '<button type="button" class="p-go" data-pagar="1">Finalizar compra ' + ic('<path d="M5 12h14M13 6l6 6-6 6"/>', 20, '#fff', 2.4) + '</button>' +
-        '<div class="p-c">' + ic('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>', 12, '#8a847c') + 'Compra segura · elegís cómo pagar en el próximo paso</div>';
+        '<button type="button" class="p-go" data-pagar="1">' + (window.drkVac && drkVac() ? 'Finalizar reserva ' : 'Finalizar compra ') + ic('<path d="M5 12h14M13 6l6 6-6 6"/>', 20, '#fff', 2.4) + '</button>' +
+        '<div class="p-c">' + ic('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>', 12, '#8a847c') + (window.drkVac && drkVac() ? 'Pagás ahora · despachamos desde ' + drkVacDatos.DIA : 'Compra segura · elegís cómo pagar en el próximo paso') + '</div>';
       form.appendChild(pie);
       pie.addEventListener('click', function (e) {
         var b = e.target.closest('[data-pagar]'); if (!b || b.disabled) return;
@@ -295,7 +295,8 @@
     if (pie) pie.style.display = lleno ? '' : 'none';
     var x = pasos();
     var va = m.querySelector('#dkcar-v .v-at');
-    pon(va, x.hoy ? '<b>Despachamos hoy</b> si comprás antes de las 11:00 · enviamos a todo el país'
+    var vac = !!(window.drkVac && drkVac());
+    pon(va, vac ? '<b>Estamos de vacaciones</b> · reservá ahora y despachamos desde ' + drkVacDatos.DIA : x.hoy ? '<b>Despachamos hoy</b> si comprás antes de las 11:00 · enviamos a todo el país'
       : '<b>Despachamos ' + x.salida.toLowerCase() + '</b> · corte 11:00 de lunes a viernes · enviamos a todo el país');
     if (!lleno) { var sg = document.getElementById('dkcar-sug'); if (sg) sg.style.display = 'none'; return; }
     sugerir(m, items);
@@ -314,7 +315,7 @@
     var dp = document.getElementById('dkdp');
     if (dp) {
       var dia = x.salida === 'Hoy' ? 'hoy' : x.salida === 'Mañana' ? 'mañana' : 'el ' + x.salida.toLowerCase();
-      pon(dp.querySelector('.d-tx'), (x.hoy ? 'Sale <b>hoy</b> si comprás en <span class="d-r"><b>' + x.hh + '</b>:<b>' + x.mm + '</b>:<b>' + x.ss + '</b></span>'
+      pon(dp.querySelector('.d-tx'), vac ? 'Estamos de vacaciones: tu reserva <b>sale desde ' + drkVacDatos.DIA + '</b>' : (x.hoy ? 'Sale <b>hoy</b> si comprás en <span class="d-r"><b>' + x.hh + '</b>:<b>' + x.mm + '</b>:<b>' + x.ss + '</b></span>'
         : 'Sale <b>' + dia + '</b>') + (z === 'caba' ? ' · en CABA <b>te llega ' + dia + '</b>' : ' · llega en 3 a 6 días hábiles'));
     }
     /* totales: el total del tema ya incluye envío y descuentos; transferencia = 15% menos sobre los productos */

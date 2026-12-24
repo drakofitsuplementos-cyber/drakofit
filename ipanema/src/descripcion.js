@@ -102,7 +102,7 @@
   }
 
   function sello(t) {
-    if (/env[ií]o\s*24|sale hoy/i.test(t)) return { t: 'Sale hoy pidiendo antes de las 11', i: IC.camion };
+    if (/env[ií]o\s*24|sale hoy/i.test(t)) return { t: window.drkVac && drkVac() ? 'Reservá ahora: sale desde ' + drkVacDatos.DIA : 'Sale hoy pidiendo antes de las 11', i: IC.camion };
     if (/original/i.test(t)) return { t: t, i: IC.escudo };
     if (/sellado/i.test(t)) return { t: t, i: IC.paquete };
     if (/vencim/i.test(t)) return { t: t, i: IC.reloj };
